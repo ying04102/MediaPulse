@@ -7340,33 +7340,161 @@ window.MEDIAPULSE_CONFIG = {
     return null;
   }
 
+  // Priority-scored semantic header rules (higher score = stronger, more exact match)
   const META_MATCHERS = {
-    channel:      [/^channel$/i, /^media\s*type$/i, /^medium$/i, /^media\s*channel$/i, /^category$/i],
-    publisher:    [/^media$/i, /media\s*selection/i, /media\s*name/i, /media\s*vehicle/i, /^vehicle$/i, /^outlet$/i, /publisher/i, /vendor/i, /platform/i, /partner/i, /network/i, /media\s*owner/i, /supplier/i],
-    position:     [/position\s*\/\s*placement/i, /^position$/i, /spot\s*position/i, /^section$/i],
-    placement:    [/placement/i, /line\s*item/i, /ad\s*unit/i, /tactic/i, /deliverable/i, /description/i, /initiative/i, /activity/i],
-    version:      [/version/i, /^creative$/i, /creative\s*copy/i, /^copy$/i, /^message$/i, /^angle$/i, /segment/i, /sub[\s-]*campaign/i, /^theme$/i, /^wave$/i],
-    targeting:    [/^targeting$/i, /audience\s*targeting/i, /target\s*audience/i],
-    format:       [/^ad\s*format$/i, /^format$/i, /creative\s*spec/i, /creative\s*size/i, /spec/i, /^size$/i, /ad\s*type/i, /dimension/i],
-    buyingRate:   [/^unit\s*cost$/i, /^buying\s*rate$/i, /^unit\s*rate$/i],
-    buyingModel:  [/buying\s*method/i, /buying\s*unit/i, /buying\s*model/i, /buy\s*type/i, /^kpi$/i, /kpi\s*type/i, /pricing/i, /cost\s*model/i, /unit\s*type/i, /^model$/i],
-    impressions:  [/entitlement/i, /^quantity$/i, /^qty$/i, /impression/i, /^imps?$/i, /est\.?\s*imp/i, /volume/i, /views/i, /grps?/i, /trps?/i],
-    entitlementUnit: [/^unit$/i, /entitlement\s*unit/i],
-    clientCost:   [/total\s*campaign\s*cost/i, /total\s*cost\s*to\s*client/i, /final\s*cost\s*to\s*client/i, /client\s*cost/i, /total\s*ctc/i, /ctc\b/i, /gross\s*cost/i, /nett\s*&\s*ac/i],
-    agencyFee:    [/^ac$/i, /agency\s*comm/i, /agency\s*fee/i, /^fee$/i],
-    budget:       [/^net\s*media\s*cost/i, /^nett\s*media\s*cost/i, /^media\s*cost/i, /^budget$/i, /^total\s*cost$/i, /total\s*spend/i, /^spend$/i, /^net\s*cost$/i, /investment/i],
-    status:       [/validation\s*status/i, /^status$/i, /stage/i, /execution/i, /booking\s*status/i],
-    owner:        [/owner/i, /planner/i, /buyer/i, /pic/i, /assignee/i],
-    ioNumber:     [/^io\b/i, /insertion\s*order/i, /po\s*number/i, /booking\s*ref/i],
-    startDate:    [/start\s*date/i, /flight\s*start/i, /launch\s*date/i, /^start$/i],
-    endDate:      [/end\s*date/i, /flight\s*end/i, /^end$/i],
-    duration:     [/duration/i, /^days$/i]
+    channel: [
+      { rx: /^media\s*type$/i, score: 100 },
+      { rx: /^channel$/i, score: 100 },
+      { rx: /^media\s*channel$/i, score: 98 },
+      { rx: /^medium$/i, score: 94 },
+      { rx: /^media\s*category$/i, score: 78 },
+      { rx: /^category$/i, score: 70 }
+    ],
+    publisher: [
+      { rx: /^media$/i, score: 100 },
+      { rx: /^publisher(\s*group)?(\s*\/\s*vendor)?$/i, score: 100 },
+      { rx: /^media\s*(selection|name|vehicle|owner|partner)$/i, score: 98 },
+      { rx: /^platform$/i, score: 94 },
+      { rx: /^vendor$/i, score: 92 },
+      { rx: /^site(\s*name)?$/i, score: 90 },
+      { rx: /^vehicle$/i, score: 86 },
+      { rx: /^outlet$/i, score: 84 },
+      { rx: /publisher|vendor|platform|media\s*owner|supplier/i, score: 74 },
+      { rx: /^partner$/i, score: 70 },
+      { rx: /^network$/i, score: 68 }
+    ],
+    position: [
+      { rx: /position\s*\/\s*placement/i, score: 100 },
+      { rx: /^position$/i, score: 96 },
+      { rx: /spot\s*position|ad\s*position|page\s*position/i, score: 92 },
+      { rx: /^section$/i, score: 78 }
+    ],
+    placement: [
+      { rx: /^placement(\s*name)?$/i, score: 100 },
+      { rx: /^ad\s*unit$/i, score: 98 },
+      { rx: /^line\s*item$/i, score: 96 },
+      { rx: /placement\s*\/\s*format|format\s*\/\s*placement/i, score: 96 },
+      { rx: /^media\s*placement$/i, score: 95 },
+      { rx: /^tactic$/i, score: 86 },
+      { rx: /^deliverable$/i, score: 84 },
+      { rx: /^inventory$/i, score: 82 },
+      { rx: /placement/i, score: 76 },
+      { rx: /^description$/i, score: 68 },
+      { rx: /^initiative$/i, score: 64 },
+      { rx: /^activity$/i, score: 64 }
+    ],
+    version: [
+      { rx: /creative\s*asset(s)?/i, score: 100 },
+      { rx: /creative\s*version/i, score: 100 },
+      { rx: /creative\s*(name|title|copy|theme|message|material|angle|concept|execution|id)/i, score: 98 },
+      { rx: /^(ad\s*)?creative(s)?$/i, score: 96 },
+      { rx: /^asset(\s*(name|title|version))?$/i, score: 95 },
+      { rx: /^assets$/i, score: 94 },
+      { rx: /^(artwork|key\s*visual|kv)$/i, score: 94 },
+      { rx: /ad\s*(version|copy|asset|name)|copy\s*(version|name|title)|material\s*(name|version)/i, score: 93 },
+      { rx: /^version(\s*name)?$/i, score: 92 },
+      { rx: /\bversion\b/i, score: 78 },
+      { rx: /^(copy|message|angle|theme|tagline|headline|storyboard)$/i, score: 74 },
+      { rx: /sub[\s-]*campaign/i, score: 44 },
+      { rx: /^wave$/i, score: 42 },
+      { rx: /^flight\s*(name|label)$/i, score: 40 },
+      { rx: /\bsegment\b/i, score: 24 }
+    ],
+    targeting: [
+      { rx: /^targeting$/i, score: 100 },
+      { rx: /audience\s*targeting|target\s*audience/i, score: 98 },
+      { rx: /^(target\s*group|audience|demographic(s)?|ta)$/i, score: 90 },
+      { rx: /(audience|target|customer|market)\s*segment/i, score: 62 },
+      { rx: /\bsegment\b/i, score: 34 }
+    ],
+    format: [
+      { rx: /^ad\s*format$/i, score: 100 },
+      { rx: /^format$/i, score: 94 },
+      { rx: /creative\s*(spec(s)?|size)|ad\s*size|dimension(s)?/i, score: 90 },
+      { rx: /^creative\s*type$/i, score: 84 },
+      { rx: /^ad\s*type$/i, score: 82 },
+      { rx: /^spec(s)?$/i, score: 78 },
+      { rx: /^size$/i, score: 76 }
+    ],
+    buyingRate: [
+      { rx: /^unit\s*cost$/i, score: 100 },
+      { rx: /^buying\s*rate$/i, score: 100 },
+      { rx: /^unit\s*rate$/i, score: 96 },
+      { rx: /^net(t)?\s*rate$/i, score: 88 }
+    ],
+    buyingModel: [
+      { rx: /^buying\s*method$/i, score: 100 },
+      { rx: /^buying\s*model$/i, score: 100 },
+      { rx: /^cost\s*model$/i, score: 96 },
+      { rx: /^buying\s*unit$/i, score: 92 },
+      { rx: /^kpi(\s*type)?$/i, score: 88 },
+      { rx: /unit\s*type|pricing\s*model|^model$/i, score: 80 },
+      { rx: /buy\s*type|pricing/i, score: 68 }
+    ],
+    impressions: [
+      { rx: /^entitlement$/i, score: 100 },
+      { rx: /^quantity$|^qty$/i, score: 100 },
+      { rx: /^impressions?$/i, score: 96 },
+      { rx: /^est\.?\s*impressions?$/i, score: 92 },
+      { rx: /entitlement/i, score: 88 },
+      { rx: /^imps?$|est\.?\s*imp/i, score: 84 },
+      { rx: /^volume$|^views$|^grps?$|^trps?$/i, score: 78 }
+    ],
+    entitlementUnit: [
+      { rx: /^unit$/i, score: 100 },
+      { rx: /entitlement\s*unit|qty\s*unit/i, score: 96 }
+    ],
+    clientCost: [
+      { rx: /total\s*campaign\s*cost/i, score: 100 },
+      { rx: /total\s*cost\s*to\s*client|final\s*cost\s*to\s*client/i, score: 100 },
+      { rx: /^total\s*ctc$/i, score: 96 },
+      { rx: /client\s*cost|\bctc\b|nett\s*&\s*ac/i, score: 90 },
+      { rx: /gross\s*cost/i, score: 76 }
+    ],
+    agencyFee: [
+      { rx: /^agency\s*fee$/i, score: 100 },
+      { rx: /^agency\s*comm(ission)?$/i, score: 100 },
+      { rx: /^ac$/i, score: 96 },
+      { rx: /agency\s*comm|agency\s*fee/i, score: 86 },
+      { rx: /^fee$/i, score: 68 }
+    ],
+    budget: [
+      { rx: /^net(t)?\s*media\s*cost/i, score: 100 },
+      { rx: /^media\s*cost\s*\(net(t)?\)/i, score: 98 },
+      { rx: /^media\s*cost$/i, score: 92 },
+      { rx: /^net(t)?\s*(cost|budget|spend)$/i, score: 88 },
+      { rx: /^budget$/i, score: 76 },
+      { rx: /^total\s*(cost|spend)$/i, score: 74 },
+      { rx: /^spend$|investment/i, score: 68 }
+    ],
+    status: [
+      { rx: /validation\s*status|booking\s*status/i, score: 100 },
+      { rx: /^status$/i, score: 96 },
+      { rx: /^stage$|execution\s*status/i, score: 76 }
+    ],
+    owner: [
+      { rx: /^(media\s*)?(owner|planner|buyer|pic|assignee)$/i, score: 100 },
+      { rx: /owner|planner|buyer|assignee/i, score: 74 }
+    ],
+    ioNumber: [
+      { rx: /^io(\s*(#|no\.?|number))?$/i, score: 100 },
+      { rx: /insertion\s*order|po\s*number|booking\s*ref/i, score: 96 }
+    ],
+    startDate: [
+      { rx: /start\s*date|flight\s*start|launch\s*date/i, score: 100 },
+      { rx: /^start$/i, score: 84 }
+    ],
+    endDate: [
+      { rx: /end\s*date|flight\s*end/i, score: 100 },
+      { rx: /^end$/i, score: 84 }
+    ],
+    duration: [
+      { rx: /duration|^days$/i, score: 92 }
+    ]
   };
 
-  function matchHeaderField(headerText) {
-    const s = String(headerText || '').replace(/\s+/g, ' ').trim();
-    if (!s) return null;
-    if (
+  function isIgnoredHeader(s) {
+    return (
       /original\s*(media\s*)?cost/i.test(s)
       || /omnet\s*rate/i.test(s)
       || /rate\s*\(nett\)/i.test(s)
@@ -7379,13 +7507,35 @@ window.MEDIAPULSE_CONFIG = {
       || /(government|with-?holding)\s*tax/i.test(s)
       || /^est\.?\s*(cpc|cpcv|ctr|reach|click|complete|video|conversion)/i.test(s)
       || /^vlookup$|^[\(（]?\s*(vlookup|use\s*drop-?down)\s*[\)）]?$/i.test(s)
-    ) {
-      return null;
+    );
+  }
+
+  function matchHeaderCandidates(headerText) {
+    const s = String(headerText || '').replace(/\s+/g, ' ').trim();
+    if (!s || isIgnoredHeader(s)) return [];
+    const results = [];
+    for (const [field, rules] of Object.entries(META_MATCHERS)) {
+      // Field-specific disambiguation guards
+      if (field === 'placement' && (/position\s*\/\s*placement/i.test(s) || /placement\s*id/i.test(s))) continue;
+      if (field === 'publisher' && /media\s*(type|channel|cost|budget|plan|buy|spend|fee|rate|placement|category)/i.test(s)) continue;
+      if (field === 'version' && (
+        /creative\s*(type|format|spec|size|dimension|deadline|cutoff|due|status|fee|cost|prod)/i.test(s)
+        || /(plan|schedule|file|doc|revision|ms)\s*version/i.test(s)
+      )) continue;
+      let best = 0;
+      for (const rule of rules) {
+        if (rule.rx.test(s) && rule.score > best) best = rule.score;
+      }
+      if (best > 0) results.push({ field, score: best });
     }
-    for (const [field, patterns] of Object.entries(META_MATCHERS)) {
-      if (patterns.some(rx => rx.test(s))) return field;
-    }
-    return null;
+    return results;
+  }
+
+  function matchHeaderField(headerText) {
+    const cands = matchHeaderCandidates(headerText);
+    if (!cands.length) return null;
+    cands.sort((a, b) => b.score - a.score);
+    return cands[0].field;
   }
 
   function normalizeStatus(raw) {
@@ -7632,6 +7782,9 @@ window.MEDIAPULSE_CONFIG = {
     let currentYear = new Date().getFullYear();
 
     const grandParentRow = bestRowIdx > 1 ? sheet.rows[bestRowIdx - 2] : null;
+    const sampleRows = sheet.rows.slice(dataStartRow, Math.min(sheet.rows.length, dataStartRow + 55));
+    const fieldCandidates = []; // { field, col, score, hdr }
+
     for (let c = 0; c < headerRow.length; c++) {
       if (grandParentRow && grandParentRow[c]) {
         const ym = (grandParentRow[c].mergedText || '').match(/^(20\d{2})$/);
@@ -7656,26 +7809,28 @@ window.MEDIAPULSE_CONFIG = {
       columns.push({ index: c, label: combinedLabel });
 
       const parsedDate = parseDateHeader(cell.value !== '' ? cell.value : selfText, activeMonth, currentYear);
-      const matchedSelf = matchHeaderField(selfText);
-      const matchedParent = parentHasMetaHeaders ? matchHeaderField(parentText) : null;
-      const matchedGrand = !matchedSelf && !matchedParent ? matchHeaderField(grandParentText) : null;
-      const matched = matchedSelf || matchedParent || matchedGrand;
 
-      if (matched && !parsedDate) {
-        const activeHdr = selfText || parentText || grandParentText;
-        // Capture secondary "Media Channel" column (e.g. Newspaper, Owned Social, 3rd Party Social, KOL)
-        // when "Media Type" already occupies `mapping.channel` so the smart classifier sees both!
-        if (matched === 'channel' && mapping.channel !== -1 && mediaChannelCol === -1) {
-          mediaChannelCol = c;
-          continue;
-        }
-        // Prefer more specific headers over generic ones (e.g. "Buying Method" over "Buy Type", "Net Media Cost" over "Budget")
-        const shouldOverride =
-          (matched === 'buyingModel' && /buying\s*method/i.test(activeHdr))
-          || (matched === 'budget' && /^net(t)?\s*media\s*cost/i.test(activeHdr))
-          || (matched === 'impressions' && /^quantity$|^qty$|entitlement/i.test(activeHdr))
-          || (matched === 'format' && /^ad\s*format$/i.test(activeHdr));
-        if (mapping[matched] === -1 || shouldOverride) mapping[matched] = c;
+      // Evaluate self, split 2-row combined header (e.g. "Creative" + "Asset"), parent, and grandparent
+      const headerVariants = [
+        { txt: selfText, penalty: 0 },
+        { txt: [parentText, selfText].filter(Boolean).join(' '), penalty: 2 },
+        { txt: parentHasMetaHeaders ? parentText : '', penalty: 6 },
+        { txt: grandParentText, penalty: 10 }
+      ];
+      const bestByFieldForCol = {};
+      headerVariants.forEach(v => {
+        if (!v.txt) return;
+        matchHeaderCandidates(v.txt).forEach(cand => {
+          const adj = cand.score - v.penalty;
+          if (!bestByFieldForCol[cand.field] || adj > bestByFieldForCol[cand.field].score) {
+            bestByFieldForCol[cand.field] = { field: cand.field, col: c, score: adj, hdr: v.txt };
+          }
+        });
+      });
+
+      const colMatches = Object.values(bestByFieldForCol);
+      if (colMatches.length > 0 && !parsedDate) {
+        colMatches.forEach(m => fieldCandidates.push(m));
         continue;
       }
 
@@ -7698,22 +7853,94 @@ window.MEDIAPULSE_CONFIG = {
       }
     }
 
+    // Content-Intelligence Scoring: inspect sample data rows for every candidate column so
+    // exact semantic + populated columns ALWAYS beat weak fallbacks (e.g. "Creative Asset" beats "Segment",
+    // "Buying Method" beats empty "Buy Type", numeric cost columns beat text notes).
+    const FUNNEL_AUDIENCE_RX = /^(awareness|consideration|conversion|retargeting|prospecting|upper\s*funnel|mid\s*funnel|lower\s*funnel|mass|broad|acquisition|retention|loyalty|reach\s*(&|and)\s*awareness|brand\s*awareness|traffic|engagement)$/i;
+    const NUMERIC_FIELDS = new Set(['budget', 'clientCost', 'agencyFee', 'buyingRate', 'impressions']);
+    const TEXT_FIELDS = new Set(['version', 'publisher', 'placement', 'targeting', 'format', 'position', 'channel']);
+    const colProfileCache = {};
+    const getColProfile = (c) => {
+      if (colProfileCache[c]) return colProfileCache[c];
+      let nonEmpty = 0, numHits = 0, textHits = 0, kpiHits = 0, dateHits = 0, funnelHits = 0;
+      sampleRows.forEach(r => {
+        const cell = r[c];
+        const t = String(cell?.mergedText || cell?.text || '').trim();
+        if (!t || t === '-' || t === '—' || /^n\/?a$/i.test(t)) return;
+        nonEmpty++;
+        if (/\d/.test(t) && /^[\s$€£¥HKDUSDSGD,\d.\-+%()]+$/i.test(t) && !/^\d{4}-\d{2}-\d{2}$/.test(t) && !/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}$/.test(t)) numHits++;
+        else textHits++;
+        if (KPI_TOKEN_RX.test(t)) kpiHits++;
+        if (cell?.value instanceof Date || /^\d{4}-\d{2}-\d{2}$/.test(t) || /^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}$/.test(t)) dateHits++;
+        if (FUNNEL_AUDIENCE_RX.test(t)) funnelHits++;
+      });
+      colProfileCache[c] = { nonEmpty, numHits, textHits, kpiHits, dateHits, funnelHits };
+      return colProfileCache[c];
+    };
+
+    const scoredCandidates = fieldCandidates.map(cand => {
+      const prof = getColProfile(cand.col);
+      let bonus = 0;
+      if (prof.nonEmpty === 0) {
+        bonus -= 45; // Penalize completely blank placeholder columns
+      } else {
+        if (NUMERIC_FIELDS.has(cand.field)) {
+          if (prof.numHits >= 1) bonus += 15;
+          else if (prof.textHits >= 2) bonus -= 35;
+        }
+        if (TEXT_FIELDS.has(cand.field)) {
+          if (prof.textHits >= 1) bonus += 12;
+          else if (prof.numHits >= 3 && prof.textHits === 0) bonus -= 30;
+        }
+        if (cand.field === 'buyingModel' && prof.kpiHits >= 1) bonus += 20;
+        if ((cand.field === 'startDate' || cand.field === 'endDate') && prof.dateHits >= 1) bonus += 20;
+        // If a "Segment" column contains funnel/audience labels (Awareness, Mass, Retargeting),
+        // steer it toward `targeting` and away from `version`!
+        if (cand.field === 'version' && /\bsegment\b/i.test(cand.hdr) && prof.funnelHits >= 1) {
+          bonus -= 28;
+        }
+        if (cand.field === 'targeting' && /\bsegment\b/i.test(cand.hdr) && prof.funnelHits >= 1) {
+          bonus += 18;
+        }
+      }
+      return { ...cand, totalScore: cand.score + bonus };
+    });
+
+    // Global priority assignment: highest-confidence (field, col) pairs claim slots first!
+    scoredCandidates.sort((a, b) => (b.totalScore - a.totalScore) || (a.col - b.col));
+    const claimedCols = new Set();
+    for (const cand of scoredCandidates) {
+      if (cand.totalScore <= 0) continue;
+      if (cand.field === 'channel') {
+        if (mapping.channel === -1 && !claimedCols.has(cand.col)) {
+          mapping.channel = cand.col;
+          claimedCols.add(cand.col);
+        } else if (mediaChannelCol === -1 && !claimedCols.has(cand.col)) {
+          // Capture secondary "Media Channel" column (e.g. Newspaper, Owned Social, 3rd Party Social, KOL)
+          mediaChannelCol = cand.col;
+          claimedCols.add(cand.col);
+        }
+        continue;
+      }
+      if (mapping[cand.field] !== undefined && mapping[cand.field] === -1 && !claimedCols.has(cand.col)) {
+        mapping[cand.field] = cand.col;
+        claimedCols.add(cand.col);
+      }
+    }
+
     // If `placement` wasn't explicitly found, use `format` (e.g. "Ad Format" / "Format") as placement
     if (mapping.placement === -1 && mapping.format !== -1) {
       mapping.placement = mapping.format;
       mapping.format = -1;
-      // Optional: if a secondary Dimensions / Creative Spec column exists, attach it to `format`
+      // Optional: if a secondary Dimensions / Creative Spec / Creative Type column exists, attach it to `format`
       for (let c = 0; c < columns.length; c++) {
-        if (c === mapping.placement) continue;
-        if (/dimension|creative\s*size|creative\s*spec/i.test(columns[c].label)) {
+        if (c === mapping.placement || claimedCols.has(c)) continue;
+        if (/dimension|creative\s*size|creative\s*spec|creative\s*type/i.test(columns[c].label)) {
           mapping.format = c;
           break;
         }
       }
     }
-
-    // Sample data rows for content-intelligence fallbacks & paired Value+Unit detection
-    const sampleRows = sheet.rows.slice(dataStartRow, Math.min(sheet.rows.length, dataStartRow + 55));
 
     // Content/Positional Fallback for Media (Publisher):
     // If Publisher/Media wasn't matched by header text, check for an unmapped text column sitting
