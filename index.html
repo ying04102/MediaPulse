@@ -2180,6 +2180,516 @@ html, body {
   min-height: 18px;
 }
 
+
+/* =========================================================================
+   PUBLIC SAAS HOMEPAGE + WORKSPACE SWITCHER + INTERACTIVE DEMO BANNER
+   ========================================================================= */
+.sb-ws-box {
+  padding: 0 14px 10px;
+}
+.sb-ws-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.sb-ws-add {
+  border: none;
+  background: rgba(99, 102, 241, .2);
+  color: #C7D2FE;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background .14s;
+}
+.sb-ws-add:hover {
+  background: rgba(99, 102, 241, .4);
+  color: #FFFFFF;
+}
+.sb-ws-select {
+  background: rgba(99, 102, 241, .16);
+  border-color: rgba(129, 140, 248, .35);
+}
+.ws-admin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+}
+
+.auth-modal-backdrop {
+  background: rgba(15, 23, 42, .68);
+  backdrop-filter: blur(5px);
+}
+.onb-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #F1F5F9;
+  font-size: 12px;
+}
+
+.demo-mode-banner {
+  position: fixed;
+  bottom: 14px;
+  right: 18px;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-radius: 12px;
+  background: #0F172A;
+  color: #F8FAFC;
+  font-size: 12.5px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, .35);
+  border: 1px solid rgba(129, 140, 248, .35);
+}
+.demo-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Landing Page Overlay */
+.landing-root {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: #F8FAFC;
+  overflow-y: auto;
+  color: #0F172A;
+}
+.lp-nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, .92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #E2E8F0;
+}
+.lp-nav-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.lp-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.lp-brand-name {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.1;
+}
+.lp-brand-sub {
+  font-size: 11px;
+  color: #64748B;
+}
+.lp-nav-links {
+  display: flex;
+  gap: 22px;
+}
+.lp-nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+  text-decoration: none;
+}
+.lp-nav-links a:hover { color: #4F46E5; }
+.lp-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lp-main {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+}
+.lp-hero {
+  text-align: center;
+  padding: 58px 0 38px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.lp-eyebrow {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #EEF2FF;
+  color: #4338CA;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 18px;
+}
+.lp-h1 {
+  margin: 0;
+  font-size: clamp(30px, 4.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -.025em;
+  color: #0F172A;
+}
+.lp-lead {
+  margin: 18px auto 0;
+  max-width: 680px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #475569;
+}
+.lp-hero-ctas {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.lp-cta-lg {
+  padding: 12px 22px;
+  font-size: 14.5px;
+  border-radius: 10px;
+}
+.lp-signin-link {
+  font-size: 13.5px;
+  margin-left: 6px;
+}
+.lp-trust-strip {
+  margin-top: 22px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+/* Interactive Product Mockup */
+.lp-preview-sec {
+  margin-top: 8px;
+}
+.lp-mock-shell {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 20px 50px rgba(15, 23, 42, .08);
+  overflow: hidden;
+}
+.lp-mock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #0F172A;
+  flex-wrap: wrap;
+}
+.lp-mock-dots {
+  display: flex;
+  gap: 6px;
+}
+.lp-mock-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #334155;
+}
+.lp-mock-dots span:nth-child(1) { background: #EF4444; }
+.lp-mock-dots span:nth-child(2) { background: #F59E0B; }
+.lp-mock-dots span:nth-child(3) { background: #10B981; }
+.lp-mock-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lp-tab {
+  border: 1px solid rgba(255, 255, 255, .14);
+  background: transparent;
+  color: #CBD5E1;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .14s;
+}
+.lp-tab:hover { background: rgba(255, 255, 255, .08); color: #FFFFFF; }
+.lp-tab.active {
+  background: #4F46E5;
+  border-color: #6366F1;
+  color: #FFFFFF;
+}
+.lp-mock-body {
+  padding: 18px 20px;
+}
+.lp-fc-header,
+.lp-fc-row {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr .8fr .85fr 1.6fr;
+  align-items: center;
+  gap: 12px;
+}
+.lp-fc-header {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
+  letter-spacing: .04em;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #E2E8F0;
+}
+.lp-fc-grp {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 6px 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1E293B;
+}
+.lp-fc-row {
+  padding: 10px 6px;
+  border-bottom: 1px solid #F1F5F9;
+  font-size: 12.5px;
+}
+.lp-fc-row:last-child { border-bottom: none; }
+.lp-st-pill {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lp-fc-track {
+  position: relative;
+  height: 28px;
+  background: repeating-linear-gradient(90deg, #F8FAFC 0, #F8FAFC 24%, #E2E8F0 24%, #E2E8F0 25%);
+  border-radius: 6px;
+}
+.lp-bar {
+  position: absolute;
+  top: 4px;
+  height: 20px;
+  border-radius: 5px;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.lp-diamond {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  transform: rotate(45deg);
+  border: 2px solid #FFFFFF;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+}
+.lp-diamond.is-cleared {
+  background: #FFFFFF;
+  border-color: #10B981;
+}
+
+.lp-mock-top-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.lp-mock-kpi {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.lp-mock-kpi span { font-size: 11px; font-weight: 600; color: #64748B; }
+.lp-mock-kpi strong { font-size: 20px; font-weight: 800; color: #0F172A; }
+.lp-kpi-red { background: #FEF2F2; border-color: #FECACA; }
+.lp-kpi-red strong { color: #DC2626; }
+.lp-kpi-amber { background: #FFFBEB; border-color: #FDE68A; }
+.lp-kpi-amber strong { color: #D97706; }
+.lp-kpi-indigo strong { color: #4F46E5; }
+
+.lp-mock-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.lp-mock-alert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+}
+.lp-pill {
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lp-mock-alert-txt {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  font-size: 12.5px;
+}
+.lp-mock-alert-txt span { font-size: 11.5px; color: #64748B; }
+.lp-mock-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #4F46E5;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+}
+.lp-mock-snooze {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #E2E8F0;
+  font-size: 11px;
+  color: #64748B;
+}
+
+.lp-rbac-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+.lp-rbac-card {
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+}
+.lp-rbac-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.lp-rbac-card ul {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: #334155;
+}
+
+/* Feature & Steps Grid */
+.lp-features, .lp-how {
+  margin-top: 64px;
+}
+.lp-sec-head {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.lp-sec-head h2 {
+  margin: 0 0 6px;
+  font-size: 26px;
+  font-weight: 800;
+  color: #0F172A;
+}
+.lp-feat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.lp-feat-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+}
+.lp-feat-ico {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.lp-feat-card h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+}
+.lp-feat-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #475569;
+}
+
+.lp-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.lp-step-card {
+  padding: 20px;
+  border-radius: 14px;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  text-align: center;
+}
+.lp-step-num {
+  width: 34px;
+  height: 34px;
+  margin: 0 auto 10px;
+  border-radius: 999px;
+  background: #4F46E5;
+  color: #FFFFFF;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lp-step-card h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; }
+.lp-step-card p { margin: 0; font-size: 13px; color: #475569; }
+
+.lp-footer {
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid #E2E8F0;
+  font-size: 12.5px;
+  color: #64748B;
+  background: #FFFFFF;
+}
+
+@media (max-width: 900px) {
+  .lp-nav-links { display: none; }
+  .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
+  .lp-fc-header, .lp-fc-row { grid-template-columns: 1.2fr 1fr .8fr; }
+  .lp-fc-header span:nth-child(n+4), .lp-fc-row > div:nth-child(n+4) { display: none; }
+}
+
   </style>
 </head>
 <body>
@@ -3056,14 +3566,23 @@ window.MEDIAPULSE_CONFIG = {
   function createDefaultOrgData() {
     const today = todayISO();
     const users = [
-      { id: 'u_clare',  name: 'Clare Wong', email: 'clare.wong@agency.com',  isSuperAdmin: true },
-      { id: 'u_marcus', name: 'Marcus Tan', email: 'marcus.tan@agency.com',  isSuperAdmin: false },
-      { id: 'u_vivian', name: 'Vivian Lam', email: 'vivian.lam@agency.com',  isSuperAdmin: false },
-      { id: 'u_kevin',  name: 'Kevin Lau',  email: 'kevin.lau@agency.com',   isSuperAdmin: false }
+      { id: 'u_clare',  name: 'Clare Wong', email: 'clare.wong@agency.com' },
+      { id: 'u_marcus', name: 'Marcus Tan', email: 'marcus.tan@agency.com' },
+      { id: 'u_vivian', name: 'Vivian Lam', email: 'vivian.lam@agency.com' },
+      { id: 'u_kevin',  name: 'Kevin Lau',  email: 'kevin.lau@agency.com' }
+    ];
+    const workspaces = [
+      { id: 'ws_clare', name: "Clare's Workspace", createdBy: 'u_clare', createdAt: today }
+    ];
+    const workspaceMemberships = [
+      { id: 'wsm_1', workspaceId: 'ws_clare', userId: 'u_clare',  role: 'super_admin' },
+      { id: 'wsm_2', workspaceId: 'ws_clare', userId: 'u_marcus', role: 'member' },
+      { id: 'wsm_3', workspaceId: 'ws_clare', userId: 'u_vivian', role: 'member' },
+      { id: 'wsm_4', workspaceId: 'ws_clare', userId: 'u_kevin',  role: 'member' }
     ];
     const teams = [
-      { id: 'team_retail', name: 'Retail & FMCG Team',   seatLimit: 5, createdAt: today },
-      { id: 'team_luxury', name: 'Beauty & Luxury Team', seatLimit: 5, createdAt: today }
+      { id: 'team_retail', workspaceId: 'ws_clare', name: 'Retail & FMCG Team',   seatLimit: 5, createdAt: today },
+      { id: 'team_luxury', workspaceId: 'ws_clare', name: 'Beauty & Luxury Team', seatLimit: 5, createdAt: today }
     ];
     const memberships = [
       { id: 'mem_1', teamId: 'team_retail', userId: 'u_clare',  role: 'manager' },
@@ -3074,10 +3593,13 @@ window.MEDIAPULSE_CONFIG = {
     ];
     return {
       users,
+      workspaces,
+      workspaceMemberships,
       teams,
       memberships,
       invites: [],
       activeUserId: 'u_clare',
+      activeWorkspaceId: 'ws_clare',
       activeTeamId: 'team_retail',
       userSnoozes: {},
       activityLogs: [
@@ -3089,8 +3611,86 @@ window.MEDIAPULSE_CONFIG = {
           action: 'workspace_init',
           entityType: 'team',
           entityId: 'team_retail',
-          summary: 'Enabled Multi-Team & Seat Permissions (3 / 5 seats active)',
+          summary: 'Enabled Multi-Workspace & Seat Permissions',
           createdAt: new Date().toISOString()
+        }
+      ]
+    };
+  }
+
+  function createStarterSampleForTeam(teamId, ownerUser) {
+    const today = todayISO();
+    const campId = uid('camp');
+    const pl1 = uid('pl');
+    const pl2 = uid('pl');
+    const pl3 = uid('pl');
+    const ownerName = ownerUser?.name || 'Planner';
+    const ownerId = ownerUser?.id || '';
+    return {
+      campaigns: [
+        {
+          id: campId,
+          teamId,
+          client: 'Sample Client — Apex Goods',
+          brand: 'Apex',
+          name: 'Q1 Integrated Brand Launch (Sample)',
+          msNumber: 'MP/MS/SAMPLE-01',
+          planVersion: 'R0',
+          market: 'HK / APAC',
+          currency: 'HKD',
+          totalBudget: 120000,
+          startDate: addDaysStr(today, 2),
+          endDate: addDaysStr(today, 30),
+          owner: ownerName,
+          notes: 'Starter sample campaign — feel free to edit or delete once you upload your own Excel media plan.',
+          updatedByName: ownerName,
+          createdAt: today
+        }
+      ],
+      placements: [
+        {
+          id: pl1, teamId, campaignId: campId, channel: 'Digital', publisher: 'YouTube (OMGP)',
+          placementName: '15s Non-Skip In-Stream', version: 'Hero Launch 15s', format: '16:9 HD Video', position: 'In-Stream',
+          buyingRate: 0.18, buyingModel: 'CPV', budget: 55000, mediaCostNett: 52000, agencyFee: 3000, clientCost: 55000,
+          impressions: 288889, entitlementRaw: 288889, entitlementUnit: 'Views', status: 'Confirmed',
+          startDate: addDaysStr(today, 2), endDate: addDaysStr(today, 23),
+          flights: [{ startDate: addDaysStr(today, 2), endDate: addDaysStr(today, 23), label: 'Hero Launch 15s' }],
+          owner: ownerName, ioNumber: '', targeting: 'P18-44 Lifestyle & Fitness Enthusiasts', notes: '',
+          cutoffs: { io: addDaysStr(today, 1), material: addDaysStr(today, 1), trafficking: '' },
+          customMilestones: [], endingReviewed: false, updatedByName: ownerName, updatedAt: new Date().toISOString()
+        },
+        {
+          id: pl2, teamId, campaignId: campId, channel: 'Social', publisher: 'Meta',
+          placementName: 'IG & FB Reels Boosting', version: 'Promo Offer', format: '9:16 Reels', position: 'Feed + Reels',
+          buyingRate: 30, buyingModel: 'CPM', budget: 35000, mediaCostNett: 33500, agencyFee: 1500, clientCost: 35000,
+          impressions: 1116667, entitlementRaw: 1116667, entitlementUnit: 'Impressions', status: 'Planned',
+          startDate: addDaysStr(today, 3), endDate: addDaysStr(today, 30),
+          flights: [{ startDate: addDaysStr(today, 3), endDate: addDaysStr(today, 30), label: 'Promo Offer' }],
+          owner: ownerName, ioNumber: '', targeting: 'P25-44 Online Shoppers', notes: '',
+          cutoffs: { io: '', material: addDaysStr(today, 2), trafficking: '' },
+          customMilestones: [], endingReviewed: false, updatedByName: ownerName, updatedAt: new Date().toISOString()
+        },
+        {
+          id: pl3, teamId, campaignId: campId, channel: '3PP Social', publisher: 'HolidaySmart',
+          placementName: 'IG Feed Post + Story', version: 'KOL Collaboration', format: 'Carousel + Story', position: 'Publisher Page',
+          buyingRate: 0, buyingModel: 'Package', budget: 30000, mediaCostNett: 28500, agencyFee: 1500, clientCost: 30000,
+          impressions: 180000, entitlementRaw: 180000, entitlementUnit: 'Views', status: 'Pending',
+          startDate: addDaysStr(today, 5), endDate: addDaysStr(today, 19),
+          flights: [{ startDate: addDaysStr(today, 5), endDate: addDaysStr(today, 19), label: 'KOL Collaboration' }],
+          owner: ownerName, ioNumber: '', targeting: 'Mass HK', notes: '',
+          cutoffs: { io: '', material: '', trafficking: '' },
+          customMilestones: [{ id: uid('ms'), label: 'KOL Draft Review', date: addDaysStr(today, 2), done: false }],
+          endingReviewed: false, updatedByName: ownerName, updatedAt: new Date().toISOString()
+        }
+      ],
+      tasks: [
+        {
+          id: uid('tsk'), teamId, clientName: 'Sample Client — Apex Goods', campaignId: campId,
+          mediaName: 'YouTube (OMGP)', placementId: pl1,
+          title: 'Confirm final 15s master video & UTM click tags with Ad Ops',
+          category: 'Trafficking / Ad Ops', status: 'To Do', priority: 'High',
+          dueDate: addDaysStr(today, 1), assigneeUserId: ownerId, owner: ownerName,
+          createdByUserId: ownerId, notes: 'Sample task — only visible to you & Team Managers.', createdAt: today
         }
       ]
     };
@@ -3183,10 +3783,13 @@ window.MEDIAPULSE_CONFIG = {
     const defaults = createDefaultOrgData();
     const state = {
       users: Array.isArray(rawState.users) && rawState.users.length ? rawState.users : defaults.users,
+      workspaces: Array.isArray(rawState.workspaces) && rawState.workspaces.length ? rawState.workspaces : defaults.workspaces,
+      workspaceMemberships: Array.isArray(rawState.workspaceMemberships) && rawState.workspaceMemberships.length ? rawState.workspaceMemberships : defaults.workspaceMemberships,
       teams: Array.isArray(rawState.teams) && rawState.teams.length ? rawState.teams : defaults.teams,
       memberships: Array.isArray(rawState.memberships) && rawState.memberships.length ? rawState.memberships : defaults.memberships,
       invites: Array.isArray(rawState.invites) ? rawState.invites : [],
       activeUserId: rawState.activeUserId || defaults.activeUserId,
+      activeWorkspaceId: rawState.activeWorkspaceId || defaults.activeWorkspaceId,
       activeTeamId: rawState.activeTeamId || defaults.activeTeamId,
       campaigns: Array.isArray(rawState.campaigns) ? rawState.campaigns : [],
       placements: Array.isArray(rawState.placements) ? rawState.placements : [],
@@ -3195,8 +3798,13 @@ window.MEDIAPULSE_CONFIG = {
       activityLogs: Array.isArray(rawState.activityLogs) ? rawState.activityLogs : defaults.activityLogs
     };
 
+    const primaryWsId = state.workspaces[0].id;
     const primaryTeamId = state.teams[0].id;
-    let migrated = !Array.isArray(rawState.teams) || rawState.teams.length === 0;
+    let migrated = !Array.isArray(rawState.teams) || rawState.teams.length === 0 || !Array.isArray(rawState.workspaces) || rawState.workspaces.length === 0;
+
+    state.teams.forEach(t => {
+      if (!t.workspaceId) { t.workspaceId = primaryWsId; migrated = true; }
+    });
 
     // Migrate existing campaigns/placements/tasks into primary team if they don't have teamId yet
     state.campaigns.forEach(c => {
@@ -3295,12 +3903,21 @@ window.MEDIAPULSE_CONFIG = {
       );
     }
 
-    // Ensure activeUserId & activeTeamId are valid
+    // Ensure activeUserId, activeWorkspaceId & activeTeamId are valid
     if (!state.users.some(u => u.id === state.activeUserId)) state.activeUserId = state.users[0].id;
-    const activeUser = state.users.find(u => u.id === state.activeUserId);
-    const allowedTeams = activeUser.isSuperAdmin
-      ? state.teams
-      : state.teams.filter(t => state.memberships.some(m => m.teamId === t.id && m.userId === activeUser.id));
+    const activeUserId = state.activeUserId;
+    const allowedWs = state.workspaces.filter(w =>
+      state.workspaceMemberships.some(wm => wm.workspaceId === w.id && wm.userId === activeUserId)
+      || state.teams.some(t => t.workspaceId === w.id && state.memberships.some(m => m.teamId === t.id && m.userId === activeUserId))
+    );
+    if (!allowedWs.some(w => w.id === state.activeWorkspaceId) && allowedWs.length > 0) {
+      state.activeWorkspaceId = allowedWs[0].id;
+    }
+    const isWsSuper = state.workspaceMemberships.some(wm => wm.workspaceId === state.activeWorkspaceId && wm.userId === activeUserId && wm.role === 'super_admin');
+    const allowedTeams = state.teams.filter(t =>
+      t.workspaceId === state.activeWorkspaceId
+      && (isWsSuper || state.memberships.some(m => m.teamId === t.id && m.userId === activeUserId))
+    );
     if (!allowedTeams.some(t => t.id === state.activeTeamId) && allowedTeams.length > 0) {
       state.activeTeamId = allowedTeams[0].id;
     }
@@ -3321,13 +3938,27 @@ window.MEDIAPULSE_CONFIG = {
 
     hydrateFromCloud(cloudState) {
       const users = Array.isArray(cloudState.users) ? cloudState.users : [];
+      const workspaces = Array.isArray(cloudState.workspaces) ? cloudState.workspaces : [];
+      const workspaceMemberships = Array.isArray(cloudState.workspaceMemberships) ? cloudState.workspaceMemberships : [];
       const teams = Array.isArray(cloudState.teams) ? cloudState.teams : [];
       const memberships = Array.isArray(cloudState.memberships) ? cloudState.memberships : [];
       const activeUserId = cloudState.activeUserId || users[0]?.id || '';
-      const activeUser = users.find(u => u.id === activeUserId);
-      const allowedTeams = activeUser?.isSuperAdmin
-        ? teams
-        : teams.filter(t => memberships.some(m => m.teamId === t.id && m.userId === activeUserId));
+
+      const allowedWs = workspaces.filter(w =>
+        workspaceMemberships.some(wm => wm.workspaceId === w.id && wm.userId === activeUserId)
+        || teams.some(t => t.workspaceId === w.id && memberships.some(m => m.teamId === t.id && m.userId === activeUserId))
+        || w.createdBy === activeUserId
+      );
+      const desiredWsId = cloudState.activeWorkspaceId;
+      const activeWorkspaceId = allowedWs.some(w => w.id === desiredWsId)
+        ? desiredWsId
+        : (allowedWs[0]?.id || '');
+
+      const isWsSuper = workspaceMemberships.some(wm => wm.workspaceId === activeWorkspaceId && wm.userId === activeUserId && wm.role === 'super_admin');
+      const allowedTeams = teams.filter(t =>
+        t.workspaceId === activeWorkspaceId
+        && (isWsSuper || memberships.some(m => m.teamId === t.id && m.userId === activeUserId))
+      );
       const desiredTeamId = cloudState.activeTeamId;
       const activeTeamId = allowedTeams.some(t => t.id === desiredTeamId)
         ? desiredTeamId
@@ -3335,10 +3966,13 @@ window.MEDIAPULSE_CONFIG = {
 
       this.state = {
         users,
+        workspaces,
+        workspaceMemberships,
         teams,
         memberships,
         invites: Array.isArray(cloudState.invites) ? cloudState.invites : [],
         activeUserId,
+        activeWorkspaceId,
         activeTeamId,
         campaigns: Array.isArray(cloudState.campaigns) ? cloudState.campaigns : [],
         placements: Array.isArray(cloudState.placements) ? cloudState.placements : [],
@@ -3395,46 +4029,81 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     // =========================================================================
-    // MULTI-TEAM, SEATS & RBAC PERMISSIONS
+    // MULTI-WORKSPACE, MULTI-TEAM, SEATS & WORKSPACE-SCOPED RBAC PERMISSIONS
     // =========================================================================
     getCurrentUser() {
-      return this.state.users.find(u => u.id === this.state.activeUserId) || this.state.users[0] || { id: 'u_clare', name: 'Clare Wong', email: '', isSuperAdmin: true };
+      return this.state.users.find(u => u.id === this.state.activeUserId) || this.state.users[0] || { id: 'u_clare', name: 'Clare Wong', email: '' };
     }
 
     getAllUsers() {
       return this.state.users || [];
     }
 
-    getAccessibleTeams(userId) {
+    getAccessibleWorkspaces(userId) {
       const uidVal = userId || this.state.activeUserId;
-      const u = this.state.users.find(x => x.id === uidVal);
-      if (!u) return [];
-      if (u.isSuperAdmin) return this.state.teams;
-      const memberTeamIds = new Set(this.state.memberships.filter(m => m.userId === u.id).map(m => m.teamId));
-      return this.state.teams.filter(t => memberTeamIds.has(t.id));
+      if (!uidVal) return [];
+      const wsIds = new Set();
+      (this.state.workspaceMemberships || []).forEach(wm => {
+        if (wm.userId === uidVal) wsIds.add(wm.workspaceId);
+      });
+      (this.state.memberships || []).forEach(m => {
+        if (m.userId === uidVal) {
+          const t = (this.state.teams || []).find(x => x.id === m.teamId);
+          if (t && t.workspaceId) wsIds.add(t.workspaceId);
+        }
+      });
+      return (this.state.workspaces || []).filter(w => wsIds.has(w.id) || w.createdBy === uidVal);
+    }
+
+    getActiveWorkspace() {
+      const list = this.getAccessibleWorkspaces();
+      return list.find(w => w.id === this.state.activeWorkspaceId) || list[0] || null;
+    }
+
+    getActiveWorkspaceId() {
+      return this.getActiveWorkspace()?.id || '';
+    }
+
+    isWorkspaceSuperAdmin(workspaceId, userId) {
+      const wsId = workspaceId || this.getActiveWorkspaceId();
+      const uidVal = userId || this.state.activeUserId;
+      if (!wsId || !uidVal) return false;
+      return (this.state.workspaceMemberships || []).some(
+        wm => wm.workspaceId === wsId && wm.userId === uidVal && wm.role === 'super_admin'
+      );
+    }
+
+    getAccessibleTeams(userId, workspaceId) {
+      const uidVal = userId || this.state.activeUserId;
+      const wsId = workspaceId || this.getActiveWorkspaceId();
+      if (!uidVal || !wsId) return [];
+      const wsTeams = (this.state.teams || []).filter(t => t.workspaceId === wsId);
+      if (this.isWorkspaceSuperAdmin(wsId, uidVal)) return wsTeams;
+      const memberTeamIds = new Set((this.state.memberships || []).filter(m => m.userId === uidVal).map(m => m.teamId));
+      return wsTeams.filter(t => memberTeamIds.has(t.id));
     }
 
     getActiveTeam() {
       const teams = this.getAccessibleTeams();
-      return teams.find(t => t.id === this.state.activeTeamId) || teams[0] || this.state.teams[0];
+      return teams.find(t => t.id === this.state.activeTeamId) || teams[0] || null;
     }
 
     getActiveTeamId() {
-      return this.getActiveTeam()?.id || 'team_retail';
+      return this.getActiveTeam()?.id || '';
     }
 
     getUserRoleInTeam(teamId, userId) {
       const uidVal = userId || this.state.activeUserId;
       const tid = teamId || this.getActiveTeamId();
-      const u = this.state.users.find(x => x.id === uidVal);
-      if (!u) return null;
-      if (u.isSuperAdmin) return 'manager';
-      const mem = this.state.memberships.find(m => m.teamId === tid && m.userId === u.id);
+      if (!uidVal || !tid) return null;
+      const team = (this.state.teams || []).find(t => t.id === tid);
+      if (team && this.isWorkspaceSuperAdmin(team.workspaceId, uidVal)) return 'manager';
+      const mem = (this.state.memberships || []).find(m => m.teamId === tid && m.userId === uidVal);
       return mem ? mem.role : null;
     }
 
     isCurrentSuperAdmin() {
-      return Boolean(this.getCurrentUser()?.isSuperAdmin);
+      return this.isWorkspaceSuperAdmin(this.getActiveWorkspaceId());
     }
 
     isCurrentManager(teamId) {
@@ -3445,13 +4114,27 @@ window.MEDIAPULSE_CONFIG = {
     canManageSeats() { return this.isCurrentManager(); }
     canManageTeams() { return this.isCurrentSuperAdmin(); }
 
+    setActiveWorkspace(workspaceId) {
+      const accessibleWs = this.getAccessibleWorkspaces();
+      if (!accessibleWs.some(w => w.id === workspaceId)) return false;
+      this.state.activeWorkspaceId = workspaceId;
+      const wsTeams = this.getAccessibleTeams(this.state.activeUserId, workspaceId);
+      this.state.activeTeamId = wsTeams[0]?.id || '';
+      this.save();
+      return true;
+    }
+
     setActiveUser(userId) {
       const u = this.state.users.find(x => x.id === userId);
       if (!u) return false;
       this.state.activeUserId = u.id;
-      const accessible = this.getAccessibleTeams(u.id);
-      if (!accessible.some(t => t.id === this.state.activeTeamId) && accessible.length > 0) {
-        this.state.activeTeamId = accessible[0].id;
+      const accessibleWs = this.getAccessibleWorkspaces(u.id);
+      if (!accessibleWs.some(w => w.id === this.state.activeWorkspaceId)) {
+        this.state.activeWorkspaceId = accessibleWs[0]?.id || '';
+      }
+      const accessibleTeams = this.getAccessibleTeams(u.id, this.state.activeWorkspaceId);
+      if (!accessibleTeams.some(t => t.id === this.state.activeTeamId)) {
+        this.state.activeTeamId = accessibleTeams[0]?.id || '';
       }
       this.save();
       return true;
@@ -3465,9 +4148,109 @@ window.MEDIAPULSE_CONFIG = {
       return true;
     }
 
+    getWorkspaceMembers(workspaceId) {
+      const wsId = workspaceId || this.getActiveWorkspaceId();
+      if (!wsId) return [];
+      const map = new Map();
+      (this.state.workspaceMemberships || [])
+        .filter(wm => wm.workspaceId === wsId)
+        .forEach(wm => {
+          const u = this.state.users.find(x => x.id === wm.userId);
+          if (u) map.set(u.id, { userId: u.id, name: u.name, email: u.email, workspaceRole: wm.role, teams: [] });
+        });
+      const wsTeams = (this.state.teams || []).filter(t => t.workspaceId === wsId);
+      wsTeams.forEach(t => {
+        (this.state.memberships || []).filter(m => m.teamId === t.id).forEach(m => {
+          const u = this.state.users.find(x => x.id === m.userId);
+          if (!u) return;
+          if (!map.has(u.id)) map.set(u.id, { userId: u.id, name: u.name, email: u.email, workspaceRole: 'member', teams: [] });
+          map.get(u.id).teams.push({ teamId: t.id, teamName: t.name, role: m.role });
+        });
+      });
+      return Array.from(map.values());
+    }
+
+    createWorkspace({ name, firstTeamName, seatLimit, includeSample }) {
+      const cleanWsName = String(name || '').trim();
+      const cleanTeamName = String(firstTeamName || 'Core Media Team').trim();
+      if (!cleanWsName) throw new Error('Workspace name is required.');
+      const curUser = this.getCurrentUser();
+      const ws = {
+        id: uid('ws'),
+        name: cleanWsName,
+        createdBy: curUser.id,
+        createdAt: todayISO()
+      };
+      const team = {
+        id: uid('team'),
+        workspaceId: ws.id,
+        name: cleanTeamName,
+        seatLimit: Math.max(1, Number(seatLimit) || 10),
+        createdAt: todayISO()
+      };
+      const wsm = { id: uid('wsm'), workspaceId: ws.id, userId: curUser.id, role: 'super_admin' };
+      const tm = { id: uid('mem'), teamId: team.id, userId: curUser.id, role: 'manager' };
+
+      this.state.workspaces.push(ws);
+      this.state.workspaceMemberships.push(wsm);
+      this.state.teams.push(team);
+      this.state.memberships.push(tm);
+      this.state.activeWorkspaceId = ws.id;
+      this.state.activeTeamId = team.id;
+
+      let sampleBundle = null;
+      if (includeSample) {
+        sampleBundle = createStarterSampleForTeam(team.id, curUser);
+        this.state.campaigns.unshift(...sampleBundle.campaigns);
+        this.state.placements.push(...sampleBundle.placements);
+        this.state.tasks.unshift(...sampleBundle.tasks);
+      }
+
+      this.logActivity('workspace_created', 'workspace', ws.id, `Created workspace "${cleanWsName}" with team "${cleanTeamName}"`, team.id);
+      this.save({ type: 'workspace_create_with_team', workspace: ws, team, includeSample: Boolean(includeSample), sampleBundle });
+      return { workspace: ws, team };
+    }
+
+    renameWorkspace(workspaceId, newName) {
+      const wsId = workspaceId || this.getActiveWorkspaceId();
+      if (!this.isWorkspaceSuperAdmin(wsId)) throw new Error('Only Workspace Super Admins can rename the workspace.');
+      const ws = this.state.workspaces.find(w => w.id === wsId);
+      if (!ws) return null;
+      const clean = String(newName || '').trim();
+      if (!clean) throw new Error('Workspace name cannot be empty.');
+      ws.name = clean;
+      this.logActivity('workspace_renamed', 'workspace', wsId, `Renamed workspace to "${clean}"`);
+      this.save({ type: 'workspace_update', workspace: ws });
+      return ws;
+    }
+
+    setWorkspaceAdminRole(workspaceId, userId, newRole) {
+      const wsId = workspaceId || this.getActiveWorkspaceId();
+      if (!this.isWorkspaceSuperAdmin(wsId)) throw new Error('Only Workspace Super Admins can change workspace admin access.');
+      const valid = newRole === 'super_admin' ? 'super_admin' : 'member';
+      const existing = (this.state.workspaceMemberships || []).find(wm => wm.workspaceId === wsId && wm.userId === userId);
+      if (existing && existing.role === 'super_admin' && valid === 'member') {
+        const adminCount = this.state.workspaceMemberships.filter(wm => wm.workspaceId === wsId && wm.role === 'super_admin').length;
+        if (adminCount <= 1) throw new Error('A workspace must keep at least 1 Workspace Super Admin.');
+      }
+      let record;
+      if (existing) {
+        existing.role = valid;
+        record = existing;
+      } else {
+        record = { id: uid('wsm'), workspaceId: wsId, userId, role: valid };
+        this.state.workspaceMemberships.push(record);
+      }
+      const u = this.state.users.find(x => x.id === userId);
+      this.logActivity('workspace_admin_changed', 'workspace', wsId, `${valid === 'super_admin' ? 'Promoted' : 'Removed'} ${u?.name || 'member'} ${valid === 'super_admin' ? 'to' : 'from'} Workspace Super Admin`);
+      this.save({ type: 'workspace_membership_upsert', membership: record });
+      return record;
+    }
+
     getTeamMembers(teamId) {
       const tid = teamId || this.getActiveTeamId();
-      return this.state.memberships
+      const team = (this.state.teams || []).find(t => t.id === tid);
+      return (this.state.memberships || [])
         .filter(m => m.teamId === tid)
         .map(m => {
           const u = this.state.users.find(x => x.id === m.userId);
@@ -3478,7 +4261,7 @@ window.MEDIAPULSE_CONFIG = {
             name: u.name,
             email: u.email,
             role: m.role,
-            isSuperAdmin: Boolean(u.isSuperAdmin)
+            isSuperAdmin: team ? this.isWorkspaceSuperAdmin(team.workspaceId, u.id) : false
           } : null;
         })
         .filter(Boolean);
@@ -3526,13 +4309,15 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     createTeam({ name, seatLimit }) {
-      if (!this.canManageTeams()) throw new Error('Only Super Admins can create new teams.');
+      const wsId = this.getActiveWorkspaceId();
+      if (!this.isWorkspaceSuperAdmin(wsId)) throw new Error('Only Workspace Super Admins can create new teams.');
       const cleanName = String(name || '').trim();
       if (!cleanName) throw new Error('Team name is required.');
       const team = {
         id: uid('team'),
+        workspaceId: wsId,
         name: cleanName,
-        seatLimit: Math.max(1, Number(seatLimit) || 5),
+        seatLimit: Math.max(1, Number(seatLimit) || 10),
         createdAt: todayISO()
       };
       const curUser = this.getCurrentUser();
@@ -3541,6 +4326,25 @@ window.MEDIAPULSE_CONFIG = {
       this.logActivity('team_created', 'team', team.id, `Created team "${cleanName}" (${team.seatLimit} seats)`, team.id);
       this.save({ type: 'team_create', team, creatorUserId: curUser.id });
       return team;
+    }
+
+    deleteTeam(teamId) {
+      const team = (this.state.teams || []).find(t => t.id === teamId);
+      if (!team) return;
+      if (!this.isWorkspaceSuperAdmin(team.workspaceId)) throw new Error('Only Workspace Super Admins can delete teams.');
+      const wsTeams = this.state.teams.filter(t => t.workspaceId === team.workspaceId);
+      if (wsTeams.length <= 1) throw new Error('A workspace must keep at least 1 team.');
+      this.state.teams = this.state.teams.filter(t => t.id !== teamId);
+      this.state.memberships = this.state.memberships.filter(m => m.teamId !== teamId);
+      this.state.invites = this.state.invites.filter(i => i.teamId !== teamId);
+      this.state.campaigns = this.state.campaigns.filter(c => c.teamId !== teamId);
+      this.state.placements = this.state.placements.filter(p => p.teamId !== teamId);
+      this.state.tasks = this.state.tasks.filter(t => t.teamId !== teamId);
+      if (this.state.activeTeamId === teamId) {
+        const nextTeams = this.getAccessibleTeams();
+        this.state.activeTeamId = nextTeams[0]?.id || '';
+      }
+      this.save({ type: 'team_delete', teamId });
     }
 
     updateTeam(teamId, patch) {
@@ -4780,17 +5584,339 @@ window.MEDIAPULSE_CONFIG = {
 })(window);
 
   </script>
+  <!-- js/views/landing.js -->
+  <script>
+/**
+ * MediaPulse — Public SaaS Homepage (for Media Planners & Agency Teams)
+ * Shown to signed-out visitors with interactive product previews, "Start Free Workspace",
+ * "Sign In", and "Try Interactive Demo" entry points.
+ */
+(function (global) {
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderLanding(app, cloud) {
+    let el = document.getElementById('landing-overlay');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'landing-overlay';
+      el.className = 'landing-root';
+      document.body.appendChild(el);
+    }
+
+    let activePreview = 'flowchart'; // 'flowchart' | 'today' | 'rbac'
+
+    function buildPreviewHTML() {
+      if (activePreview === 'today') {
+        return `
+          <div class="lp-mock-body">
+            <div class="lp-mock-top-row">
+              <div class="lp-mock-kpi lp-kpi-red"><span>Overdue</span><strong>1</strong></div>
+              <div class="lp-mock-kpi lp-kpi-amber"><span>Due Today</span><strong>2</strong></div>
+              <div class="lp-mock-kpi lp-kpi-indigo"><span>Next 3 Working Days</span><strong>3</strong></div>
+              <div class="lp-mock-kpi"><span>Personal Snoozed</span><strong>1</strong></div>
+            </div>
+            <div class="lp-mock-list">
+              <div class="lp-mock-alert is-amber">
+                <span class="lp-pill" style="background:#F5F3FF;color:#7C3AED">MAT</span>
+                <div class="lp-mock-alert-txt">
+                  <strong>Material Deadline · Standard Banner Ad [Hero Launch]</strong>
+                  <span>Retail Client · OMGP · Digital · Planned</span>
+                </div>
+                <span class="lp-mock-btn">✓ Mark Materials Sent</span>
+                <span class="lp-mock-snooze">💤 1d</span>
+              </div>
+              <div class="lp-mock-alert is-indigo">
+                <span class="lp-pill" style="background:#EEF2FF;color:#4F46E5">IO</span>
+                <div class="lp-mock-alert-txt">
+                  <strong>Booking / IO Cutoff · 15s Non-Skip In-Stream</strong>
+                  <span>Retail Client · YouTube (OMGP) · Confirmed</span>
+                </div>
+                <span class="lp-mock-btn">✓ Mark IO Signed</span>
+                <span class="lp-mock-snooze">💤 1d</span>
+              </div>
+              <div class="lp-mock-alert">
+                <span class="lp-pill" style="background:#FFFBEB;color:#D97706">Milestone</span>
+                <div class="lp-mock-alert-txt">
+                  <strong>KOL Script Approval · IG Reels Collaboration</strong>
+                  <span>Beauty Client · HolidaySmart · 3PP Social</span>
+                </div>
+                <span class="lp-mock-btn">✓ Mark Done</span>
+                <span class="lp-mock-snooze">💤 1d</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (activePreview === 'rbac') {
+        return `
+          <div class="lp-mock-body">
+            <div class="lp-rbac-grid">
+              <div class="lp-rbac-card">
+                <div class="lp-rbac-head">
+                  <span class="role-badge role-super">Workspace Super Admin</span>
+                  <span class="tiny-muted">Creator by default</span>
+                </div>
+                <ul>
+                  <li>Full control of <strong>their own Workspace only</strong></li>
+                  <li>Create / manage Teams &amp; configure Seat Caps</li>
+                  <li>Optionally promote co-Super Admins inside Workspace</li>
+                  <li>Zero access to any other agency's Workspace</li>
+                </ul>
+              </div>
+              <div class="lp-rbac-card">
+                <div class="lp-rbac-head">
+                  <span class="role-badge role-manager">Team Manager</span>
+                  <span class="tiny-muted">Full Team Visibility</span>
+                </div>
+                <ul>
+                  <li>Sees &amp; edits all Team flowcharts, budgets &amp; cutoffs</li>
+                  <li>👁 Sees <strong>all team members' Tasks</strong> &amp; assigns to anyone</li>
+                  <li>Invite / revoke seats &amp; delete campaigns</li>
+                  <li>Inspect full Team Activity Audit Log</li>
+                </ul>
+              </div>
+              <div class="lp-rbac-card">
+                <div class="lp-rbac-head">
+                  <span class="role-badge role-member">Team Member</span>
+                  <span class="tiny-muted">Private Tasks</span>
+                </div>
+                <ul>
+                  <li>Collaborates freely on shared Team flowcharts &amp; plans</li>
+                  <li>🔒 Sees &amp; edits <strong>only their own Tasks</strong> (hidden from peers)</li>
+                  <li>Personal alert Snooze (never hides from Manager)</li>
+                  <li>Protected from accidental campaign deletion</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      // Default: Flowchart Preview
+      return `
+        <div class="lp-mock-body">
+          <div class="lp-fc-header">
+            <span>MEDIA / PLACEMENT</span>
+            <span>CREATIVE VERSION</span>
+            <span>COST (CTC)</span>
+            <span>STATUS</span>
+            <span>MAR — APR TIMELINE</span>
+          </div>
+          <div class="lp-fc-grp"><span class="status-dot" style="background:#0284C7"></span> Digital · 57.9%</div>
+          <div class="lp-fc-row">
+            <div><strong>OMGP</strong><div class="tiny-muted">Standard Banner Ad 🎯</div></div>
+            <div><span class="creative-ver-pill">Hero Matcha Latte</span></div>
+            <div class="tabular"><strong>HK$30,918</strong><div class="tiny-muted">946.7K Imps</div></div>
+            <div><span class="lp-st-pill" style="background:#DBEAFE;color:#2563EB">Confirmed</span></div>
+            <div class="lp-fc-track">
+              <span class="lp-diamond" style="left:12%;background:#7C3AED" title="Material Deadline"></span>
+              <span class="lp-bar" style="left:22%;width:64%;background:#2563EB">Hero Matcha · 28d</span>
+            </div>
+          </div>
+          <div class="lp-fc-grp"><span class="status-dot" style="background:#6366F1"></span> Social · 29.5%</div>
+          <div class="lp-fc-row">
+            <div><strong>Meta</strong><div class="tiny-muted">Social Feed Boosting 🎯</div></div>
+            <div><span class="creative-ver-pill">Hero Matcha Latte</span></div>
+            <div class="tabular"><strong>HK$15,765</strong><div class="tiny-muted">500K Imps</div></div>
+            <div><span class="lp-st-pill" style="background:#D1FAE5;color:#059669">Launched</span></div>
+            <div class="lp-fc-track">
+              <span class="lp-diamond is-cleared" style="left:16%"></span>
+              <span class="lp-bar" style="left:26%;width:44%;background:#059669">● Live · 14d</span>
+            </div>
+          </div>
+          <div class="lp-fc-grp"><span class="status-dot" style="background:#EC4899"></span> 3PP Social · 12.6%</div>
+          <div class="lp-fc-row">
+            <div><strong>HolidaySmart</strong><div class="tiny-muted">IG Reels + Story Seeding</div></div>
+            <div><span class="creative-ver-pill">KOL Tasting</span></div>
+            <div class="tabular"><strong>HK$12,500</strong><div class="tiny-muted">180K Views</div></div>
+            <div><span class="lp-st-pill" style="background:#EDE9FE;color:#7C3AED">Materials Sent</span></div>
+            <div class="lp-fc-track">
+              <span class="lp-diamond" style="left:30%;background:#D97706" title="KOL Script Review"></span>
+              <span class="lp-bar" style="left:42%;width:38%;background:#7C3AED">KOL Tasting · 14d</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      el.innerHTML = `
+        <header class="lp-nav">
+          <div class="lp-nav-inner">
+            <div class="lp-brand">
+              <div class="brand-logo">MP</div>
+              <div>
+                <div class="lp-brand-name">MediaPulse</div>
+                <div class="lp-brand-sub">Agency Campaign &amp; Flowchart Hub</div>
+              </div>
+            </div>
+            <nav class="lp-nav-links">
+              <a href="#lp-preview">Live Preview</a>
+              <a href="#lp-features">Features</a>
+              <a href="#lp-how">How It Works</a>
+            </nav>
+            <div class="lp-nav-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="lp-nav-demo">▶ Try Demo</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="lp-nav-signin">Sign In</button>
+              <button type="button" class="btn btn-primary btn-sm" id="lp-nav-start">Start Free Workspace</button>
+            </div>
+          </div>
+        </header>
+
+        <main class="lp-main">
+          <!-- Hero -->
+          <section class="lp-hero">
+            <div class="lp-eyebrow">✨ Open to Every Media Planner &amp; Agency Team</div>
+            <h1 class="lp-h1">Turn Complex Excel Media Plans into Live Visual Flowcharts &amp; Daily Launch Readiness</h1>
+            <p class="lp-lead">
+              Built for real media planning workflows. Upload agency Excel/CSV schedules, auto-consolidate channels,
+              track manual IO &amp; material cutoffs, and collaborate across isolated Workspaces &amp; Teams with private member tasks.
+            </p>
+            <div class="lp-hero-ctas">
+              <button type="button" class="btn btn-primary lp-cta-lg" id="lp-hero-start">🚀 Start Free Workspace</button>
+              <button type="button" class="btn btn-secondary lp-cta-lg" id="lp-hero-demo">▶ Try Interactive Demo</button>
+              <button type="button" class="btn-link lp-signin-link" id="lp-hero-signin">Already have an account? Sign In →</button>
+            </div>
+            <div class="lp-trust-strip">
+              <span>✓ Your own isolated Workspace (Super Admin by default)</span>
+              <span>✓ Smart ExcelJS + Revision Diff Sync</span>
+              <span>✓ Database-enforced Team &amp; Task Privacy</span>
+            </div>
+          </section>
+
+          <!-- Interactive Product Preview -->
+          <section class="lp-preview-sec" id="lp-preview">
+            <div class="lp-mock-shell">
+              <div class="lp-mock-bar">
+                <div class="lp-mock-dots"><span></span><span></span><span></span></div>
+                <div class="lp-mock-tabs">
+                  <button type="button" class="lp-tab ${activePreview === 'flowchart' ? 'active' : ''}" data-lp-tab="flowchart">▤ Visual Media Flowchart</button>
+                  <button type="button" class="lp-tab ${activePreview === 'today' ? 'active' : ''}" data-lp-tab="today">☀ Today Action Center</button>
+                  <button type="button" class="lp-tab ${activePreview === 'rbac' ? 'active' : ''}" data-lp-tab="rbac">👥 Workspace &amp; Role Permissions</button>
+                </div>
+              </div>
+              ${buildPreviewHTML()}
+            </div>
+          </section>
+
+          <!-- Core Features -->
+          <section class="lp-features" id="lp-features">
+            <div class="lp-sec-head">
+              <h2>Everything a Media Planner Needs Every Morning</h2>
+              <p class="muted">Stop wrestling 50-column spreadsheets and scattered WhatsApp reminders.</p>
+            </div>
+            <div class="lp-feat-grid">
+              <div class="lp-feat-card">
+                <div class="lp-feat-ico">📊</div>
+                <h3>Smart Agency Excel Parser &amp; Revision Sync</h3>
+                <p>Parses merged cells, multi-version creative rows, Nett / AC / CTC, KPIs &amp; Targeting — and syncs R3 → R4 revisions while preserving every status, IO #, and cutoff.</p>
+              </div>
+              <div class="lp-feat-card">
+                <div class="lp-feat-ico">🏷</div>
+                <h3>Consolidated Channel Intelligence</h3>
+                <p>No messy abbreviations. Automatically classifies Display/Video → <strong>Digital</strong>, Meta/Own Social → <strong>Social</strong>, KOL/Publisher Social → <strong>3PP Social</strong>, Newspaper/Magazine → <strong>Print</strong>, and Outdoor/MTR → <strong>OOH</strong>.</p>
+              </div>
+              <div class="lp-feat-card">
+                <div class="lp-feat-ico">☀</div>
+                <h3>Zero-Noise Morning Briefing</h3>
+                <p>Set optional Booking/IO, Material, Trafficking, or custom milestones via mini-calendar (individually or in bulk). Working-day lookahead alerts clear in 1 click.</p>
+              </div>
+              <div class="lp-feat-card">
+                <div class="lp-feat-ico">🏢</div>
+                <h3>Self-Serve Workspaces &amp; Strict Isolation</h3>
+                <p>Any planner who creates a Workspace becomes its <strong>Workspace Super Admin</strong> automatically — create Teams, set seat caps, and keep competing clients strictly isolated.</p>
+              </div>
+              <div class="lp-feat-card">
+                <div class="lp-feat-ico">🔒</div>
+                <h3>Private Member Tasks, Full Manager View</h3>
+                <p>Both Managers and Members collaborate freely on shared Team flowcharts and statuses, while personal tasks stay strictly private to each planner and their Team Manager.</p>
+              </div>
+              <div class="lp-feat-card">
+                <div class="lp-feat-ico">📜</div>
+                <h3>Personal Snooze &amp; Activity Audit Log</h3>
+                <p>Snoozing an alert on Today only hides it for you — never for your Manager. Full Team Activity Log records every plan upload, status update, and seat change.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- How It Works -->
+          <section class="lp-how" id="lp-how">
+            <div class="lp-sec-head">
+              <h2>Launch Your Agency Workspace in Under 60 Seconds</h2>
+            </div>
+            <div class="lp-steps-grid">
+              <div class="lp-step-card">
+                <div class="lp-step-num">1</div>
+                <h3>Create Your Account</h3>
+                <p>Sign up with your work email and confirm your inbox to protect team invites.</p>
+              </div>
+              <div class="lp-step-card">
+                <div class="lp-step-num">2</div>
+                <h3>Start Your Workspace &amp; First Team</h3>
+                <p>Name your Workspace and first Team — you're automatically the Workspace Super Admin.</p>
+              </div>
+              <div class="lp-step-card">
+                <div class="lp-step-num">3</div>
+                <h3>Upload Plans &amp; Open Seats</h3>
+                <p>Drop in your Excel media schedules and invite Team Managers &amp; Members by email.</p>
+              </div>
+            </div>
+            <div style="text-align:center;margin-top:28px">
+              <button type="button" class="btn btn-primary lp-cta-lg" id="lp-foot-start">🚀 Create Your Free Workspace</button>
+            </div>
+          </section>
+        </main>
+
+        <footer class="lp-footer">
+          <span>MediaPulse · Multi-Tenant Campaign Monitor, Flowchart &amp; Launch Readiness Hub</span>
+        </footer>
+      `;
+
+      el.querySelectorAll('[data-lp-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activePreview = btn.dataset.lpTab;
+          render();
+        });
+      });
+
+      const openSignUp = () => cloud.showAuthModal(app, 'signup');
+      const openSignIn = () => cloud.showAuthModal(app, 'signin');
+      const enterDemo = () => cloud.enterInteractiveDemo(app);
+
+      el.querySelector('#lp-nav-start')?.addEventListener('click', openSignUp);
+      el.querySelector('#lp-hero-start')?.addEventListener('click', openSignUp);
+      el.querySelector('#lp-foot-start')?.addEventListener('click', openSignUp);
+      el.querySelector('#lp-nav-signin')?.addEventListener('click', openSignIn);
+      el.querySelector('#lp-hero-signin')?.addEventListener('click', openSignIn);
+      el.querySelector('#lp-nav-demo')?.addEventListener('click', enterDemo);
+      el.querySelector('#lp-hero-demo')?.addEventListener('click', enterDemo);
+    }
+
+    render();
+  }
+
+  function hideLanding() {
+    document.getElementById('landing-overlay')?.remove();
+  }
+
+  global.MediaViews = global.MediaViews || {};
+  global.MediaViews.renderLanding = renderLanding;
+  global.MediaViews.hideLanding = hideLanding;
+})(window);
+
+  </script>
   <!-- js/auth-cloud.js -->
   <script>
 /**
- * MediaPulse — Dual-Mode Cloud (Supabase) & Local Multi-Team Demo Auth Adapter
+ * MediaPulse — Multi-Tenant SaaS Cloud (Supabase) + Interactive Demo Auth Adapter
  *
- * - When `window.MEDIAPULSE_CONFIG.SUPABASE_URL` & `SUPABASE_ANON_KEY` are set:
- *   Loads Supabase JS client, renders real Email+Password / Magic Link login screen,
- *   hydrates Postgres tables under strict RLS, subscribes to Realtime, and syncs mutations.
- * - When keys are blank:
- *   Runs seamlessly in Local Multi-Team Demo Mode with an interactive Seat Switcher
- *   so you can test Super Admin, Manager, and Member permissions locally right away.
+ * - Signed-out visitors see the Public SaaS Homepage (`MediaViews.renderLanding`) with
+ *   "Start Free Workspace" (Sign Up), "Sign In", and "Try Interactive Demo".
+ * - Signed-in users automatically hydrate their accessible Workspaces & Teams under strict RLS.
+ * - Brand-new users with 0 Workspaces see a sleek 1-step "Create Your Workspace" wizard
+ *   that makes them Workspace Super Admin of their own Workspace (zero SQL required!).
  */
 (function (global) {
   function esc(str) {
@@ -4805,6 +5931,7 @@ window.MEDIAPULSE_CONFIG = {
       this.session = null;
       this.realtimeChannel = null;
       this.ready = false;
+      this.demoMode = false;
     }
 
     hasCloudKeys() {
@@ -4812,7 +5939,11 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     isCloudActive() {
-      return Boolean(this.client && this.session);
+      return Boolean(this.client && this.session && !this.demoMode);
+    }
+
+    isDemoMode() {
+      return Boolean(this.demoMode);
     }
 
     async loadSupabaseScript() {
@@ -4837,6 +5968,7 @@ window.MEDIAPULSE_CONFIG = {
       store.setCloudAdapter(this);
 
       if (!this.hasCloudKeys()) {
+        this.demoMode = true;
         this.ready = true;
         return { mode: 'demo' };
       }
@@ -4850,18 +5982,23 @@ window.MEDIAPULSE_CONFIG = {
         this.client.auth.onAuthStateChange(async (_evt, sess) => {
           this.session = sess;
           if (sess) {
+            this.demoMode = false;
+            this.removeDemoBanner();
+            this.hideAuthModal();
+            if (global.MediaViews?.hideLanding) global.MediaViews.hideLanding();
             await this.pullWorkspace(app);
             this.subscribeRealtime(app);
-            this.hideAuthOverlay();
             this.checkOnboardingOverlay(app);
             app.render();
-          } else {
+          } else if (!this.demoMode) {
             this.hideOnboardingOverlay();
-            this.showAuthOverlay(app);
+            this.showLanding(app);
           }
         });
 
         if (this.session) {
+          this.demoMode = false;
+          if (global.MediaViews?.hideLanding) global.MediaViews.hideLanding();
           await this.pullWorkspace(app);
           this.subscribeRealtime(app);
           this.checkOnboardingOverlay(app);
@@ -4869,15 +6006,70 @@ window.MEDIAPULSE_CONFIG = {
           return { mode: 'cloud', signedIn: true };
         } else {
           this.ready = true;
-          this.showAuthOverlay(app);
+          this.showLanding(app);
           return { mode: 'cloud', signedIn: false };
         }
       } catch (err) {
-        console.error('Supabase init error — falling back to Local Demo Mode:', err);
+        console.error('Supabase init error — falling back to Interactive Demo:', err);
         this.client = null;
+        this.demoMode = true;
         this.ready = true;
         return { mode: 'demo', error: err.message };
       }
+    }
+
+    showLanding(app) {
+      this.removeDemoBanner();
+      if (global.MediaViews && global.MediaViews.renderLanding) {
+        global.MediaViews.renderLanding(app, this);
+      } else {
+        this.showAuthModal(app, 'signin');
+      }
+    }
+
+    enterInteractiveDemo(app) {
+      this.demoMode = true;
+      this.hideAuthModal();
+      this.hideOnboardingOverlay();
+      if (global.MediaViews?.hideLanding) global.MediaViews.hideLanding();
+      // Reload clean local demo workspace so visitor can explore immediately
+      const { store } = global.MediaStore;
+      store.state = store.load();
+      app.state.activeCampaignId = 'ALL';
+      app.render();
+      this.renderDemoBanner(app);
+    }
+
+    exitInteractiveDemo(app) {
+      this.demoMode = false;
+      this.removeDemoBanner();
+      this.showLanding(app);
+    }
+
+    renderDemoBanner(app) {
+      if (!this.demoMode || !this.hasCloudKeys()) return;
+      let b = document.getElementById('demo-mode-banner');
+      if (!b) {
+        b = document.createElement('div');
+        b.id = 'demo-mode-banner';
+        b.className = 'demo-mode-banner';
+        document.body.appendChild(b);
+      }
+      b.innerHTML = `
+        <span>✨ <strong>Interactive Demo Mode</strong> — Explore sample Workspaces, Teams, Flowchart &amp; Role Permissions locally.</span>
+        <div class="demo-banner-actions">
+          <button type="button" class="btn btn-xs btn-primary" id="demo-go-signup">🚀 Start Free Workspace</button>
+          <button type="button" class="btn btn-xs btn-secondary" id="demo-go-signin">Sign In</button>
+          <button type="button" class="btn-link" id="demo-back-home" style="color:#E2E8F0;font-size:12px">← Homepage</button>
+        </div>
+      `;
+      b.querySelector('#demo-go-signup')?.addEventListener('click', () => this.showAuthModal(app, 'signup'));
+      b.querySelector('#demo-go-signin')?.addEventListener('click', () => this.showAuthModal(app, 'signin'));
+      b.querySelector('#demo-back-home')?.addEventListener('click', () => this.exitInteractiveDemo(app));
+    }
+
+    removeDemoBanner() {
+      document.getElementById('demo-mode-banner')?.remove();
     }
 
     mapDbCampaign(r) {
@@ -4964,9 +6156,11 @@ window.MEDIAPULSE_CONFIG = {
       if (!this.isCloudActive()) return;
       const uidVal = this.session.user.id;
       const [
-        profRes, teamsRes, memRes, invRes, campRes, plRes, taskRes, snzRes, logRes
+        profRes, wsRes, wsmRes, teamsRes, memRes, invRes, campRes, plRes, taskRes, snzRes, logRes
       ] = await Promise.all([
         this.client.from('profiles').select('*'),
+        this.client.from('workspaces').select('*').order('created_at', { ascending: true }),
+        this.client.from('workspace_memberships').select('*'),
         this.client.from('teams').select('*').order('created_at', { ascending: true }),
         this.client.from('team_memberships').select('*'),
         this.client.from('team_invites').select('*').eq('status', 'pending'),
@@ -4983,13 +6177,17 @@ window.MEDIAPULSE_CONFIG = {
         userSnoozes[uidVal][s.team_id][s.alert_key] = s.snooze_until;
       });
 
+      const prevWsId = global.MediaStore.store.state?.activeWorkspaceId;
       const prevTeamId = global.MediaStore.store.state?.activeTeamId;
       global.MediaStore.store.hydrateFromCloud({
-        users: (profRes.data || []).map(p => ({ id: p.id, email: p.email, name: p.full_name || p.email, isSuperAdmin: Boolean(p.is_super_admin) })),
-        teams: (teamsRes.data || []).map(t => ({ id: t.id, name: t.name, seatLimit: t.seat_limit, createdAt: t.created_at })),
+        users: (profRes.data || []).map(p => ({ id: p.id, email: p.email, name: p.full_name || p.email })),
+        workspaces: (wsRes.data || []).map(w => ({ id: w.id, name: w.name, createdBy: w.created_by, createdAt: w.created_at })),
+        workspaceMemberships: (wsmRes.data || []).map(wm => ({ id: wm.id, workspaceId: wm.workspace_id, userId: wm.user_id, role: wm.role })),
+        teams: (teamsRes.data || []).map(t => ({ id: t.id, workspaceId: t.workspace_id, name: t.name, seatLimit: t.seat_limit, createdAt: t.created_at })),
         memberships: (memRes.data || []).map(m => ({ id: m.id, teamId: m.team_id, userId: m.user_id, role: m.role })),
         invites: (invRes.data || []).map(i => ({ id: i.id, teamId: i.team_id, email: i.email, name: i.full_name, role: i.role, status: i.status, createdAt: i.created_at })),
         activeUserId: uidVal,
+        activeWorkspaceId: prevWsId || (wsRes.data?.[0]?.id || ''),
         activeTeamId: prevTeamId || (teamsRes.data?.[0]?.id || ''),
         campaigns: (campRes.data || []).map(r => this.mapDbCampaign(r)),
         placements: (plRes.data || []).map(r => this.mapDbPlacement(r)),
@@ -5008,6 +6206,8 @@ window.MEDIAPULSE_CONFIG = {
       if (this.realtimeChannel) this.client.removeChannel(this.realtimeChannel);
       this.realtimeChannel = this.client
         .channel('mediapulse-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'workspaces' }, () => this.pullWorkspace().then(() => app.render()))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'workspace_memberships' }, () => this.pullWorkspace().then(() => app.render()))
         .on('postgres_changes', { event: '*', schema: 'public', table: 'campaigns' }, () => this.pullWorkspace().then(() => app.render()))
         .on('postgres_changes', { event: '*', schema: 'public', table: 'placements' }, () => this.pullWorkspace().then(() => app.render()))
         .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => this.pullWorkspace().then(() => app.render()))
@@ -5018,7 +6218,49 @@ window.MEDIAPULSE_CONFIG = {
     async pushMutation(op) {
       if (!this.isCloudActive() || !op) return;
       const db = this.client;
+      const uidVal = this.session.user.id;
       switch (op.type) {
+        case 'workspace_create_with_team': {
+          const { data: wsData, error: wsErr } = await db
+            .from('workspaces')
+            .insert({ name: op.workspace.name, created_by: uidVal })
+            .select()
+            .single();
+          if (wsErr || !wsData) throw wsErr || new Error('Could not create workspace');
+
+          const { data: teamData, error: tErr } = await db
+            .from('teams')
+            .insert({ workspace_id: wsData.id, name: op.team.name, seat_limit: op.team.seatLimit, created_by: uidVal })
+            .select()
+            .single();
+          if (tErr || !teamData) throw tErr || new Error('Could not create initial team');
+
+          await db.from('team_memberships').insert({ team_id: teamData.id, user_id: uidVal, role: 'manager' });
+
+          if (op.includeSample && op.sampleBundle) {
+            const camps = op.sampleBundle.campaigns.map(c => this.mapCampaignToDb({ ...c, teamId: teamData.id }));
+            const pls = op.sampleBundle.placements.map(p => this.mapPlacementToDb({ ...p, teamId: teamData.id }));
+            const tsks = op.sampleBundle.tasks.map(t => this.mapTaskToDb({ ...t, teamId: teamData.id, assigneeUserId: uidVal, createdByUserId: uidVal }));
+            if (camps.length) await db.from('campaigns').upsert(camps);
+            if (pls.length) await db.from('placements').upsert(pls);
+            if (tsks.length) await db.from('tasks').upsert(tsks);
+          }
+
+          global.MediaStore.store.state.activeWorkspaceId = wsData.id;
+          global.MediaStore.store.state.activeTeamId = teamData.id;
+          await this.pullWorkspace();
+          break;
+        }
+        case 'workspace_update':
+          await db.from('workspaces').update({ name: op.workspace.name }).eq('id', op.workspace.id);
+          break;
+        case 'workspace_membership_upsert':
+          await db.from('workspace_memberships').upsert(
+            { workspace_id: op.membership.workspaceId, user_id: op.membership.userId, role: op.membership.role },
+            { onConflict: 'workspace_id,user_id' }
+          );
+          await this.pullWorkspace();
+          break;
         case 'campaign_upsert':
           await db.from('campaigns').upsert(this.mapCampaignToDb(op.record));
           break;
@@ -5058,9 +6300,13 @@ window.MEDIAPULSE_CONFIG = {
           await db.from('user_snoozes').delete().match({ user_id: op.userId, team_id: op.teamId, alert_key: op.alertKey });
           break;
         case 'team_create': {
-          const { data } = await db.from('teams').insert({ name: op.team.name, seat_limit: op.team.seatLimit, created_by: this.session.user.id }).select().single();
+          const { data } = await db
+            .from('teams')
+            .insert({ workspace_id: op.team.workspaceId, name: op.team.name, seat_limit: op.team.seatLimit, created_by: uidVal })
+            .select()
+            .single();
           if (data) {
-            await db.from('team_memberships').insert({ team_id: data.id, user_id: this.session.user.id, role: 'manager' });
+            await db.from('team_memberships').insert({ team_id: data.id, user_id: uidVal, role: 'manager' });
             global.MediaStore.store.state.activeTeamId = data.id;
           }
           await this.pullWorkspace();
@@ -5069,8 +6315,12 @@ window.MEDIAPULSE_CONFIG = {
         case 'team_update':
           await db.from('teams').update({ name: op.team.name, seat_limit: op.team.seatLimit }).eq('id', op.team.id);
           break;
+        case 'team_delete':
+          await db.from('teams').delete().eq('id', op.teamId);
+          await this.pullWorkspace();
+          break;
         case 'invite_create':
-          await db.from('team_invites').insert({ team_id: op.invite.teamId, email: op.invite.email, full_name: op.invite.name, role: op.invite.role, invited_by: this.session.user.id });
+          await db.from('team_invites').insert({ team_id: op.invite.teamId, email: op.invite.email, full_name: op.invite.name, role: op.invite.role, invited_by: uidVal });
           break;
         case 'invite_delete':
           await db.from('team_invites').delete().eq('id', op.inviteId);
@@ -5085,49 +6335,59 @@ window.MEDIAPULSE_CONFIG = {
           await db.from('team_memberships').delete().match({ team_id: op.teamId, user_id: op.userId });
           break;
         case 'log_insert':
-          await db.from('activity_logs').insert({
-            team_id: op.record.teamId, actor_user_id: this.session.user.id, actor_name: op.record.actorName,
-            action: op.record.action, entity_type: op.record.entityType, entity_id: op.record.entityId,
-            summary: op.record.summary
-          });
+          if (op.record.teamId && /^[0-9a-f-]{36}$/i.test(op.record.teamId)) {
+            await db.from('activity_logs').insert({
+              team_id: op.record.teamId, actor_user_id: uidVal, actor_name: op.record.actorName,
+              action: op.record.action, entity_type: op.record.entityType, entity_id: op.record.entityId,
+              summary: op.record.summary
+            });
+          }
           break;
       }
     }
 
     async signOut(app) {
-      if (this.client) {
+      if (this.client && !this.demoMode) {
         await this.client.auth.signOut();
         this.session = null;
-        this.showAuthOverlay(app);
+        this.hideOnboardingOverlay();
+        this.showLanding(app);
       } else {
         this.openSeatSwitcherModal(app);
       }
     }
 
-    showAuthOverlay(app) {
+    showAuthModal(app, initialMode) {
+      if (!this.client) {
+        this.enterInteractiveDemo(app);
+        return;
+      }
       let el = document.getElementById('auth-overlay');
       if (!el) {
         el = document.createElement('div');
         el.id = 'auth-overlay';
-        el.className = 'auth-overlay';
+        el.className = 'auth-overlay auth-modal-backdrop';
         document.body.appendChild(el);
       }
-      let mode = 'signin'; // 'signin' | 'signup'
+      let mode = initialMode || 'signin';
 
       const renderAuth = () => {
         el.innerHTML = `
-          <div class="auth-card">
-            <div class="auth-brand">
-              <div class="brand-logo">MP</div>
-              <div>
-                <div class="auth-brand-title">MediaPulse Cloud</div>
-                <div class="muted" style="font-size:12px">Multi-Team Agency Campaign Hub · Connected to Supabase</div>
+          <div class="auth-card" onclick="event.stopPropagation()">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start">
+              <div class="auth-brand" style="margin-bottom:14px">
+                <div class="brand-logo">MP</div>
+                <div>
+                  <div class="auth-brand-title">MediaPulse Cloud</div>
+                  <div class="muted" style="font-size:12px">${mode === 'signup' ? 'Create your free planner account' : 'Sign in to your Workspace'}</div>
+                </div>
               </div>
+              <button type="button" class="modal-close" id="auth-close-btn">✕</button>
             </div>
 
             <div class="segmented" style="width:100%;margin-bottom:14px">
               <button type="button" class="seg-btn ${mode === 'signin' ? 'active' : ''}" data-auth-mode="signin" style="flex:1">Sign In</button>
-              <button type="button" class="seg-btn ${mode === 'signup' ? 'active' : ''}" data-auth-mode="signup" style="flex:1">Create Account</button>
+              <button type="button" class="seg-btn ${mode === 'signup' ? 'active' : ''}" data-auth-mode="signup" style="flex:1">Start Free Workspace</button>
             </div>
 
             <form id="cloud-login-form">
@@ -5147,16 +6407,20 @@ window.MEDIAPULSE_CONFIG = {
               </label>
               <div id="auth-msg" class="auth-msg"></div>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
-                <button type="submit" class="btn btn-primary btn-block">${mode === 'signup' ? 'Create Account' : 'Sign In with Password'}</button>
+                <button type="submit" class="btn btn-primary btn-block">${mode === 'signup' ? 'Create Account & Continue' : 'Sign In with Password'}</button>
                 ${mode === 'signin' ? `<button type="button" class="btn btn-secondary btn-block" id="auth-magic-btn">✉ Send One-Click Magic Login Link</button>` : ''}
               </div>
             </form>
             <div class="tiny-muted" style="margin-top:14px;text-align:center">
-              Invited by your Team Manager? Use <strong>Create Account</strong> with your invited work email to activate your seat automatically.
+              ${mode === 'signup'
+                ? 'After confirming your email, you\'ll create your own Workspace as Super Admin — or auto-join if invited by a Team Manager.'
+                : 'Invited by a Team Manager? Switch to <strong>Start Free Workspace</strong> to create your account with your invited email.'}
             </div>
           </div>
         `;
 
+        el.onclick = () => this.hideAuthModal();
+        el.querySelector('#auth-close-btn')?.addEventListener('click', () => this.hideAuthModal());
         const msgEl = el.querySelector('#auth-msg');
         el.querySelectorAll('[data-auth-mode]').forEach(btn => {
           btn.addEventListener('click', () => { mode = btn.dataset.authMode; renderAuth(); });
@@ -5187,7 +6451,7 @@ window.MEDIAPULSE_CONFIG = {
               msgEl.textContent = 'Account created & signed in!';
             } else {
               msgEl.style.color = '#059669';
-              msgEl.textContent = 'Account created! Check your inbox to confirm your email, then Sign In.';
+              msgEl.textContent = 'Verification email sent! Please confirm your email in your inbox, then Sign In.';
             }
           } else {
             msgEl.textContent = 'Signing in...';
@@ -5213,7 +6477,7 @@ window.MEDIAPULSE_CONFIG = {
       renderAuth();
     }
 
-    hideAuthOverlay() {
+    hideAuthModal() {
       document.getElementById('auth-overlay')?.remove();
     }
 
@@ -5221,16 +6485,20 @@ window.MEDIAPULSE_CONFIG = {
       document.getElementById('onboarding-overlay')?.remove();
     }
 
+    /**
+     * Self-Serve 1-Step "Create Your Workspace" Wizard for brand-new signed-in users (0 workspaces).
+     * Automatically makes them Workspace Super Admin of their own Workspace!
+     */
     checkOnboardingOverlay(app) {
       const { store } = global.MediaStore;
-      const accessible = store.getAccessibleTeams();
-      if (accessible.length > 0) {
+      const accessibleWs = store.getAccessibleWorkspaces();
+      if (accessibleWs.length > 0) {
         this.hideOnboardingOverlay();
         return;
       }
-      const user = store.getCurrentUser();
-      const email = this.session?.user?.email || user?.email || '';
-      const isSuper = Boolean(user?.isSuperAdmin);
+
+      const email = this.session?.user?.email || store.getCurrentUser()?.email || '';
+      const firstName = (store.getCurrentUser()?.name || email.split('@')[0] || 'My').split(/\s+/)[0];
 
       let el = document.getElementById('onboarding-overlay');
       if (!el) {
@@ -5240,48 +6508,79 @@ window.MEDIAPULSE_CONFIG = {
         document.body.appendChild(el);
       }
 
-      const setupSql = `update public.profiles set is_super_admin = true where email = '${email}';\ninsert into public.teams (name, seat_limit) values ('Retail & FMCG Team', 5);\ninsert into public.team_memberships (team_id, user_id, role)\nselect t.id, p.id, 'manager' from public.teams t, public.profiles p\nwhere t.name = 'Retail & FMCG Team' and p.email = '${email}';`;
-
       el.innerHTML = `
-        <div class="auth-card" style="max-width:490px">
+        <div class="auth-card" style="max-width:480px">
           <div class="auth-brand">
             <div class="brand-logo">MP</div>
             <div>
-              <div class="auth-brand-title">Welcome to MediaPulse Cloud!</div>
-              <div class="muted" style="font-size:12px">Signed in as <strong>${esc(email)}</strong></div>
+              <div class="auth-brand-title">Create Your MediaPulse Workspace</div>
+              <div class="muted" style="font-size:12px">Signed in as <strong>${esc(email)}</strong> · You'll be Workspace Super Admin by default</div>
             </div>
           </div>
-          ${isSuper ? `
-            <p style="font-size:13px;color:#334155;margin:0 0 12px">You're signed in as <strong>Super Admin</strong>. Create your first agency Team to get started:</p>
-            <form id="onb-create-team">
-              <label class="field"><span>First Team Name</span><input type="text" id="onb-team-name" value="Retail & FMCG Team" required /></label>
-              <label class="field" style="margin-top:10px"><span>Seat Limit</span><input type="number" id="onb-seat-limit" value="5" min="1" required /></label>
-              <button type="submit" class="btn btn-primary btn-block" style="margin-top:14px">Create Team &amp; Enter Workspace</button>
-            </form>
-          ` : `
-            <p style="font-size:13px;color:#334155;margin:0 0 10px">Your account isn't assigned to a Team yet.</p>
-            <ul style="font-size:12.5px;color:#475569;padding-left:18px;margin:0 0 12px">
-              <li><strong>If you are a teammate:</strong> Ask your Team Manager to open a seat for <strong>${esc(email)}</strong>, then click Refresh below.</li>
-              <li><strong>If you are setting up MediaPulse for the first time:</strong> Run <code>supabase/schema.sql</code> and then run this snippet in your Supabase SQL Editor:</li>
-            </ul>
-            <pre style="font-size:11px;background:#0F172A;color:#E2E8F0;padding:10px;border-radius:8px;overflow:auto;margin:0 0 12px">${esc(setupSql)}</pre>
-            <div style="display:flex;gap:8px">
-              <button type="button" class="btn btn-primary" id="onb-refresh-btn" style="flex:1">↻ Refresh Workspace</button>
-              <button type="button" class="btn btn-secondary" id="onb-signout-btn">Sign Out</button>
+
+          <form id="onb-create-ws-form">
+            <label class="field">
+              <span>Workspace / Agency Name</span>
+              <input type="text" id="onb-ws-name" value="${esc(firstName)}'s Media Workspace" placeholder="e.g. PHD Retail HK or My Agency" required />
+            </label>
+            <div class="form-row-2" style="margin-top:10px">
+              <label class="field">
+                <span>First Team Name</span>
+                <input type="text" id="onb-team-name" value="Core Media Team" placeholder="e.g. Retail & FMCG Team" required />
+              </label>
+              <label class="field">
+                <span>Team Seat Limit</span>
+                <input type="number" id="onb-seat-limit" value="10" min="1" max="500" required />
+              </label>
             </div>
-          `}
+            <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;color:#334155;cursor:pointer">
+              <input type="checkbox" id="onb-include-sample" checked />
+              Include a sample campaign (Flowchart, Cutoffs &amp; Tasks) so I can explore right away
+            </label>
+            <div id="onb-msg" class="auth-msg"></div>
+            <button type="submit" class="btn btn-primary btn-block" id="onb-submit-btn" style="margin-top:12px">
+              🚀 Create Workspace &amp; Enter MediaPulse
+            </button>
+          </form>
+
+          <div class="onb-footer-row">
+            <button type="button" class="btn-link" id="onb-refresh-btn">Invited to a teammate's workspace? ↻ Refresh</button>
+            <button type="button" class="btn-link" id="onb-signout-btn" style="color:#64748B">Sign Out</button>
+          </div>
         </div>
       `;
 
-      el.querySelector('#onb-create-team')?.addEventListener('submit', async (e) => {
+      el.querySelector('#onb-create-ws-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
-        const name = el.querySelector('#onb-team-name').value.trim();
-        const seatLimit = Number(el.querySelector('#onb-seat-limit').value) || 5;
-        store.createTeam({ name, seatLimit });
-        setTimeout(() => { this.checkOnboardingOverlay(app); app.render(); }, 800);
+        const btn = el.querySelector('#onb-submit-btn');
+        const msg = el.querySelector('#onb-msg');
+        const name = el.querySelector('#onb-ws-name').value.trim();
+        const firstTeamName = el.querySelector('#onb-team-name').value.trim();
+        const seatLimit = Number(el.querySelector('#onb-seat-limit').value) || 10;
+        const includeSample = el.querySelector('#onb-include-sample').checked;
+        if (!name) return;
+        btn.disabled = true;
+        btn.textContent = 'Creating Workspace...';
+        msg.textContent = '';
+        try {
+          store.createWorkspace({ name, firstTeamName, seatLimit, includeSample });
+          setTimeout(async () => {
+            await this.pullWorkspace();
+            this.checkOnboardingOverlay(app);
+            app.state.activeCampaignId = 'ALL';
+            app.render();
+            app.toast(`Welcome to ${name}! You are Workspace Super Admin.`);
+          }, 900);
+        } catch (err) {
+          btn.disabled = false;
+          btn.textContent = '🚀 Create Workspace & Enter MediaPulse';
+          msg.style.color = '#DC2626';
+          msg.textContent = err.message || 'Could not create workspace.';
+        }
       });
+
       el.querySelector('#onb-refresh-btn')?.addEventListener('click', async () => {
-        await this.pullWorkspace(app);
+        await this.pullWorkspace();
         this.checkOnboardingOverlay(app);
         app.render();
       });
@@ -5289,14 +6588,90 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     /**
-     * Local Demo Seat Switcher Modal — lets Clare immediately preview Super Admin,
-     * Manager, and Member seats & verify task privacy / team isolation before deploying to Supabase.
+     * Modal to create an additional isolated Workspace anytime (from Sidebar Workspace Switcher).
+     */
+    openCreateWorkspaceModal(app) {
+      const { store } = global.MediaStore;
+      let root = document.getElementById('modal-root');
+      if (!root) {
+        root = document.createElement('div');
+        root.id = 'modal-root';
+        document.body.appendChild(root);
+      }
+
+      root.innerHTML = `
+        <div class="modal-backdrop" id="new-ws-backdrop">
+          <div class="modal modal-md" onclick="event.stopPropagation()">
+            <div class="modal-head">
+              <div>
+                <h2 class="modal-title">Create a New Workspace</h2>
+                <p class="modal-sub">Starts a strictly isolated Workspace where you are Workspace Super Admin by default</p>
+              </div>
+              <button class="modal-close" id="close-new-ws">✕</button>
+            </div>
+            <form id="new-ws-form">
+              <div class="modal-body">
+                <label class="field">
+                  <span>Workspace Name</span>
+                  <input type="text" id="nws-name" placeholder="e.g. APAC Digital Hub" required />
+                </label>
+                <div class="form-row-2" style="margin-top:10px">
+                  <label class="field">
+                    <span>First Team Name</span>
+                    <input type="text" id="nws-team" value="Core Media Team" required />
+                  </label>
+                  <label class="field">
+                    <span>Team Seat Limit</span>
+                    <input type="number" id="nws-seats" value="10" min="1" max="500" required />
+                  </label>
+                </div>
+                <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;cursor:pointer">
+                  <input type="checkbox" id="nws-sample" />
+                  Include a sample campaign to get started
+                </label>
+              </div>
+              <div class="modal-foot">
+                <button type="button" class="btn btn-secondary" id="cancel-new-ws">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Workspace</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      `;
+
+      const close = () => { root.innerHTML = ''; };
+      root.querySelector('#close-new-ws')?.addEventListener('click', close);
+      root.querySelector('#cancel-new-ws')?.addEventListener('click', close);
+      root.querySelector('#new-ws-backdrop')?.addEventListener('click', close);
+      root.querySelector('#new-ws-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = root.querySelector('#nws-name').value.trim();
+        const firstTeamName = root.querySelector('#nws-team').value.trim();
+        const seatLimit = Number(root.querySelector('#nws-seats').value) || 10;
+        const includeSample = root.querySelector('#nws-sample').checked;
+        if (!name) return;
+        try {
+          store.createWorkspace({ name, firstTeamName, seatLimit, includeSample });
+          app.state.activeCampaignId = 'ALL';
+          app.state.selectedPlacementIds.clear();
+          close();
+          app.render();
+          app.toast(`Created workspace "${name}"!`);
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+    }
+
+    /**
+     * Local / Interactive Demo Seat Switcher Modal
      */
     openSeatSwitcherModal(app) {
       const { store } = global.MediaStore;
       const users = store.getAllUsers();
       const curUser = store.getCurrentUser();
       const teams = store.state.teams || [];
+      const activeWsId = store.getActiveWorkspaceId();
 
       let root = document.getElementById('modal-root');
       if (!root) {
@@ -5310,8 +6685,8 @@ window.MEDIAPULSE_CONFIG = {
           <div class="modal modal-md" onclick="event.stopPropagation()">
             <div class="modal-head">
               <div>
-                <h2 class="modal-title">Switch Active Seat (Local Multi-Team Preview)</h2>
-                <p class="modal-sub">Test how each role experiences team isolation, private tasks, and Manager controls before connecting Supabase Cloud</p>
+                <h2 class="modal-title">Switch Preview Seat (Interactive Demo)</h2>
+                <p class="modal-sub">Preview how Workspace Super Admin, Team Manager, and Member roles experience MediaPulse</p>
               </div>
               <button class="modal-close" id="close-seat-modal">✕</button>
             </div>
@@ -5319,17 +6694,17 @@ window.MEDIAPULSE_CONFIG = {
               <div class="seat-switch-list">
                 ${users.map(u => {
                   const isActive = u.id === curUser.id;
+                  const isWsSuper = store.isWorkspaceSuperAdmin(activeWsId, u.id);
                   const mems = store.state.memberships.filter(m => m.userId === u.id);
-                  const teamBadges = u.isSuperAdmin
-                    ? '<span class="role-badge role-super">Super Admin · All Teams</span>'
-                    : mems.map(m => {
+                  const teamBadges = (isWsSuper ? '<span class="role-badge role-super">Workspace Super Admin</span> ' : '')
+                    + mems.map(m => {
                         const t = teams.find(x => x.id === m.teamId);
                         return `<span class="role-badge ${m.role === 'manager' ? 'role-manager' : 'role-member'}">${esc(t?.name || 'Team')}: ${m.role === 'manager' ? 'Manager' : 'Member'}</span>`;
                       }).join(' ');
                   const initials = u.name.split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase();
                   return `
                     <button type="button" class="seat-switch-row ${isActive ? 'is-active' : ''}" data-switch-user="${esc(u.id)}">
-                      <div class="seat-avatar ${u.isSuperAdmin ? 'is-super' : ''}">${esc(initials)}</div>
+                      <div class="seat-avatar ${isWsSuper ? 'is-super' : ''}">${esc(initials)}</div>
                       <div class="seat-switch-info">
                         <div class="seat-switch-name">
                           <strong>${esc(u.name)}</strong>
@@ -5341,12 +6716,6 @@ window.MEDIAPULSE_CONFIG = {
                     </button>
                   `;
                 }).join('')}
-              </div>
-              <div class="cloud-hint-box" style="margin-top:14px">
-                <strong>Ready to go live for real teams?</strong>
-                <div class="tiny-muted" style="margin-top:3px">
-                  Run <code>supabase/schema.sql</code> in Supabase, paste your Project URL &amp; Anon Key into <code>js/config.js</code>, and deploy this folder to Vercel. See <code>CLOUD_DEPLOYMENT_GUIDE.md</code>.
-                </div>
               </div>
             </div>
             <div class="modal-foot">
@@ -5362,12 +6731,11 @@ window.MEDIAPULSE_CONFIG = {
       root.querySelector('#seat-switch-backdrop')?.addEventListener('click', close);
       root.querySelectorAll('[data-switch-user]').forEach(btn => {
         btn.addEventListener('click', () => {
-          const uidVal = btn.dataset.switchUser;
-          store.setActiveUser(uidVal);
+          store.setActiveUser(btn.dataset.switchUser);
           app.state.activeCampaignId = 'ALL';
           app.state.selectedPlacementIds.clear();
           const u = store.getCurrentUser();
-          const role = store.isCurrentSuperAdmin() ? 'Super Admin' : (store.isCurrentManager() ? 'Manager' : 'Member');
+          const role = store.isCurrentSuperAdmin() ? 'Workspace Super Admin' : (store.isCurrentManager() ? 'Manager' : 'Member');
           close();
           app.render();
           app.toast(`Switched seat to ${u.name} (${role})`);
@@ -9689,10 +11057,16 @@ window.MEDIAPULSE_CONFIG = {
     const { store } = global.MediaStore;
     const isCloud = global.MediaCloud && global.MediaCloud.isCloudActive();
     const curUser = store.getCurrentUser();
+    const activeWs = store.getActiveWorkspace();
     const activeTeam = store.getActiveTeam();
+    if (!activeWs || !activeTeam) {
+      container.innerHTML = `<div class="panel empty-state"><h3>No Workspace Selected</h3><p class="muted">Create or select a Workspace from the sidebar.</p></div>`;
+      return;
+    }
     const isManager = store.isCurrentManager();
     const isSuper = store.isCurrentSuperAdmin();
     const members = store.getTeamMembers(activeTeam.id);
+    const wsMembers = store.getWorkspaceMembers(activeWs.id);
     const pendingInvites = store.getTeamPendingInvites(activeTeam.id);
     const seatStats = store.getTeamSeatStats(activeTeam.id);
     const logs = store.getActivityLogs(activeTeam.id, 80);
@@ -9707,15 +11081,17 @@ window.MEDIAPULSE_CONFIG = {
     container.innerHTML = `
       <div class="view-header">
         <div>
-          <h1 class="view-title">Team, Seats &amp; Permissions</h1>
+          <h1 class="view-title">Workspace, Teams &amp; Seats</h1>
           <p class="view-subtitle">
+            Workspace: <strong>${esc(activeWs.name)}</strong> ·
             Active Team: <strong>${esc(activeTeam.name)}</strong> ·
-            Your Access: <span class="role-badge ${isSuper ? 'role-super' : (isManager ? 'role-manager' : 'role-member')}">${isSuper ? 'Super Admin · Manager' : (isManager ? 'Team Manager' : 'Team Member')}</span> ·
-            Mode: <span class="pill-soft">${isCloud ? '☁ Supabase Cloud Live' : '🖥 Local Multi-Team Preview'}</span>
+            Your Access: <span class="role-badge ${isSuper ? 'role-super' : (isManager ? 'role-manager' : 'role-member')}">${isSuper ? 'Workspace Super Admin' : (isManager ? 'Team Manager' : 'Team Member')}</span> ·
+            Mode: <span class="pill-soft">${isCloud ? '☁ Supabase Cloud Live' : '🖥 Interactive Demo'}</span>
           </p>
         </div>
         <div class="view-actions">
           ${!isCloud ? `<button class="btn btn-secondary" id="team-switch-seat-btn">⇄ Switch Preview Seat</button>` : ''}
+          ${isSuper ? `<button class="btn btn-secondary" id="ws-rename-btn">✎ Rename Workspace</button>` : ''}
           ${isSuper ? `<button class="btn btn-primary" id="team-new-team-btn">+ Create New Team</button>` : ''}
         </div>
       </div>
@@ -9940,11 +11316,11 @@ window.MEDIAPULSE_CONFIG = {
             </div>
 
             ${isSuper ? `
-              <div class="panel">
+              <div class="panel" style="margin-bottom:16px">
                 <div class="panel-header">
                   <div>
-                    <h2 class="panel-title">All Agency Teams (${allTeams.length})</h2>
-                    <p class="panel-sub">Super Admin overview — click any team to switch</p>
+                    <h2 class="panel-title">Teams in ${esc(activeWs.name)} (${allTeams.length})</h2>
+                    <p class="panel-sub">Workspace Super Admin controls only this workspace's teams</p>
                   </div>
                 </div>
                 <div class="super-teams-list">
@@ -9952,13 +11328,45 @@ window.MEDIAPULSE_CONFIG = {
                     const st = store.getTeamSeatStats(t.id);
                     const isCur = t.id === activeTeam.id;
                     return `
-                      <button type="button" class="super-team-item ${isCur ? 'is-active' : ''}" data-switch-team="${esc(t.id)}">
+                      <div class="super-team-item ${isCur ? 'is-active' : ''}" data-switch-team="${esc(t.id)}">
                         <div>
                           <strong>${esc(t.name)}</strong>
                           <div class="tiny-muted">${st.used} / ${st.limit} seats used</div>
                         </div>
-                        ${isCur ? '<span class="pill-tiny" style="background:#EEF2FF;color:#4338CA">Active</span>' : '<span class="muted">Switch →</span>'}
-                      </button>
+                        <div style="display:flex;align-items:center;gap:6px">
+                          ${isCur ? '<span class="pill-tiny" style="background:#EEF2FF;color:#4338CA">Active</span>' : '<span class="muted" style="font-size:12px">Switch →</span>'}
+                          ${allTeams.length > 1 ? `<button type="button" class="icon-btn icon-btn-danger" data-delete-team="${esc(t.id)}" data-delete-team-name="${esc(t.name)}" title="Delete team">🗑</button>` : ''}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <div>
+                    <h2 class="panel-title">Workspace Super Admins</h2>
+                    <p class="panel-sub">Optionally promote a trusted colleague as co-Super Admin for <strong>${esc(activeWs.name)}</strong></p>
+                  </div>
+                </div>
+                <div class="super-teams-list">
+                  ${wsMembers.map(wm => {
+                    const isWsAdmin = wm.workspaceRole === 'super_admin';
+                    return `
+                      <div class="ws-admin-row">
+                        <div>
+                          <div style="font-weight:600;font-size:13px;color:#0F172A">
+                            ${esc(wm.name)}
+                            ${wm.userId === curUser.id ? '<span class="pill-tiny" style="background:#EEF2FF;color:#4338CA;margin-left:4px">You</span>' : ''}
+                          </div>
+                          <div class="tiny-muted">${esc(wm.email)}</div>
+                        </div>
+                        <select class="input-sm" data-ws-admin-role="${esc(wm.userId)}" style="width:142px">
+                          <option value="super_admin" ${isWsAdmin ? 'selected' : ''}>Super Admin</option>
+                          <option value="member" ${!isWsAdmin ? 'selected' : ''}>Standard Member</option>
+                        </select>
+                      </div>
                     `;
                   }).join('')}
                 </div>
@@ -9979,6 +11387,43 @@ window.MEDIAPULSE_CONFIG = {
 
     container.querySelector('#team-switch-seat-btn')?.addEventListener('click', () => {
       global.MediaCloud.openSeatSwitcherModal(app);
+    });
+
+    container.querySelector('#ws-rename-btn')?.addEventListener('click', () => {
+      const nextName = prompt('Workspace Name:', activeWs.name);
+      if (!nextName || !nextName.trim()) return;
+      try {
+        store.renameWorkspace(activeWs.id, nextName.trim());
+        app.toast(`Workspace renamed to "${nextName.trim()}"`);
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    container.querySelectorAll('[data-delete-team]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (!confirm(`Delete team "${btn.dataset.deleteTeamName}" and all its campaigns/placements/tasks?`)) return;
+        try {
+          store.deleteTeam(btn.dataset.deleteTeam);
+          app.state.activeCampaignId = 'ALL';
+          app.toast(`Deleted team "${btn.dataset.deleteTeamName}"`);
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+    });
+
+    container.querySelectorAll('[data-ws-admin-role]').forEach(sel => {
+      sel.addEventListener('change', (e) => {
+        try {
+          store.setWorkspaceAdminRole(activeWs.id, sel.dataset.wsAdminRole, e.target.value);
+          app.toast('Workspace Super Admin access updated');
+        } catch (err) {
+          alert(err.message);
+          app.render();
+        }
+      });
     });
 
     container.querySelector('#team-new-team-btn')?.addEventListener('click', () => {
@@ -12123,6 +13568,8 @@ window.MEDIAPULSE_CONFIG = {
       const urgentCount = dailySummary.counts.urgent;
 
       const curUser = store.getCurrentUser();
+      const activeWs = store.getActiveWorkspace();
+      const accessibleWs = store.getAccessibleWorkspaces();
       const activeTeam = store.getActiveTeam();
       const accessibleTeams = store.getAccessibleTeams();
       const isSuper = store.isCurrentSuperAdmin();
@@ -12137,14 +13584,21 @@ window.MEDIAPULSE_CONFIG = {
           <div class="brand-logo">MP</div>
           <div>
             <div class="brand-name">MediaPulse</div>
-            <div class="brand-tag">${isCloud ? '☁ Cloud Workspace' : 'Multi-Team Hub'}</div>
+            <div class="brand-tag">${isCloud ? '☁ Cloud Workspace' : 'Interactive Demo'}</div>
           </div>
         </div>
 
-        <!-- Team Switcher -->
-        <div class="sb-team-wrap">
-          <label class="sb-team-label">Active Team</label>
-          <select id="sb-team-switcher" class="sb-team-select" title="Switch Team Workspace">
+        <!-- Compact Workspace Header + Active Team Switcher -->
+        <div class="sb-ws-box">
+          <div class="sb-ws-row">
+            <span class="sb-team-label" style="margin:0">Workspace</span>
+            <button type="button" class="sb-ws-add" id="sb-new-ws-btn" title="Create a new isolated Workspace">＋ New</button>
+          </div>
+          <select id="sb-ws-switcher" class="sb-team-select sb-ws-select" title="Switch Workspace">
+            ${accessibleWs.map(w => `<option value="${esc(w.id)}" ${w.id === activeWs?.id ? 'selected' : ''}>🏢 ${esc(w.name)}</option>`).join('')}
+          </select>
+          <label class="sb-team-label" style="margin-top:7px">Active Team</label>
+          <select id="sb-team-switcher" class="sb-team-select" title="Switch Team inside ${esc(activeWs?.name || 'Workspace')}">
             ${accessibleTeams.map(t => `<option value="${esc(t.id)}" ${t.id === activeTeam?.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}
           </select>
         </div>
@@ -12270,6 +13724,15 @@ window.MEDIAPULSE_CONFIG = {
         </div>
       `;
 
+      sidebarEl.querySelector('#sb-ws-switcher')?.addEventListener('change', (e) => {
+        store.setActiveWorkspace(e.target.value);
+        this.state.activeCampaignId = 'ALL';
+        this.state.selectedPlacementIds.clear();
+        this.toast(`Switched workspace to ${store.getActiveWorkspace()?.name || 'Workspace'}`);
+      });
+      sidebarEl.querySelector('#sb-new-ws-btn')?.addEventListener('click', () => {
+        if (global.MediaCloud) global.MediaCloud.openCreateWorkspaceModal(this);
+      });
       sidebarEl.querySelector('#sb-team-switcher')?.addEventListener('change', (e) => {
         store.setActiveTeam(e.target.value);
         this.state.activeCampaignId = 'ALL';
