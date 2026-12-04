@@ -2696,6 +2696,37 @@ html, body {
   background: #FFFFFF;
 }
 
+/* Auth Modal: Forgot & Reset Password helpers */
+.auth-field-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.auth-forgot-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4F46E5;
+  cursor: pointer;
+}
+.auth-forgot-link:hover {
+  color: #3730A3;
+  text-decoration: underline;
+}
+.auth-info-box {
+  background: #EEF2FF;
+  border: 1px solid #C7D2FE;
+  color: #312E81;
+  border-radius: 9px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  line-height: 1.45;
+  margin-bottom: 14px;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -5945,6 +5976,17 @@ window.MEDIAPULSE_CONFIG = {
       this.realtimeChannel = null;
       this.ready = false;
       this.demoMode = false;
+      this.isPasswordRecovery = false;
+    }
+
+    cleanAuthUrl() {
+      try {
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState({}, document.title, window.location.pathname);
+        }
+      } catch (_err) {
+        // Ignore history restrictions
+      }
     }
 
     hasCloudKeys() {
@@ -5988,12 +6030,25 @@ window.MEDIAPULSE_CONFIG = {
 
       try {
         await this.loadSupabaseScript();
+        const rawHash = (window.location.hash || '').replace(/^#/, '');
+        const hashParams = new URLSearchParams(rawHash);
+        const searchParams = new URLSearchParams(window.location.search || '');
+        const urlHasRecovery =
+          hashParams.get('type') === 'recovery' ||
+          searchParams.get('type') === 'recovery';
+        const authErrorDesc =
+          hashParams.get('error_description') ||
+          searchParams.get('error_description') || '';
+
         this.client = global.supabase.createClient(this.cfg.SUPABASE_URL, this.cfg.SUPABASE_ANON_KEY);
         const { data } = await this.client.auth.getSession();
         this.session = data?.session || null;
 
-        this.client.auth.onAuthStateChange(async (_evt, sess) => {
+        this.client.auth.onAuthStateChange(async (evt, sess) => {
           this.session = sess;
+          if (evt === 'PASSWORD_RECOVERY') {
+            this.isPasswordRecovery = true;
+          }
           if (sess) {
             this.demoMode = false;
             this.removeDemoBanner();
@@ -6001,10 +6056,16 @@ window.MEDIAPULSE_CONFIG = {
             if (global.MediaViews?.hideLanding) global.MediaViews.hideLanding();
             await this.pullWorkspace(app);
             this.subscribeRealtime(app);
-            this.checkOnboardingOverlay(app);
+            if (this.isPasswordRecovery) {
+              this.showResetPasswordModal(app, true);
+            } else {
+              this.checkOnboardingOverlay(app);
+            }
             app.render();
           } else if (!this.demoMode) {
+            this.isPasswordRecovery = false;
             this.hideOnboardingOverlay();
+            this.hideResetPasswordModal();
             this.showLanding(app);
           }
         });
@@ -6014,12 +6075,26 @@ window.MEDIAPULSE_CONFIG = {
           if (global.MediaViews?.hideLanding) global.MediaViews.hideLanding();
           await this.pullWorkspace(app);
           this.subscribeRealtime(app);
-          this.checkOnboardingOverlay(app);
+          if (urlHasRecovery || this.isPasswordRecovery) {
+            this.isPasswordRecovery = true;
+            this.showResetPasswordModal(app, true);
+          } else {
+            this.checkOnboardingOverlay(app);
+          }
           this.ready = true;
           return { mode: 'cloud', signedIn: true };
         } else {
           this.ready = true;
           this.showLanding(app);
+          if (authErrorDesc) {
+            this.cleanAuthUrl();
+            this.showAuthModal(
+              app,
+              'forgot',
+              '',
+              'That password reset or login link has expired or was already used. Enter your email below to send a fresh link.'
+            );
+          }
           return { mode: 'cloud', signedIn: false };
         }
       } catch (err) {
@@ -6370,7 +6445,7 @@ window.MEDIAPULSE_CONFIG = {
       }
     }
 
-    showAuthModal(app, initialMode) {
+    showAuthModal(app, initialMode, prefillEmail, initialError) {
       if (!this.client) {
         this.enterInteractiveDemo(app);
         return;
@@ -6383,8 +6458,17 @@ window.MEDIAPULSE_CONFIG = {
         document.body.appendChild(el);
       }
       let mode = initialMode || 'signin';
+      let savedEmail = prefillEmail || '';
+      let pendingMessage = initialError || '';
+      let pendingIsError = Boolean(initialError);
 
       const renderAuth = () => {
+        const subtitle = mode === 'signup'
+          ? 'Create your free planner account'
+          : (mode === 'forgot'
+            ? 'Reset your password via email'
+            : 'Sign in to your Workspace');
+
         el.innerHTML = `
           <div class="auth-card" onclick="event.stopPropagation()">
             <div style="display:flex;justify-content:space-between;align-items:flex-start">
@@ -6392,16 +6476,22 @@ window.MEDIAPULSE_CONFIG = {
                 <div class="brand-logo">MP</div>
                 <div>
                   <div class="auth-brand-title">MediaPulse Cloud</div>
-                  <div class="muted" style="font-size:12px">${mode === 'signup' ? 'Create your free planner account' : 'Sign in to your Workspace'}</div>
+                  <div class="muted" style="font-size:12px">${subtitle}</div>
                 </div>
               </div>
               <button type="button" class="modal-close" id="auth-close-btn">✕</button>
             </div>
 
-            <div class="segmented" style="width:100%;margin-bottom:14px">
-              <button type="button" class="seg-btn ${mode === 'signin' ? 'active' : ''}" data-auth-mode="signin" style="flex:1">Sign In</button>
-              <button type="button" class="seg-btn ${mode === 'signup' ? 'active' : ''}" data-auth-mode="signup" style="flex:1">Start Free Workspace</button>
-            </div>
+            ${mode === 'forgot' ? `
+              <div class="auth-info-box">
+                Enter the work email for your MediaPulse account. We'll email you a secure password reset link.
+              </div>
+            ` : `
+              <div class="segmented" style="width:100%;margin-bottom:14px">
+                <button type="button" class="seg-btn ${mode === 'signin' ? 'active' : ''}" data-auth-mode="signin" style="flex:1">Sign In</button>
+                <button type="button" class="seg-btn ${mode === 'signup' ? 'active' : ''}" data-auth-mode="signup" style="flex:1">Start Free Workspace</button>
+              </div>
+            `}
 
             <form id="cloud-login-form">
               ${mode === 'signup' ? `
@@ -6412,38 +6502,105 @@ window.MEDIAPULSE_CONFIG = {
               ` : ''}
               <label class="field">
                 <span>Work Email</span>
-                <input type="email" id="auth-email" required placeholder="name@agency.com" />
+                <input type="email" id="auth-email" required value="${esc(savedEmail)}" placeholder="name@agency.com" />
               </label>
-              <label class="field" style="margin-top:10px">
-                <span>Password</span>
-                <input type="password" id="auth-pass" placeholder="${mode === 'signup' ? 'Choose a password (6+ chars)' : 'Enter password (or use Magic Link below)'}" />
-              </label>
-              <div id="auth-msg" class="auth-msg"></div>
+              ${mode !== 'forgot' ? `
+                <label class="field" style="margin-top:10px">
+                  <div class="auth-field-row">
+                    <span>Password</span>
+                    ${mode === 'signin' ? `<button type="button" class="auth-forgot-link" id="auth-forgot-btn">Forgot password?</button>` : ''}
+                  </div>
+                  <input type="password" id="auth-pass" placeholder="${mode === 'signup' ? 'Choose a password (6+ chars)' : 'Enter password (or use Magic Link below)'}" />
+                </label>
+              ` : ''}
+              <div id="auth-msg" class="auth-msg" style="${pendingMessage ? `color:${pendingIsError ? '#DC2626' : '#059669'}` : ''}">${esc(pendingMessage)}</div>
               <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
-                <button type="submit" class="btn btn-primary btn-block">${mode === 'signup' ? 'Create Account & Continue' : 'Sign In with Password'}</button>
+                <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">
+                  ${mode === 'signup'
+                    ? 'Create Account & Continue'
+                    : (mode === 'forgot' ? '✉ Send Password Reset Link' : 'Sign In with Password')}
+                </button>
                 ${mode === 'signin' ? `<button type="button" class="btn btn-secondary btn-block" id="auth-magic-btn">✉ Send One-Click Magic Login Link</button>` : ''}
+                ${mode === 'forgot' ? `<button type="button" class="btn btn-secondary btn-block" id="auth-back-signin-btn">← Back to Sign In</button>` : ''}
               </div>
             </form>
             <div class="tiny-muted" style="margin-top:14px;text-align:center">
               ${mode === 'signup'
                 ? 'After confirming your email, you\'ll create your own Workspace as Super Admin — or auto-join if invited by a Team Manager.'
-                : 'Invited by a Team Manager? Switch to <strong>Start Free Workspace</strong> to create your account with your invited email.'}
+                : (mode === 'forgot'
+                  ? 'Clicking the link in your email brings you straight back to MediaPulse to choose a new password.'
+                  : 'Invited by a Team Manager? Switch to <strong>Start Free Workspace</strong> to create your account with your invited email.')}
             </div>
           </div>
         `;
 
+        pendingMessage = '';
+        pendingIsError = false;
+
         el.onclick = () => this.hideAuthModal();
         el.querySelector('#auth-close-btn')?.addEventListener('click', () => this.hideAuthModal());
         const msgEl = el.querySelector('#auth-msg');
+        const emailInput = el.querySelector('#auth-email');
+        emailInput?.addEventListener('input', () => { savedEmail = emailInput.value.trim(); });
+
         el.querySelectorAll('[data-auth-mode]').forEach(btn => {
-          btn.addEventListener('click', () => { mode = btn.dataset.authMode; renderAuth(); });
+          btn.addEventListener('click', () => {
+            savedEmail = emailInput?.value.trim() || savedEmail;
+            mode = btn.dataset.authMode;
+            renderAuth();
+          });
+        });
+
+        el.querySelector('#auth-forgot-btn')?.addEventListener('click', () => {
+          savedEmail = emailInput?.value.trim() || savedEmail;
+          mode = 'forgot';
+          renderAuth();
+          setTimeout(() => el.querySelector('#auth-email')?.focus(), 30);
+        });
+
+        el.querySelector('#auth-back-signin-btn')?.addEventListener('click', () => {
+          savedEmail = emailInput?.value.trim() || savedEmail;
+          mode = 'signin';
+          renderAuth();
         });
 
         el.querySelector('#cloud-login-form').addEventListener('submit', async (e) => {
           e.preventDefault();
           const email = el.querySelector('#auth-email').value.trim();
-          const password = el.querySelector('#auth-pass').value;
+          savedEmail = email;
+          const submitBtn = el.querySelector('#auth-submit-btn');
           msgEl.style.color = '#4F46E5';
+
+          if (mode === 'forgot') {
+            if (!email) {
+              msgEl.style.color = '#DC2626';
+              msgEl.textContent = 'Please enter your work email address.';
+              return;
+            }
+            if (submitBtn) {
+              submitBtn.disabled = true;
+              submitBtn.textContent = 'Sending Reset Link...';
+            }
+            msgEl.textContent = 'Sending password reset email...';
+            const redirectUrl = `${window.location.origin}${window.location.pathname}`;
+            const { error } = await this.client.auth.resetPasswordForEmail(email, {
+              redirectTo: redirectUrl
+            });
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = '✉ Resend Password Reset Link';
+            }
+            if (error) {
+              msgEl.style.color = '#DC2626';
+              msgEl.textContent = error.message;
+            } else {
+              msgEl.style.color = '#059669';
+              msgEl.textContent = `Password reset link sent to ${email}! Check your inbox (and spam folder), then click the link to set a new password.`;
+            }
+            return;
+          }
+
+          const password = el.querySelector('#auth-pass').value;
           if (mode === 'signup') {
             const fullName = el.querySelector('#auth-name')?.value.trim() || email.split('@')[0];
             if (!email || password.length < 6) {
@@ -6492,6 +6649,129 @@ window.MEDIAPULSE_CONFIG = {
 
     hideAuthModal() {
       document.getElementById('auth-overlay')?.remove();
+    }
+
+    /**
+     * Set / Update New Password Modal
+     * Shown automatically when returning from a Supabase password reset email link (isRecovery = true),
+     * or manually when a signed-in user clicks "Change Password" in Team & Seats.
+     */
+    showResetPasswordModal(app, isRecovery) {
+      if (!this.client) return;
+      this.hideAuthModal();
+      let el = document.getElementById('reset-password-overlay');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'reset-password-overlay';
+        el.className = 'auth-overlay auth-modal-backdrop';
+        document.body.appendChild(el);
+      }
+
+      const email = this.session?.user?.email || '';
+      el.innerHTML = `
+        <div class="auth-card" onclick="event.stopPropagation()">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start">
+            <div class="auth-brand" style="margin-bottom:14px">
+              <div class="brand-logo">MP</div>
+              <div>
+                <div class="auth-brand-title">${isRecovery ? 'Set Your New Password' : 'Change Account Password'}</div>
+                <div class="muted" style="font-size:12px">${email ? `Account: <strong>${esc(email)}</strong>` : 'Choose a strong password (6+ characters)'}</div>
+              </div>
+            </div>
+            <button type="button" class="modal-close" id="rp-close-btn">✕</button>
+          </div>
+
+          ${isRecovery ? `
+            <div class="auth-info-box">
+              Your reset link was verified. Enter a new password below to regain normal password sign-in.
+            </div>
+          ` : ''}
+
+          <form id="reset-password-form">
+            <label class="field">
+              <span>New Password</span>
+              <input type="password" id="rp-new-pass" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password" />
+            </label>
+            <label class="field" style="margin-top:10px">
+              <span>Confirm New Password</span>
+              <input type="password" id="rp-confirm-pass" required minlength="6" placeholder="Re-enter new password" autocomplete="new-password" />
+            </label>
+            <div id="rp-msg" class="auth-msg"></div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
+              <button type="submit" class="btn btn-primary btn-block" id="rp-submit-btn">
+                🔑 Save New Password
+              </button>
+              <button type="button" class="btn btn-secondary btn-block" id="rp-cancel-btn">
+                ${isRecovery ? 'Skip for Now & Open Workspace' : 'Cancel'}
+              </button>
+            </div>
+          </form>
+        </div>
+      `;
+
+      const closeModal = () => {
+        this.isPasswordRecovery = false;
+        this.cleanAuthUrl();
+        this.hideResetPasswordModal();
+        if (isRecovery) {
+          this.checkOnboardingOverlay(app);
+          app.render();
+        }
+      };
+
+      el.onclick = () => { if (!isRecovery) closeModal(); };
+      el.querySelector('#rp-close-btn')?.addEventListener('click', closeModal);
+      el.querySelector('#rp-cancel-btn')?.addEventListener('click', closeModal);
+
+      el.querySelector('#reset-password-form')?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const p1 = el.querySelector('#rp-new-pass').value;
+        const p2 = el.querySelector('#rp-confirm-pass').value;
+        const msgEl = el.querySelector('#rp-msg');
+        const submitBtn = el.querySelector('#rp-submit-btn');
+
+        if (p1.length < 6) {
+          msgEl.style.color = '#DC2626';
+          msgEl.textContent = 'Password must be at least 6 characters.';
+          return;
+        }
+        if (p1 !== p2) {
+          msgEl.style.color = '#DC2626';
+          msgEl.textContent = 'Passwords do not match. Please re-enter.';
+          return;
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = 'Saving Password...';
+        }
+        msgEl.style.color = '#4F46E5';
+        msgEl.textContent = 'Updating password...';
+
+        const { error } = await this.client.auth.updateUser({ password: p1 });
+        if (error) {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '🔑 Save New Password';
+          }
+          msgEl.style.color = '#DC2626';
+          msgEl.textContent = error.message;
+          return;
+        }
+
+        this.isPasswordRecovery = false;
+        this.cleanAuthUrl();
+        this.hideResetPasswordModal();
+        this.checkOnboardingOverlay(app);
+        app.render();
+        app.toast('Password updated successfully!');
+      });
+
+      setTimeout(() => el.querySelector('#rp-new-pass')?.focus(), 40);
+    }
+
+    hideResetPasswordModal() {
+      document.getElementById('reset-password-overlay')?.remove();
     }
 
     hideOnboardingOverlay() {
@@ -11104,6 +11384,7 @@ window.MEDIAPULSE_CONFIG = {
         </div>
         <div class="view-actions">
           ${!isCloud ? `<button class="btn btn-secondary" id="team-switch-seat-btn">⇄ Switch Preview Seat</button>` : ''}
+          ${isCloud ? `<button class="btn btn-secondary" id="team-change-pass-btn">🔑 Change Password</button>` : ''}
           ${isSuper ? `<button class="btn btn-secondary" id="ws-rename-btn">✎ Rename Workspace</button>` : ''}
           ${isSuper ? `<button class="btn btn-primary" id="team-new-team-btn">+ Create New Team</button>` : ''}
         </div>
@@ -11400,6 +11681,10 @@ window.MEDIAPULSE_CONFIG = {
 
     container.querySelector('#team-switch-seat-btn')?.addEventListener('click', () => {
       global.MediaCloud.openSeatSwitcherModal(app);
+    });
+
+    container.querySelector('#team-change-pass-btn')?.addEventListener('click', () => {
+      global.MediaCloud.showResetPasswordModal(app, false);
     });
 
     container.querySelector('#ws-rename-btn')?.addEventListener('click', () => {
