@@ -3175,15 +3175,23 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
 .tb-left {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
+  flex: 1;
   min-width: 0;
 }
 .tb-breadcrumb {
-  display: inline-flex;
+  display: flex;
   align-items: center;
   gap: 7px;
+  flex: 1;
   min-width: 0;
   font-size: 13px;
+}
+.tb-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
 }
 .tb-team-chip {
   font-weight: 700;
@@ -4480,6 +4488,7 @@ tbody .camp-client-group-row:first-child td {
    ========================================================================= */
 .tb-scope-wrap {
   position: relative;
+  flex: 0 1 auto;
   min-width: 0;
   max-width: 100%;
 }
@@ -4488,7 +4497,7 @@ tbody .camp-client-group-row:first-child td {
   align-items: center;
   gap: 7px;
   height: 34px;
-  max-width: min(320px, 32vw);
+  max-width: 100%;
   min-width: 0;
   padding: 0 11px;
   border-radius: 10px;
@@ -4503,6 +4512,9 @@ tbody .camp-client-group-row:first-child td {
 }
 @media (max-width: 1240px) {
   .tb-collab-wrap { display: none; }
+}
+@media (max-width: 1024px) {
+  .tb-team-chip, .tb-sep { display: none; }
 }
 .tb-scope-picker-btn:hover,
 .tb-scope-picker-btn.is-open {
@@ -5500,6 +5512,7 @@ window.MEDIAPULSE_CONFIG = {
 
   const CONSOLIDATED_CHANNELS = [
     'Digital',
+    'Search',
     'Social',
     '3PP Social',
     'OOH',
@@ -5512,6 +5525,7 @@ window.MEDIAPULSE_CONFIG = {
 
   const CHANNEL_COLORS = {
     'Digital':              { color: '#0284C7', bg: '#E0F2FE' },
+    'Search':               { color: '#0891B2', bg: '#ECFEFF' },
     'Social':               { color: '#6366F1', bg: '#EEF2FF' },
     '3PP Social':           { color: '#EC4899', bg: '#FDF2F8' },
     'OOH':                  { color: '#D97706', bg: '#FFFBEB' },
@@ -5525,7 +5539,7 @@ window.MEDIAPULSE_CONFIG = {
   /**
    * Intelligently classify any raw media-plan channel / media / placement context
    * into the consolidated agency channel taxonomy (no abbreviations or variants):
-   * Digital | Social | 3PP Social | OOH | Print | TV | Radio | Cinema | Others
+   * Digital | Search | Social | 3PP Social | OOH | Print | TV | Radio | Cinema | Others
    */
   function classifyChannel(ctx) {
     const obj = (typeof ctx === 'string') ? { rawChannel: ctx } : (ctx || {});
@@ -5538,6 +5552,7 @@ window.MEDIAPULSE_CONFIG = {
 
     const chCombo = `${rawCh} ${mediaCh}`.trim();
     const pubPl = `${pub} ${pl}`.trim();
+    const pubPlFmt = `${pub} ${pl} ${fmt} ${pos}`.trim();
     const fullText = `${rawCh} ${mediaCh} ${pub} ${pl} ${fmt} ${pos}`.trim();
 
     if (!fullText) return 'Digital';
@@ -5551,9 +5566,9 @@ window.MEDIAPULSE_CONFIG = {
       return '3PP Social';
     }
 
-    // 2. OOH (Outdoor, DOOH, pDOOH, MTR, Bus, Tram, Billboard, Transit, Mall/Elevator Screens)
-    const RX_OOH = /\b(ooh|dooh|pdooh|outdoor|out[\s-]*of[\s-]*home|mtr\b|jcd\b|jcdecaux|bus\s*body|bus\s*shelter|bus\s*tv|bravo\s*media|kmb\b|citybus|asiaray|tram|tramcar|billboard|led\s*wall|building\s*wrap|concourse|12-?sheet|4-?sheet|trackside|in-?train|escalator|taxi\s*body|minibus|focus\s*media|lift\s*screen|elevator|airport\s*screen|clear\s*channel)\b/i;
-    const RX_NON_OOH_CH = /\b(digital|social|print|press|tv|radio|cinema)\b/i;
+    // 2. OOH (Outdoor, DOOH, pDOOH, MTR, Bus, Tram, Billboard, Transit, Residential TV / Mall / Elevator Screens)
+    const RX_OOH = /\b(ooh|dooh|pdooh|outdoor|out[\s-]*of[\s-]*home|mtr\b|jcd\b|jcdecaux|bus\s*body|bus\s*shelter|bus\s*tv|residential\s*tv|target\s*media|lobby\s*tv|lift\s*tv|mall\s*tv|bravo\s*media|kmb\b|citybus|asiaray|tram|tramcar|billboard|led\s*wall|building\s*wrap|concourse|12-?sheet|4-?sheet|trackside|in-?train|escalator|taxi\s*body|minibus|focus\s*media|lift\s*screen|elevator|airport\s*screen|clear\s*channel)\b/i;
+    const RX_NON_OOH_CH = /\b(digital|search|sem\b|social|print|press|tv|tvc|television|radio|cinema)\b/i;
     if (RX_OOH.test(chCombo)) return 'OOH';
     if (RX_OOH.test(pubPl) && !RX_NON_OOH_CH.test(chCombo)) return 'OOH';
 
@@ -5564,28 +5579,43 @@ window.MEDIAPULSE_CONFIG = {
     if (RX_PRINT_CH.test(chCombo)) return 'Print';
     if (RX_PRINT_PUB_FMT.test(`${pub} ${pl} ${fmt}`) && !RX_DIGITAL_OR_SOCIAL_CH.test(chCombo)) return 'Print';
 
-    // 4. Social (Owned / Paid Social: Meta, FB + IG, TikTok, Threads, XHS, WeChat, LinkedIn, Snapchat)
+    // 4. Search (SEM, Paid Search, Google Search, Yahoo Search, Bing, Baidu, Apple Search Ads, PMax, Keyword/Text Ads)
+    const RX_SEARCH_CH = /\b(search|sem\b|seo\b|paid\s*search|search\s*ads?|search\s*engine|google\s*search|yahoo\s*search|bing\s*search|microsoft\s*ads?|baidu|apple\s*search\s*ads?|asa\b|pmax|performance\s*max)\b/i;
+    const RX_SEARCH_PUB_PL = /\b(sem\b|paid\s*search|google\s*search|yahoo\s*search|bing\s*search|baidu\s*search|apple\s*search\s*ads?|search\s*ads?|search\s*campaign|keyword\s*ads?|brand\s*search|generic\s*search|search\s*text\s*ads?|pmax|performance\s*max)\b/i;
+    const RX_NON_SEARCH_CH = /\b(ooh|print|press|tv|tvc|television|radio|cinema|social|3pp)\b/i;
+    if (RX_SEARCH_CH.test(chCombo)) return 'Search';
+    if (RX_SEARCH_PUB_PL.test(pubPlFmt) && !RX_NON_SEARCH_CH.test(chCombo)) return 'Search';
+
+    // 5. Social (Owned / Paid Social: Meta, FB + IG, TikTok, Threads, XHS, WeChat, LinkedIn, Snapchat)
     const RX_SOCIAL_CH = /\b(social|own\s*social|owned\s*social|paid\s*social|meta|facebook|instagram|fb\s*\+?\s*ig|tiktok|threads|xiaohongshu|xhs|red\s*book|wechat|linkedin|snapchat|pinterest)\b/i;
     const RX_SOCIAL_PUB = /\b(meta|facebook|instagram|fb\s*\+?\s*ig|tiktok|threads|xiaohongshu|xhs|wechat|linkedin|snapchat|pinterest)\b/i;
     if (RX_SOCIAL_CH.test(chCombo)) return 'Social';
     if (RX_SOCIAL_PUB.test(pub) && !/\b(gdn|dv360|youtube|google|omgp)\b/i.test(pub)) return 'Social';
 
-    // 5. Cinema / Radio / TV (Traditional broadcast — OTT/CTV/Online Video/Podcast map to Digital)
+    // 6. Cinema / Radio / TV (Traditional broadcast — OTT/CTV/Online Video/ViuTV Digital/myTV SUPER map to Digital)
     const RX_CINEMA = /\b(cinema|broadway\s*circuit|mcl\s*cinema|emperor\s*cinema|golden\s*harvest)\b/i;
     if (RX_CINEMA.test(chCombo) || RX_CINEMA.test(pubPl)) return 'Cinema';
 
-    const RX_RADIO = /\b(radio|crhk|881|903|metro\s*radio|rthk)\b/i;
+    const RX_RADIO = /\b(radio|crhk|881|903|metro\s*radio|rthk\s*radio)\b/i;
     if (RX_RADIO.test(chCombo) && !/\b(podcast|spotify|digital\s*audio|streaming)\b/i.test(fullText)) return 'Radio';
 
-    const RX_TV = /\b(free\s*tv|paid\s*tv|broadcast\s*tv|^tv$|tvb\b|hoy\s*tv|cable\s*tv|iptv|mod\b|tvc\b)\b/i;
-    const RX_OTT_DIGITAL = /\b(ott|ctv|online\s*video|olv|digital|youtube|mytv\s*super|viu\s*ott|netflix|disney\+|programmatic)\b/i;
-    if (RX_TV.test(chCombo) && !RX_OTT_DIGITAL.test(fullText)) return 'TV';
+    const RX_TV_EXPLICIT_CH = /\b(television|free[\s-]*tv|paid[\s-]*tv|pay[\s-]*tv|broadcast[\s-]*tv|terrestrial[\s-]*tv|cable[\s-]*tv|iptv|tvcs?|tv\s*spot|tv\s*commercial|tv\s*broadcast|tv\s*campaign|tv\s*sponsorship|tv\s*package|tv\s*network|tv\s*buy|tv\s*ad|tv)\b|電視/i;
+    const RX_TV_PUB_PL = /\b(tvb|tvb\s*jade|tvb\s*pearl|tvb\s*plus|j2\b|viutv|viu\s*tv|viutvsix|hoy\s*tv|now\s*tv|cable\s*tv|rthk\s*tv|phoenix\s*tv|mediacorp|channel\s*8|channel\s*5|channel\s*u|tvcs?|television|tv\s*spot|tv\s*commercial|prime\s*time\s*spot|terrestrial\s*tv|free\s*tv|pay\s*tv)\b|電視|翡翠台|明珠台|無線電視|無綫電視/i;
+    const RX_OTT_DIGITAL = /\b(ott|ctv|online\s*video|olv|digital|youtube|mytv\s*super|viu\s*ott|viutv\s*digital|netflix|disney\+|programmatic|pre-?roll|mid-?roll|banner|html5|web|app|mobile)\b/i;
+    // Explicit TV channel label (without OTT/Digital override) -> TV
+    if (RX_TV_EXPLICIT_CH.test(chCombo) && !/\b(ott|ctv|digital|online\s*video|olv|youtube|programmatic)\b/i.test(chCombo) && !/\b(viutv\s*digital|mytv\s*super|viu\s*ott|ott|ctv|pre-?roll|online\s*video)\b/i.test(pubPlFmt)) {
+      return 'TV';
+    }
+    // TV broadcaster / TVC / Television in publisher/placement/format (when not OTT/Digital) -> TV
+    if (RX_TV_PUB_PL.test(pubPlFmt) && !RX_OTT_DIGITAL.test(fullText)) {
+      return 'TV';
+    }
 
-    // 6. Digital (Display, Video, OLV, YouTube, Programmatic, DV360, GDN, OMGP, SEM, Search, SEO, CTV/OTT, Audio, Native, Web/App)
-    const RX_DIGITAL = /\b(digital|display|video|olv|youtube|yt\b|gdn|dv360|omgp|programmatic|biddable|banner|sem\b|seo\b|search|google\s*ads|yahoo|ctv|ott|mytv\s*super|viu|netflix|disney\+|spotify|audio|podcast|native|taboola|outbrain|teads|criteo|ttd|the\s*trade\s*desk|bumper|trueview|in-?stream|html5|skin|interstitial|mpu|leaderboard|rich\s*media|direct\s*buy|web|app|mobile)\b/i;
+    // 7. Digital (Display, Video, OLV, YouTube, Programmatic, DV360, GDN, OMGP, CTV/OTT, Audio, Native, Web/App)
+    const RX_DIGITAL = /\b(digital|display|video|olv|youtube|yt\b|gdn|dv360|omgp|programmatic|biddable|banner|google\s*ads|yahoo|ctv|ott|mytv\s*super|viu|netflix|disney\+|spotify|audio|podcast|native|taboola|outbrain|teads|criteo|ttd|the\s*trade\s*desk|bumper|trueview|in-?stream|html5|skin|interstitial|mpu|leaderboard|rich\s*media|direct\s*buy|web|app|mobile)\b/i;
     if (RX_DIGITAL.test(fullText)) return 'Digital';
 
-    // 7. Others (Event, Production, Talent, Out of Scope)
+    // 8. Others (Event, Production, Talent, Out of Scope)
     if (/\b(event|production|talent\s*fee|out\s*of\s*scope|other|others|misc|sponsorship)\b/i.test(fullText)) {
       return 'Others';
     }
@@ -9858,7 +9888,7 @@ window.MEDIAPULSE_CONFIG = {
     '4472C4', 'ED7D31', 'A5A5A5', 'FFC000', '5B9BD5', '70AD47'
   ];
 
-  const KPI_TOKEN_RX = /^(cpm|cpv|cpc|cpa|cpl|cpe|cpcv|cprp|trp|grp|package|pkg|fixed|flat|spot|spots|day|days|week|weeks|month|sponsorship|tenancy|cpd|sov)$/i;
+  const KPI_TOKEN_RX = /^(cpm|cpv|cpc|cpa|cpl|cpe|cpcv|cprp|trp|trps|grp|grps|tvr|tvrs|tarp|tarps|package|pkg|fixed|fixed\s*spot|ros|flat|spot|spots|day|days|week|weeks|month|sponsorship|tenancy|cpd|sov)$/i;
 
   function toISODateLocal(y, m, d) {
     const dt = new Date(y, m, d);
@@ -10103,8 +10133,10 @@ window.MEDIAPULSE_CONFIG = {
       { rx: /^media$/i, score: 100 },
       { rx: /^publisher(\s*group)?(\s*\/\s*vendor)?$/i, score: 100 },
       { rx: /^media\s*(selection|name|vehicle|owner|partner)$/i, score: 98 },
+      { rx: /^(tv\s*)?station$/i, score: 94 },
       { rx: /^platform$/i, score: 94 },
       { rx: /^vendor$/i, score: 92 },
+      { rx: /^tv\s*channel$|^broadcaster$/i, score: 90 },
       { rx: /^site(\s*name)?$/i, score: 90 },
       { rx: /^vehicle$/i, score: 86 },
       { rx: /^outlet$/i, score: 84 },
@@ -10168,6 +10200,7 @@ window.MEDIAPULSE_CONFIG = {
       { rx: /^ad\s*format$/i, score: 100 },
       { rx: /^format$/i, score: 94 },
       { rx: /creative\s*(spec(s)?|size)|ad\s*size|dimension(s)?/i, score: 90 },
+      { rx: /^(spot\s*)?duration$|^spot\s*length$|^commercial\s*length$|^length$/i, score: 86 },
       { rx: /^creative\s*type$/i, score: 84 },
       { rx: /^ad\s*type$/i, score: 82 },
       { rx: /^spec(s)?$/i, score: 78 },
@@ -10194,6 +10227,7 @@ window.MEDIAPULSE_CONFIG = {
       { rx: /^impressions?$/i, score: 96 },
       { rx: /^est\.?\s*impressions?$/i, score: 92 },
       { rx: /entitlement/i, score: 88 },
+      { rx: /^(total\s*)?spots?$|^no\.?\s*of\s*spots?$|^tvrs?$|^tarps?$/i, score: 86 },
       { rx: /^imps?$|est\.?\s*imp/i, score: 84 },
       { rx: /^volume$|^views$|^grps?$|^trps?$/i, score: 78 }
     ],
@@ -10802,7 +10836,7 @@ window.MEDIAPULSE_CONFIG = {
 
     // Content-Intelligence Self-Correction: inspect actual data values to verify/discover KPI & Entitlement columns
     // even when headers are non-standard or missing!
-    const ENT_UNIT_RX = /^(impressions?|imps?|views?|clicks?|reach|sov|panels?|spots?|grps?|trps?|engagements?|leads?|conversions?)$/i;
+    const ENT_UNIT_RX = /^(impressions?|imps?|views?|clicks?|reach|sov|panels?|spots?|tvrs?|tarps?|grps?|trps?|insertions?|packages?|engagements?|leads?|conversions?)$/i;
     const maxMetaCol = dateColumns.length > 0 ? dateColumns[0].colIndex : headerRow.length;
 
     if (mapping.buyingModel === -1) {
@@ -11402,7 +11436,9 @@ window.MEDIAPULSE_CONFIG = {
       // above Vlookup Media Type codes (e.g. "Press", "Display & Video (Biddable)"), keep the clean Section Divider,
       // then run the intelligent agency channel classifier so every channel maps to the consolidated taxonomy
       // (Digital | Social | 3PP Social | OOH | Print | TV | Radio | Cinema | Others).
-      const rawResolvedChannel = sectionDividerChannel || ownChannel || (carryDownChannel ? (getMergedVal(mapping.channel) || currentChannel) : '') || 'Digital';
+      // Do NOT default to 'Digital' before classifyChannel — leave blank so TV / Search / OOH / Print
+      // rows in single-channel schedules without a Channel column are classified accurately from Publisher/Placement/Format!
+      const rawResolvedChannel = sectionDividerChannel || ownChannel || (carryDownChannel ? (getMergedVal(mapping.channel) || currentChannel) : '') || '';
       if (ownChannel && !sectionDividerChannel) currentChannel = ownChannel;
 
       const resolvedPublisher = ownPublisher || getMergedVal(mapping.publisher).replace(/\s*\r?\n\s*/g, ' ').trim();
@@ -11474,6 +11510,9 @@ window.MEDIAPULSE_CONFIG = {
       if (!resolvedEntUnit && impressions > 0) {
         if (/^cpv$/i.test(buyingModel)) resolvedEntUnit = 'Views';
         else if (/^cpc$/i.test(buyingModel)) resolvedEntUnit = 'Clicks';
+        else if (/^(cprp|tvr|tvrs|tarp|tarps)$/i.test(buyingModel)) resolvedEntUnit = 'TVRs';
+        else if (/^(grp|grps|trp|trps)$/i.test(buyingModel)) resolvedEntUnit = 'GRPs';
+        else if (/^(spot|spots|fixed\s*spot|ros)$/i.test(buyingModel)) resolvedEntUnit = 'Spots';
         else resolvedEntUnit = 'Impressions';
       }
 
@@ -14580,7 +14619,8 @@ window.MEDIAPULSE_CONFIG = {
 
     const activeCampId = app.state.activeCampaignId;
     const isClientScope = store.isClientScope(activeCampId);
-    const activeCamp = (!isClientScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
+    const isMultiScope = store.isMultiScope ? store.isMultiScope(activeCampId) : false;
+    const activeCamp = (!isClientScope && !isMultiScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
     const currency = store.getScopeCurrency(activeCampId);
     const allPlacements = store.getPlacements(activeCampId);
     const filters = app.state.placementFilters;
@@ -14597,6 +14637,10 @@ window.MEDIAPULSE_CONFIG = {
     // Helper: extract column filter value for a placement
     const getColFilterVal = (p, colKey) => {
       switch (colKey) {
+        case 'campaign': {
+          const c = store.getCampaign(p.campaignId);
+          return c ? `${c.client ? c.client + ' — ' : ''}${c.name}` : '(Unassigned Campaign)';
+        }
         case 'media': return p.publisher || '(Blank)';
         case 'placement': return p.placementName || '(Blank)';
         case 'version': return p.version || '(Blank)';
@@ -14622,6 +14666,7 @@ window.MEDIAPULSE_CONFIG = {
     };
 
     const COL_DEFS = [
+      { key: 'campaign',    label: 'Campaign',        isNumeric: false },
       { key: 'media',       label: 'Channel & Media', isNumeric: false },
       { key: 'placement',   label: 'Placement',       isNumeric: false },
       { key: 'version',     label: 'Creative Version',isNumeric: false },
@@ -14646,7 +14691,8 @@ window.MEDIAPULSE_CONFIG = {
       if (filters.status !== 'ALL' && p.status !== filters.status) return false;
       if (filters.channel !== 'ALL' && p.channel !== filters.channel) return false;
       if (q) {
-        const hay = `${p.channel} ${p.publisher} ${p.placementName} ${p.version || ''} ${p.format} ${p.ioNumber} ${p.owner} ${p.placementDetails || ''} ${p.targeting || ''}`.toLowerCase();
+        const c = store.getCampaign(p.campaignId);
+        const hay = `${c?.client || ''} ${c?.name || ''} ${c?.msNumber || ''} ${p.channel} ${p.publisher} ${p.placementName} ${p.version || ''} ${p.format} ${p.ioNumber} ${p.owner} ${p.placementDetails || ''} ${p.targeting || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       for (const ck of activeColFilterKeys) {
@@ -14669,6 +14715,10 @@ window.MEDIAPULSE_CONFIG = {
       const getClusterSortVal = (cl) => {
         const p = cl.isMother ? cl.items[0] : cl.item;
         switch (filters.sortBy) {
+          case 'campaign': {
+            const c = store.getCampaign(p.campaignId);
+            return c ? `${c.client || ''} ${c.name || ''}`.toLowerCase() : '';
+          }
           case 'media': return `${p.publisher || ''} ${p.channel || ''}`.toLowerCase();
           case 'placement': return (cl.isMother ? cl.placementName : p.placementName || '').toLowerCase();
           case 'version': return (cl.isMother ? `${String(cl.items.length).padStart(4, '0')}` : (p.version || '')).toLowerCase();
@@ -14745,7 +14795,7 @@ window.MEDIAPULSE_CONFIG = {
       <!-- Search & Channel Toolbar + Bulk Actions -->
       <div class="toolbar">
         <div class="toolbar-left">
-          <input type="search" id="pl-search" class="input-sm" style="min-width:240px" placeholder="Search placement, publisher, IO#, owner..." value="${esc(filters.search)}" />
+          <input type="search" id="pl-search" class="input-sm" style="min-width:240px" placeholder="Search campaign, placement, publisher, IO#..." value="${esc(filters.search)}" />
           <select id="pl-channel" class="input-sm">
             <option value="ALL">All Channels</option>
             ${channels.map(ch => `<option value="${esc(ch)}" ${filters.channel === ch ? 'selected' : ''}>${esc(ch)}</option>`).join('')}
@@ -14807,6 +14857,7 @@ window.MEDIAPULSE_CONFIG = {
               <thead>
                 <tr>
                   <th class="no-resize" style="width:36px"><input type="checkbox" id="pl-select-all" ${allVisibleSelected ? 'checked' : ''} /></th>
+                  ${renderTh('campaign', 'Campaign')}
                   ${renderTh('media', 'Channel & Media')}
                   ${renderTh('placement', 'Placement')}
                   ${renderTh('version', 'Creative Version')}
@@ -14828,7 +14879,7 @@ window.MEDIAPULSE_CONFIG = {
                     const plTasks = store.getTasksForPlacement(p.id);
                     const openCount = plTasks.filter(t => t.status !== 'Done').length;
                     const waveCount = (p.flights && p.flights.length > 1) ? p.flights.length : 1;
-                    const campObj = activeCampId === 'ALL' ? store.getCampaign(p.campaignId) : null;
+                    const campObj = store.getCampaign(p.campaignId);
                     const childLabel = p.version || p.format || `${formatShortDate(p.startDate)}–${formatShortDate(p.endDate)}`;
                     const showKpi = !isChild || !motherSharedKpi || (p.buyingModel || '') !== motherSharedKpi;
 
@@ -14836,10 +14887,15 @@ window.MEDIAPULSE_CONFIG = {
                       <tr class="${selectedSet.has(p.id) ? 'row-selected' : ''} ${isChild ? 'tr-child' : ''}">
                         <td><input type="checkbox" class="pl-row-check" data-id="${esc(p.id)}" ${selectedSet.has(p.id) ? 'checked' : ''} /></td>
                         <td>
+                          ${isChild ? `<span class="tr-tree-spacer"></span>` : (campObj ? `
+                            <a href="#" class="row-title-link" style="font-size:12.5px" data-open-pl-camp="${esc(campObj.id)}" title="Open Media Flowchart for ${esc(campObj.name)}" onclick="event.preventDefault()">${esc(campObj.name)}</a>
+                            <div class="tiny-muted">${esc(campObj.client || 'Unassigned Client')}${campObj.planVersion ? ` · <span class="pill-tiny" style="background:#F1F5F9;color:#475569">${esc(campObj.planVersion)}</span>` : ''}</div>
+                          ` : '<span class="muted">—</span>')}
+                        </td>
+                        <td>
                           ${isChild ? `<span class="tr-tree-spacer"></span>` : `
                             <div class="tag-soft" style="color:${chStyle.color};background:${chStyle.bg};margin-bottom:4px">${esc(p.channel)}</div>
                             <div style="font-weight:600;color:#0F172A">${esc(p.publisher)}</div>
-                            ${campObj ? `<div class="tiny-muted">${esc(campObj.client)}</div>` : ''}
                           `}
                         </td>
                         <td>
@@ -14908,7 +14964,7 @@ window.MEDIAPULSE_CONFIG = {
 
                     const isCollapsed = collapsedMothers.has(cl.key);
                     const chStyle = getChannelStyle(cl.channel);
-                    const campObj = activeCampId === 'ALL' ? store.getCampaign(cl.campaignId) : null;
+                    const campObj = store.getCampaign(cl.campaignId);
                     const allChildrenSelected = cl.items.every(p => selectedSet.has(p.id));
                     const childIdsAttr = cl.items.map(p => p.id).join(',');
                     const motherSt = cl.sharedStatus !== 'MIXED' ? getStatusMeta(cl.sharedStatus) : { color: '#475569', bg: '#F1F5F9', border: '#CBD5E1' };
@@ -14918,9 +14974,14 @@ window.MEDIAPULSE_CONFIG = {
                       <tr class="tr-mother ${isCollapsed ? 'is-collapsed' : 'is-expanded'}">
                         <td><input type="checkbox" class="pl-mother-check" data-child-ids="${esc(childIdsAttr)}" ${allChildrenSelected ? 'checked' : ''} title="Select all ${cl.items.length} versions" /></td>
                         <td class="tr-mother-toggle" data-toggle-pl-mother="${esc(cl.key)}">
+                          ${campObj ? `
+                            <a href="#" class="row-title-link" style="font-size:12.5px" data-open-pl-camp="${esc(campObj.id)}" title="Open Media Flowchart for ${esc(campObj.name)}" onclick="event.preventDefault();event.stopPropagation()">${esc(campObj.name)}</a>
+                            <div class="tiny-muted">${esc(campObj.client || 'Unassigned Client')}${campObj.planVersion ? ` · <span class="pill-tiny" style="background:#F1F5F9;color:#475569">${esc(campObj.planVersion)}</span>` : ''}</div>
+                          ` : '<span class="muted">—</span>'}
+                        </td>
+                        <td class="tr-mother-toggle" data-toggle-pl-mother="${esc(cl.key)}">
                           <div class="tag-soft" style="color:${chStyle.color};background:${chStyle.bg};margin-bottom:4px">${esc(cl.channel)}</div>
                           <div style="font-weight:700;color:#0F172A">${esc(cl.publisher)}</div>
-                          ${campObj ? `<div class="tiny-muted">${esc(campObj.client)}</div>` : ''}
                         </td>
                         <td class="tr-mother-toggle" data-toggle-pl-mother="${esc(cl.key)}">
                           <div class="tr-mother-name">
@@ -15170,6 +15231,15 @@ window.MEDIAPULSE_CONFIG = {
       sel.addEventListener('change', (e) => {
         store.updatePlacement(sel.dataset.quickStatus, { status: e.target.value });
         app.toast('Status updated to ' + e.target.value);
+      });
+    });
+
+    container.querySelectorAll('[data-open-pl-camp]').forEach(el => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        app.setActiveCampaign(el.dataset.openPlCamp);
+        app.setView('flowchart');
       });
     });
 
