@@ -4068,6 +4068,21 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   line-height: 1.25;
 }
 
+/* Upload Preview: Separate Placement Details vs Targeting chips */
+.preview-details-chip {
+  margin-top: 4px;
+  font-size: 11px;
+  color: #334155;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  padding: 3px 7px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -4907,7 +4922,8 @@ window.MEDIAPULSE_CONFIG = {
         totalNett: c.items.reduce((s, p) => s + (Number(p.mediaCostNett ?? p.budget) || 0), 0),
         totalClientCost: c.items.reduce((s, p) => s + (Number(p.clientCost ?? p.budget) || 0), 0),
         sharedTargeting: (c.items.find(p => p.targeting)?.targeting || ''),
-        hasNotes: c.items.some(p => Boolean(p.targeting || p.notes))
+        sharedPlacementDetails: (c.items.find(p => p.placementDetails)?.placementDetails || ''),
+        hasNotes: c.items.some(p => Boolean(p.placementDetails || p.targeting || p.notes))
       };
     });
   }
@@ -6335,6 +6351,7 @@ window.MEDIAPULSE_CONFIG = {
         owner: pl.owner || curUser.name,
         ioNumber: pl.ioNumber || '',
         targeting: pl.targeting || '',
+        placementDetails: pl.placementDetails || '',
         notes: pl.notes || '',
         cutoffs: {
           io: pl.cutoffs?.io || '',
@@ -7852,7 +7869,7 @@ window.MEDIAPULSE_CONFIG = {
         impressions: Number(r.impressions) || 0, entitlementRaw: Number(r.entitlement_raw) || 0,
         entitlementUnit: r.entitlement_unit, status: r.status,
         startDate: r.start_date, endDate: r.end_date, flights: r.flights || [],
-        owner: r.owner, ioNumber: r.io_number, targeting: r.targeting, notes: r.notes,
+        owner: r.owner, ioNumber: r.io_number, targeting: r.targeting, placementDetails: r.placement_details || '', notes: r.notes,
         cutoffs: r.cutoffs || { io: '', material: '', trafficking: '' },
         customMilestones: r.custom_milestones || [], endingReviewed: Boolean(r.ending_reviewed),
         updatedByName: r.updated_by_name || '', updatedAt: r.updated_at
@@ -7870,7 +7887,7 @@ window.MEDIAPULSE_CONFIG = {
         impressions: Number(p.impressions) || 0, entitlement_raw: Number(p.entitlementRaw) || 0,
         entitlement_unit: p.entitlementUnit || '', status: p.status || 'Planned',
         start_date: p.startDate || '', end_date: p.endDate || '', flights: p.flights || [],
-        owner: p.owner || '', io_number: p.ioNumber || '', targeting: p.targeting || '', notes: p.notes || '',
+        owner: p.owner || '', io_number: p.ioNumber || '', targeting: p.targeting || '', placement_details: p.placementDetails || '', notes: p.notes || '',
         cutoffs: p.cutoffs || { io: '', material: '', trafficking: '' },
         custom_milestones: p.customMilestones || [], ending_reviewed: Boolean(p.endingReviewed),
         updated_by: this.session?.user?.id || null, updated_by_name: p.updatedByName || '',
@@ -9030,6 +9047,14 @@ window.MEDIAPULSE_CONFIG = {
       { rx: /(audience|target|customer|market)\s*segment/i, score: 62 },
       { rx: /\bsegment\b/i, score: 34 }
     ],
+    placementDetails: [
+      { rx: /^placement\s*details?$/i, score: 100 },
+      { rx: /^(ad|media|creative)\s*details?$/i, score: 96 },
+      { rx: /^deliverables?$/i, score: 90 },
+      { rx: /^remark(s)?$/i, score: 86 },
+      { rx: /^ad\s*spec(s)?$/i, score: 84 },
+      { rx: /^details?$/i, score: 78 }
+    ],
     format: [
       { rx: /^ad\s*format$/i, score: 100 },
       { rx: /^format$/i, score: 94 },
@@ -9410,7 +9435,7 @@ window.MEDIAPULSE_CONFIG = {
 
     const columns = [];
     const mapping = {
-      channel: -1, publisher: -1, placement: -1, format: -1, version: -1, position: -1, targeting: -1,
+      channel: -1, publisher: -1, placement: -1, format: -1, version: -1, position: -1, targeting: -1, placementDetails: -1,
       buyingRate: -1, buyingModel: -1,
       impressions: -1, entitlementUnit: -1,
       budget: -1, agencyFee: -1, clientCost: -1,
@@ -9503,7 +9528,7 @@ window.MEDIAPULSE_CONFIG = {
     // "Buying Method" beats empty "Buy Type", numeric cost columns beat text notes).
     const FUNNEL_AUDIENCE_RX = /^(awareness|consideration|conversion|retargeting|prospecting|upper\s*funnel|mid\s*funnel|lower\s*funnel|mass|broad|acquisition|retention|loyalty|reach\s*(&|and)\s*awareness|brand\s*awareness|traffic|engagement)$/i;
     const NUMERIC_FIELDS = new Set(['budget', 'clientCost', 'agencyFee', 'buyingRate', 'impressions']);
-    const TEXT_FIELDS = new Set(['version', 'publisher', 'placement', 'targeting', 'format', 'position', 'channel']);
+    const TEXT_FIELDS = new Set(['version', 'publisher', 'placement', 'targeting', 'placementDetails', 'format', 'position', 'channel']);
     const colProfileCache = {};
     const getColProfile = (c) => {
       if (colProfileCache[c]) return colProfileCache[c];
@@ -10005,6 +10030,69 @@ window.MEDIAPULSE_CONFIG = {
    *  - Targeting / Spec Remark (semantic audience/targeting/frequency-cap prose -> merged into active Placement's targeting/notes)
    *  - Aggregates versions[] into a single clean Placement (with groupVersions=true, default) OR flat rows if toggled off!
    */
+  /**
+   * Intelligent Line-Level Semantic Classifier:
+   * Determines whether a line is genuinely Targeting / Audience vs. Placement Details / Specs / Mechanics
+   * regardless of which Excel column it came from!
+   */
+  function classifyDetailLine(line, sourceHint) {
+    const s = String(line || '').trim();
+    if (!s || /^[-—]+$|^n\/?a$/i.test(s)) return null;
+
+    let targetScore = 0;
+    let detailScore = 0;
+
+    // 1. Strong Targeting / Audience signals (also tolerates common typos like "Taregting")
+    if (/\b(interest|custom|contextual|behavioral|behavioural|geo|demo|demographic|audience|lookalike|retarget(?:ing)?|affinity|in-?market|keyword|search\s*intent)\s*(tar[eg]{2,}t\w*|aud\w*|list|segment)?\b/i.test(s)) {
+      targetScore += 4;
+    }
+    if (/\b(target\s*audience|target\s*group|audience\s*list|ga4\s*audience|crm\s*list|1st[\s-]*party|3rd[\s-]*party\s*data|audiences?\s*who\s*(also\s*)?search|whitelisting|blacklisting)\b/i.test(s)) {
+      targetScore += 4;
+    }
+    if (/\b(?:[fmpa]|adults?|females?|males?|women|men|parents?)\s*\d{2}\s*(?:[-–~]\s*\d{2}|\+)\b/i.test(s)) {
+      targetScore += 3;
+    }
+    if (/^(?:ta|target\s*audience|demo|audience|geo|location)\s*[:\-]/i.test(s)) {
+      targetScore += 3;
+    }
+    if (/\b(shoppers?|lovers?|parents?|household|white\s*collars?|coffeeholics?|pet\s*(food|toys|insurance|medications|supplies|owners?)|competitors?|cart\s*abandon|visitors?|mass\b|broad\b|hk\s*(and|&)\s*macau|gamers?|students?|executives?|mothers?|mums?|moms?|families|age\s*\d{2})\b/i.test(s)) {
+      targetScore += 2;
+    }
+
+    // 2. Strong Placement Details / Ad Specs / Execution Mechanics signals
+    if (/\b\d+\s*[x×]\s*\d+\s*(px|mm|cm|in)?\b/i.test(s)) {
+      detailScore += 4;
+    }
+    if (/\b\d+\s*x\s*(version|creative|kv|video|post|story|stories|reel|reels|spot|panel|tv|screen|bus|shelter|insertion|static|banner|ad)s?\b/i.test(s)) {
+      detailScore += 4;
+    }
+    if (/\b(16:9|9:16|1:1|4:5|html5|mp4|jpg|png|mov|file\s*size|ad\s*spec|specs?|dimension|aspect\s*ratio|h\s*x\s*w|w\s*x\s*h)\b/i.test(s)) {
+      detailScore += 4;
+    }
+    if (/\b(frequency\s*cap|freq\.?\s*cap|viewability|brand\s*safety|adserving|ias\b|moat\b|doubleverify|dv360|cm360|sa360)\b/i.test(s)) {
+      detailScore += 4;
+    }
+    if (/\b(full\s*network|half\s*network|run\s*of\s*(network|site|station)|ron\b|ros\b|rop\b|vhp\b|fhp\b|share\s*of\s*voice|sov\b|roadblock|homepage\s*takeover|first\s*view|top\s*banner|pre-?roll|mid-?roll|non-?skip|skippable|bumper|in-?stream|carousel|masthead|interstitial|overlay|slideshow|spot\s*package|grp\s*package)\b/i.test(s)) {
+      detailScore += 4;
+    }
+    if (/\b(mon[\s-]*sun|mon[\s-]*fri|prime\s*time|daypart|loop\s*length|rotation|bonus|value[\s-]*add|foc\b|deliverables?|booking\s*via|book\s*via|subject\s*to|need\s*to\s*futher|need\s*to\s*further|material\s*deadline|artwork\s*deadline|tbc\b|approx\.)\b/i.test(s)) {
+      detailScore += 4;
+    }
+    if (/\b\d+\s*(s|sec|secs|second|seconds)\b/i.test(s) && !/\d{2}\s*-\s*\d{2}/.test(s)) {
+      detailScore += 2;
+    }
+    if (/\b(desktop|mobile|app|tablet|ctv|ott|tvs?|panels?|stations?|screens?|elevators?|lifts?|buses?|shelters?|trams?|mtr)\b/i.test(s) && targetScore === 0) {
+      detailScore += 2;
+    }
+
+    if (targetScore > detailScore) return 'targeting';
+    if (detailScore > targetScore) return 'placementDetails';
+
+    // Tie-breaker: only trust a "Targeting" column label when there are ZERO placement-detail cues
+    if (sourceHint === 'targeting_col' && detailScore === 0) return 'targeting';
+    return 'placementDetails';
+  }
+
   function extractPlacements(sheet, config) {
     const {
       headerRowIndex,
@@ -10028,13 +10116,26 @@ window.MEDIAPULSE_CONFIG = {
     const today = global.MediaStore.todayISO();
     const startIdx = typeof dataStartRow === 'number' ? dataStartRow : headerRowIndex + 1;
 
-    function appendNote(block, text) {
+    function appendSmartDetail(block, text, sourceHint) {
       if (!block || !text) return;
-      const clean = String(text).replace(/\r\n/g, '\n').trim();
-      if (!clean) return;
-      if (!block.targetingLines.includes(clean)) {
-        block.targetingLines.push(clean);
-      }
+      const raw = String(text).replace(/\r\n/g, '\n').trim();
+      if (!raw) return;
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      let lastBucket = null;
+      lines.forEach(line => {
+        if (/^[-—]+$|^n\/?a$/i.test(line)) return;
+        let bucket = classifyDetailLine(line, sourceHint);
+        // Preserve multi-line continuation of a targeting bullet unless this line clearly signals a placement detail
+        if (bucket === 'placementDetails' && lastBucket === 'targeting' && !/^[-•*]\s*\d+\s*x\b/i.test(line) && !/^(frequency\s*cap|spec|dimension|note|remark|subject\s*to)/i.test(line) && !/\b\d+\s*[x×]\s*\d+\b/i.test(line) && sourceHint === 'targeting_col') {
+          bucket = 'targeting';
+        }
+        if (bucket === 'targeting') {
+          if (!block.targetingLines.includes(line)) block.targetingLines.push(line);
+        } else if (bucket === 'placementDetails') {
+          if (!block.placementDetailLines.includes(line)) block.placementDetailLines.push(line);
+        }
+        lastBucket = bucket;
+      });
     }
 
     for (let r = startIdx; r < sheet.rows.length; r++) {
@@ -10070,6 +10171,7 @@ window.MEDIAPULSE_CONFIG = {
       const version = getOwnVal(mapping.version);
       const position = getOwnVal(mapping.position);
       const dedicatedTargeting = getOwnVal(mapping.targeting);
+      const dedicatedDetails = getOwnVal(mapping.placementDetails);
 
       const buyingRate = parseNumeric(getOwnRaw(mapping.buyingRate) || getOwnVal(mapping.buyingRate));
       let buyingModel = getOwnVal(mapping.buyingModel) || '';
@@ -10168,8 +10270,10 @@ window.MEDIAPULSE_CONFIG = {
 
       if (isSupplementaryRow) {
         if (activeBlock) {
-          if (rawPlacementText) appendNote(activeBlock, rawPlacementText);
-          if (versionIsLooseRemark) appendNote(activeBlock, version);
+          if (rawPlacementText) appendSmartDetail(activeBlock, rawPlacementText, 'subrow');
+          if (versionIsLooseRemark) appendSmartDetail(activeBlock, version, 'subrow');
+          if (dedicatedTargeting) appendSmartDetail(activeBlock, dedicatedTargeting, 'targeting_col');
+          if (dedicatedDetails) appendSmartDetail(activeBlock, dedicatedDetails, 'details_col');
         }
         continue;
       }
@@ -10297,8 +10401,9 @@ window.MEDIAPULSE_CONFIG = {
 
       if (isVersionSublineOfActive) {
         createdVersionObjs.forEach(vo => activeBlock.versions.push(vo));
-        if (inlineTargeting) appendNote(activeBlock, inlineTargeting);
-        if (dedicatedTargeting) appendNote(activeBlock, dedicatedTargeting);
+        if (inlineTargeting) appendSmartDetail(activeBlock, inlineTargeting, 'inline');
+        if (dedicatedTargeting) appendSmartDetail(activeBlock, dedicatedTargeting, 'targeting_col');
+        if (dedicatedDetails) appendSmartDetail(activeBlock, dedicatedDetails, 'details_col');
       } else {
         const blockPublisher = resolvedPublisher || (activeBlock ? activeBlock.publisher : '') || resolvedChannel || 'Direct Vendor';
         const blockTitle = semanticPlacementTitle || getMergedVal(mapping.placement) || [blockPublisher, format, effectiveVersions[0]].filter(Boolean).join(' — ') || `Placement ${blocks.length + 1}`;
@@ -10316,10 +10421,12 @@ window.MEDIAPULSE_CONFIG = {
           owner,
           ioNumber,
           targetingLines: [],
+          placementDetailLines: [],
           versions: createdVersionObjs
         };
-        if (inlineTargeting) appendNote(newBlock, inlineTargeting);
-        if (dedicatedTargeting) appendNote(newBlock, dedicatedTargeting);
+        if (inlineTargeting) appendSmartDetail(newBlock, inlineTargeting, 'inline');
+        if (dedicatedTargeting) appendSmartDetail(newBlock, dedicatedTargeting, 'targeting_col');
+        if (dedicatedDetails) appendSmartDetail(newBlock, dedicatedDetails, 'details_col');
         blocks.push(newBlock);
         activeBlock = newBlock;
       }
@@ -10390,6 +10497,7 @@ window.MEDIAPULSE_CONFIG = {
         owner: b.owner,
         ioNumber: b.ioNumber,
         targeting: b.targetingLines.join('\n'),
+        placementDetails: b.placementDetailLines.join('\n'),
         notes: ''
       };
     });
@@ -10397,7 +10505,7 @@ window.MEDIAPULSE_CONFIG = {
 
   /**
    * Expand hierarchical Placement Blocks into store-ready version records that automatically
-   * cluster into Mother Rows (1 Mother Placement -> N Version Rows) while preserving shared Targeting!
+   * cluster into Mother Rows (1 Mother Placement -> N Version Rows) while preserving shared Targeting & Placement Details!
    */
   function flattenBlocksToStoreRecords(blocks) {
     const records = [];
@@ -10408,6 +10516,7 @@ window.MEDIAPULSE_CONFIG = {
           ...b,
           version: vers && vers[0] ? vers[0].name : (b.version || ''),
           targeting: b.targeting || '',
+          placementDetails: b.placementDetails || '',
           notes: b.notes || ''
         });
       } else {
@@ -10436,6 +10545,7 @@ window.MEDIAPULSE_CONFIG = {
             owner: b.owner,
             ioNumber: b.ioNumber,
             targeting: b.targeting || '',
+            placementDetails: b.placementDetails || '',
             notes: ''
           });
         });
@@ -12396,8 +12506,9 @@ window.MEDIAPULSE_CONFIG = {
                               </div>
                               <div class="fc-pl-sub">
                                 <span class="fc-pub" title="${esc(p.placementName)}">${esc(p.placementName)}</span>
+                                ${p.placementDetails ? `<span class="meta-ico-badge" title="Placement Details:\n${esc(p.placementDetails)}">${ico('fileText', 12)}</span>` : ''}
                                 ${p.targeting ? `<span class="meta-ico-badge is-target" title="Targeting:\n${esc(p.targeting)}">${ico('target', 12)}</span>` : ''}
-                                ${p.notes ? `<span class="meta-ico-badge" title="${esc(p.notes)}">${ico('fileText', 12)}</span>` : ''}
+                                ${p.notes ? `<span class="meta-ico-badge" title="Notes:\n${esc(p.notes)}">${ico('edit', 11)}</span>` : ''}
                                 ${openTaskCount ? `<span class="fc-task-badge" title="${openTaskCount} open task(s)">${ico('check', 11)} ${openTaskCount}</span>` : ''}
                               </div>
                             `}
@@ -12495,7 +12606,8 @@ window.MEDIAPULSE_CONFIG = {
                             </div>
                             <div class="fc-pl-sub" style="padding-left:18px">
                               <span class="fc-pub" title="${esc(cl.placementName)}">${esc(cl.placementName)}</span>
-                              ${cl.sharedTargeting ? `<span class="meta-ico-badge is-target targeting-icon-btn" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()" title="View Targeting Details:\n${esc(cl.sharedTargeting)}">${ico('target', 12)}</span>` : (cl.hasNotes ? `<span class="meta-ico-badge" title="Remarks on child version(s)">${ico('fileText', 12)}</span>` : '')}
+                              ${cl.sharedPlacementDetails ? `<span class="meta-ico-badge targeting-icon-btn" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()" title="Placement Details:\n${esc(cl.sharedPlacementDetails)}">${ico('fileText', 12)}</span>` : ''}
+                              ${cl.sharedTargeting ? `<span class="meta-ico-badge is-target targeting-icon-btn" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()" title="View Targeting Details:\n${esc(cl.sharedTargeting)}">${ico('target', 12)}</span>` : ''}
                               ${motherTaskCount ? `<span class="fc-task-badge" title="${motherTaskCount} open task(s) across versions">${ico('check', 11)} ${motherTaskCount}</span>` : ''}
                             </div>
                           </div>
@@ -12981,8 +13093,9 @@ window.MEDIAPULSE_CONFIG = {
                             <a href="#" class="row-title-link" data-open-placement="${esc(p.id)}">${esc(p.placementName)}</a>
                             <div class="tiny-muted" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
                               ${p.format ? `<span>${esc(p.format)}</span>` : ''}
-                              ${p.targeting ? `<span class="meta-ico-inline">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} Targeting</span>` : ''}
-                              ${p.notes ? `<span class="meta-ico-inline">${global.MediaIcons ? global.MediaIcons.icon('fileText', 12) : ''} Specs</span>` : ''}
+                              ${p.placementDetails ? `<span class="meta-ico-inline" title="${esc(p.placementDetails)}">${global.MediaIcons ? global.MediaIcons.icon('fileText', 12) : ''} Details</span>` : ''}
+                              ${p.targeting ? `<span class="meta-ico-inline" style="color:#E11D48" title="${esc(p.targeting)}">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} Targeting</span>` : ''}
+                              ${p.notes ? `<span class="meta-ico-inline">${global.MediaIcons ? global.MediaIcons.icon('edit', 11) : ''} Notes</span>` : ''}
                             </div>
                           `}
                         </td>
@@ -13054,8 +13167,9 @@ window.MEDIAPULSE_CONFIG = {
                             <span class="fc-chevron">${isCollapsed ? '▸' : '▾'}</span>
                             <strong>${esc(cl.placementName)}</strong>
                           </div>
-                          <div class="tiny-muted" style="padding-left:18px">
-                            ${cl.sharedTargeting ? `<a href="#" class="btn-link meta-ico-inline" style="font-size:11px" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} Targeting</a>` : (cl.hasNotes ? `<span class="meta-ico-inline">${global.MediaIcons ? global.MediaIcons.icon('fileText', 12) : ''} Specs</span>` : '')}
+                          <div class="tiny-muted" style="padding-left:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                            ${cl.sharedPlacementDetails ? `<a href="#" class="btn-link meta-ico-inline" style="font-size:11px;color:#475569" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()" title="${esc(cl.sharedPlacementDetails)}">${global.MediaIcons ? global.MediaIcons.icon('fileText', 12) : ''} Details</a>` : ''}
+                            ${cl.sharedTargeting ? `<a href="#" class="btn-link meta-ico-inline" style="font-size:11px" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()" title="${esc(cl.sharedTargeting)}">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} Targeting</a>` : ''}
                           </div>
                         </td>
                         <td class="tr-mother-toggle" data-toggle-pl-mother="${esc(cl.key)}">
@@ -14344,6 +14458,7 @@ window.MEDIAPULSE_CONFIG = {
                         ['position', 'Position'],
                         ['version', 'Creative Version'],
                         ['targeting', 'Targeting'],
+                        ['placementDetails', 'Placement Details'],
                         ['buyingRate', 'Buying Rate'],
                         ['buyingModel', 'KPI / Buying Unit'],
                         ['impressions', 'Entitlement Qty'],
@@ -14566,7 +14681,8 @@ window.MEDIAPULSE_CONFIG = {
                                 <td>
                                   <strong>${esc(p.placementName)}</strong>
                                   ${isMulti ? ` <span class="mother-count-pill">${vers.length} versions</span>` : (p.version ? ` <span class="tag-neutral">${esc(p.version)}</span>` : '')}
-                                  ${p.targeting ? `<div class="preview-targeting-chip" title="${esc(p.targeting)}">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} ${esc(p.targeting.replace(/\n/g, ' · ').slice(0, 110))}${p.targeting.length > 110 ? '…' : ''}</div>` : ''}
+                                  ${p.placementDetails ? `<div class="preview-details-chip" title="Placement Details:\n${esc(p.placementDetails)}">${global.MediaIcons ? global.MediaIcons.icon('fileText', 12) : ''} ${esc(p.placementDetails.replace(/\n/g, ' · ').slice(0, 110))}${p.placementDetails.length > 110 ? '…' : ''}</div>` : ''}
+                                  ${p.targeting ? `<div class="preview-targeting-chip" title="Targeting:\n${esc(p.targeting)}">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} ${esc(p.targeting.replace(/\n/g, ' · ').slice(0, 110))}${p.targeting.length > 110 ? '…' : ''}</div>` : ''}
                                 </td>
                                 <td class="tabular" style="font-size:11.5px;white-space:nowrap">${esc(global.MediaStore.formatKPI(p, cur))}</td>
                                 <td class="tabular" style="font-size:11.5px;white-space:nowrap">${esc(global.MediaStore.formatEntitlement(p))}</td>
@@ -14974,8 +15090,13 @@ window.MEDIAPULSE_CONFIG = {
                 </div>
 
                 <label class="field" style="margin-top:10px">
+                  <span>${global.MediaIcons ? global.MediaIcons.icon('fileText', 14) : ''} Placement Details</span>
+                  <textarea name="placementDetails" rows="3" placeholder="Ad specs, dimensions, network coverage, version counts, frequency cap, deliverables...">${esc(pl.placementDetails || '')}</textarea>
+                </label>
+
+                <label class="field" style="margin-top:10px">
                   <span>${global.MediaIcons ? global.MediaIcons.icon('target', 14) : ''} Targeting &amp; Audience Details</span>
-                  <textarea name="targeting" rows="4" placeholder="Interest targeting, custom audiences, whitelisting, frequency cap...">${esc(pl.targeting || '')}</textarea>
+                  <textarea name="targeting" rows="4" placeholder="Demographics, interest targeting, custom audiences, retargeting, whitelisting...">${esc(pl.targeting || '')}</textarea>
                 </label>
 
                 <label class="field" style="margin-top:10px">
@@ -15258,8 +15379,9 @@ window.MEDIAPULSE_CONFIG = {
           entitlementUnit: fd.get('entitlementUnit').trim() || 'Impressions',
           ioNumber: fd.get('ioNumber').trim(),
           owner: fd.get('owner').trim(),
-          targeting: fd.get('targeting').trim(),
-          notes: fd.get('notes').trim(),
+          placementDetails: (fd.get('placementDetails') || '').trim(),
+          targeting: (fd.get('targeting') || '').trim(),
+          notes: (fd.get('notes') || '').trim(),
           flights: waveRows.length ? waveRows : flights
         });
         app.toast('Placement saved');
@@ -15383,6 +15505,16 @@ window.MEDIAPULSE_CONFIG = {
                 <label class="field"><span>Buying Model</span><input type="text" name="buyingModel" value="CPM" /></label>
                 <label class="field"><span>Owner / Planner</span><input type="text" name="owner" value="Clare Wong" /></label>
               </div>
+              <div class="form-row-2" style="margin-top:10px">
+                <label class="field">
+                  <span>Placement Details (Optional)</span>
+                  <textarea name="placementDetails" rows="2" placeholder="Ad specs, dimensions, frequency cap, deliverables..."></textarea>
+                </label>
+                <label class="field">
+                  <span>Targeting &amp; Audience (Optional)</span>
+                  <textarea name="targeting" rows="2" placeholder="Demographics, interests, custom audiences..."></textarea>
+                </label>
+              </div>
               <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;cursor:pointer">
                 <input type="checkbox" name="genTasks" checked /> Auto-generate 5-step media launch checklist tasks
               </label>
@@ -15415,7 +15547,9 @@ window.MEDIAPULSE_CONFIG = {
         budget: Number(fd.get('budget')) || 0,
         impressions: Number(fd.get('impressions')) || 0,
         buyingModel: fd.get('buyingModel').trim() || 'CPM',
-        owner: fd.get('owner').trim() || 'Clare Wong'
+        owner: fd.get('owner').trim() || 'Clare Wong',
+        placementDetails: (fd.get('placementDetails') || '').trim(),
+        targeting: (fd.get('targeting') || '').trim()
       });
       if (fd.get('genTasks')) store.generateLaunchChecklist(created.id);
       closeModal();
@@ -16135,6 +16269,16 @@ window.MEDIAPULSE_CONFIG = {
     `;
   }
 
+  const VALID_VIEWS = ['today', 'dashboard', 'campaigns', 'flowchart', 'placements', 'tasks', 'team'];
+
+  function readRouteFromUrl() {
+    const seg = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
+    const view = VALID_VIEWS.includes(seg) ? seg : 'today';
+    const params = new URLSearchParams(window.location.search || '');
+    const campParam = params.get('campaign');
+    return { view, campaignId: campParam || 'ALL', hasExplicitPath: VALID_VIEWS.includes(seg) };
+  }
+
   class MediaPulseApp {
     constructor() {
       let savedPinned = true;
@@ -16145,10 +16289,11 @@ window.MEDIAPULSE_CONFIG = {
 
       this._peekTimer = null;
       this._collapseGuardUntil = 0;
+      const initialRoute = readRouteFromUrl();
 
       this.state = {
-        view: 'today', // 'today' | 'dashboard' | 'campaigns' | 'flowchart' | 'placements' | 'tasks' | 'team'
-        activeCampaignId: 'ALL',
+        view: initialRoute.view, // 'today' | 'dashboard' | 'campaigns' | 'flowchart' | 'placements' | 'tasks' | 'team'
+        activeCampaignId: initialRoute.campaignId,
         campaignSearch: '',
         sidebarPinned: savedPinned,
         sidebarPeek: false,
@@ -16222,6 +16367,15 @@ window.MEDIAPULSE_CONFIG = {
         }
       });
 
+      window.addEventListener('popstate', () => {
+        const route = readRouteFromUrl();
+        this.state.view = route.view;
+        this.state.activeCampaignId = route.campaignId;
+        this.state.selectedPlacementIds.clear();
+        this.state.openMenu = null;
+        this.render();
+      });
+
       const sbEl = document.getElementById('sidebar');
       if (sbEl) {
         sbEl.addEventListener('mouseenter', () => {
@@ -16273,9 +16427,36 @@ window.MEDIAPULSE_CONFIG = {
       this.renderTopbar();
     }
 
+    syncUrl(replace) {
+      try {
+        if (!window.history || !window.history.pushState) return;
+        // Never overwrite URL while Supabase Auth recovery/OAuth tokens are being processed
+        const hash = window.location.hash || '';
+        const search = window.location.search || '';
+        if (/access_token=|type=recovery|error_description=/i.test(hash) || /[?&]code=/i.test(search)) return;
+        // Keep landing page clean at `/` when signed out (not demo)
+        if (global.MediaCloud && global.MediaCloud.hasCloudKeys() && !global.MediaCloud.isCloudActive() && !global.MediaCloud.isDemoMode()) return;
+
+        const targetPath = '/' + (VALID_VIEWS.includes(this.state.view) ? this.state.view : 'today');
+        const nextParams = new URLSearchParams();
+        if (this.state.activeCampaignId && this.state.activeCampaignId !== 'ALL') {
+          nextParams.set('campaign', this.state.activeCampaignId);
+        }
+        const qs = nextParams.toString();
+        const nextUrl = qs ? `${targetPath}?${qs}` : targetPath;
+        const curUrl = `${window.location.pathname}${window.location.search}`;
+        if (curUrl === nextUrl) return;
+        if (replace) window.history.replaceState({ view: this.state.view, campaignId: this.state.activeCampaignId }, '', nextUrl);
+        else window.history.pushState({ view: this.state.view, campaignId: this.state.activeCampaignId }, '', nextUrl);
+      } catch (_e) {
+        // Ignore history API restrictions (e.g. file://)
+      }
+    }
+
     setView(view) {
-      this.state.view = view;
+      this.state.view = VALID_VIEWS.includes(view) ? view : 'today';
       this.state.openMenu = null;
+      this.syncUrl(false);
       this.render();
     }
 
@@ -16283,6 +16464,7 @@ window.MEDIAPULSE_CONFIG = {
       this.state.activeCampaignId = campaignId || 'ALL';
       this.state.selectedPlacementIds.clear();
       this.state.tasks.placementId = 'ALL';
+      this.syncUrl(false);
       this.render();
     }
 
@@ -16848,6 +17030,7 @@ window.MEDIAPULSE_CONFIG = {
       if (global.MediaIcons && global.MediaIcons.enhanceSelects) {
         global.MediaIcons.enhanceSelects(main);
       }
+      this.syncUrl(true);
     }
   }
 
