@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MediaPulse — Agency Campaign Monitor, Flowchart &amp; Task Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
 /* ==========================================================================
    MediaPulse — Agency Campaign Monitor, Flowchart & Task Hub
@@ -11,29 +14,31 @@
    ========================================================================== */
 
 :root {
-  --bg-canvas: #F8FAFC;
+  --bg-canvas: #F7F8FA;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F1F5F9;
-  --bg-sidebar: #0F172A;
-  --bg-sidebar-hover: #1E293B;
-  --text-primary: #0F172A;
-  --text-secondary: #475569;
-  --text-muted: #64748B;
-  --border: #E2E8F0;
-  --border-strong: #CBD5E1;
-  --accent: #4F46E5;
-  --accent-hover: #4338CA;
-  --accent-soft: #EEF2FF;
-  --danger: #DC2626;
+  --bg-subtle: #F1F4F9;
+  --bg-rail: #0F1326;
+  --bg-sidebar: #FFFFFF;
+  --bg-sidebar-hover: #F7F8FA;
+  --text-primary: #111827;
+  --text-secondary: #4B5563;
+  --text-muted: #8A94A6;
+  --border: #ECEEF3;
+  --border-strong: #DCE1EB;
+  --accent: #F43F5E;
+  --accent-hover: #E11D48;
+  --accent-soft: #FFF1F2;
+  --danger: #E11D48;
   --warn: #D97706;
   --success: #059669;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-  --shadow-md: 0 4px 14px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.22);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-sm: 0 2px 10px rgba(15, 19, 38, 0.035);
+  --shadow-md: 0 8px 24px rgba(15, 19, 38, 0.065);
+  --shadow-lg: 0 24px 56px rgba(15, 19, 38, 0.18);
   --font-sans: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', 'Segoe UI', -apple-system, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -2753,14 +2758,938 @@ html, body {
   text-decoration: underline;
 }
 .auth-info-box {
-  background: #EEF2FF;
-  border: 1px solid #C7D2FE;
-  color: #312E81;
-  border-radius: 9px;
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #9F1239;
+  border-radius: 10px;
   padding: 10px 12px;
   font-size: 12.5px;
   line-height: 1.45;
   margin-bottom: 14px;
+}
+
+/* ==========================================================================
+   DRIBBBLE CORAL-ROSE & MIDNIGHT NAVY — DUAL-RAIL SHELL, TOPBAR & UI POLISH
+   ========================================================================== */
+
+h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .auth-brand-title {
+  font-family: var(--font-display);
+}
+
+/* Dual-Rail App Frame */
+.app-shell {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+/* Far-Left Midnight-Navy Workspace Rail */
+.ws-rail {
+  width: 64px;
+  flex-shrink: 0;
+  height: 100vh;
+  background: var(--bg-rail);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 12px;
+  z-index: 25;
+  user-select: none;
+}
+.ws-rail-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+}
+.ws-rail-item {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  cursor: pointer;
+}
+.ws-rail-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 26px;
+  border-radius: 0 6px 6px 0;
+  background: linear-gradient(180deg, #FF6B9D, #F43F5E);
+  box-shadow: 0 0 12px rgba(244, 63, 94, 0.65);
+}
+.ws-rail-pill {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: -0.02em;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  transition: transform 0.16s ease, border-radius 0.16s ease, box-shadow 0.16s ease;
+}
+.ws-rail-item:hover .ws-rail-pill {
+  transform: scale(1.07);
+  border-radius: 13px;
+}
+.ws-rail-item.active .ws-rail-pill {
+  border-radius: 13px;
+  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.35);
+}
+.ws-rail-add {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.06);
+  color: #CBD5E1;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  margin-top: 2px;
+}
+.ws-rail-add:hover {
+  border-color: #FF6B9D;
+  background: rgba(244, 63, 94, 0.18);
+  color: #FFFFFF;
+  transform: scale(1.06);
+}
+
+/* Pure-White Secondary Navigation Sidebar (Dribbble Style) */
+.sidebar {
+  width: 244px;
+  flex-shrink: 0;
+  height: 100vh;
+  background: #FFFFFF;
+  color: var(--text-primary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+}
+.sidebar::-webkit-scrollbar { width: 5px; }
+.sidebar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
+
+.sb-ws-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22px 18px 16px;
+  border-bottom: 1px solid #F1F3F8;
+  flex-shrink: 0;
+}
+.sb-ws-emblem {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #F4F6FA;
+  border: 1px solid #ECEEF3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 12px rgba(15, 19, 38, 0.04);
+}
+.sb-ws-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -0.02em;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-ws-sub {
+  font-size: 11.5px;
+  color: #8A94A6;
+  margin-top: 2px;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sb-ws-handle {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #F43F5E;
+  margin-top: 3px;
+}
+.sb-team-wrap {
+  width: 100%;
+  margin-top: 12px;
+}
+.sb-team-select {
+  width: 100%;
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 1px solid #E5E8F0;
+  background: #F7F8FA;
+  color: #1E293B;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+}
+.sb-team-select:hover, .sb-team-select:focus {
+  border-color: #FDA4AF;
+  background: #FFFFFF;
+}
+
+/* Light Sidebar Navigation Items */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 12px 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: #6B7280;
+  padding: 9px 12px;
+  border-radius: 11px;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-item:hover {
+  background: #F7F8FA;
+  color: #111827;
+}
+.nav-item.active {
+  background: #FFF1F2;
+  color: #111827;
+  font-weight: 700;
+}
+.nav-item.active .nav-ico {
+  color: #F43F5E;
+  opacity: 1;
+}
+.nav-ico {
+  width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8A94A6;
+  flex-shrink: 0;
+}
+.nav-badge {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #F1F4F9;
+  color: #64748B;
+}
+.badge-coral-solid, .badge-danger-solid {
+  background: linear-gradient(135deg, #FF5C8A, #F43F5E) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 8px rgba(244, 63, 94, 0.35);
+}
+
+/* Light Sidebar Clients & Campaigns Tree */
+.sidebar-section {
+  margin-top: 8px;
+  padding: 14px 12px 10px;
+  border-top: 1px solid #F1F3F8;
+  flex: 1 0 auto;
+}
+.sidebar-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 8px 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #9CA3AF;
+}
+.sidebar-section-head .icon-btn { color: #6B7280; }
+.sidebar-section-head .icon-btn:hover { background: #FFF1F2; color: #F43F5E; }
+
+.camp-nav-item {
+  color: #4B5563;
+  border-radius: 10px;
+  padding: 7.5px 10px;
+}
+.camp-nav-item:hover {
+  background: #F7F8FA;
+  color: #111827;
+}
+.camp-nav-item.active {
+  background: #FFF1F2;
+  color: #111827;
+}
+.camp-nav-item.active .camp-nav-name { color: #BE123C; }
+.camp-nav-sub { color: #8A94A6; }
+.camp-edit-btn { color: #9CA3AF !important; }
+.camp-edit-btn:hover { background: #FFE4E6 !important; color: #E11D48 !important; }
+
+.client-group-head {
+  color: #374151;
+  border-radius: 9px;
+}
+.client-group-head:hover { background: #F7F8FA; color: #111827; }
+.client-group-head.active { background: #FFF1F2; color: #BE123C; }
+.client-chev-btn { color: #9CA3AF; }
+.client-chev-btn:hover { color: #111827; }
+.client-group-count {
+  background: #F1F4F9;
+  color: #64748B;
+}
+.client-add-btn { color: #9CA3AF !important; }
+.client-add-btn:hover { background: #FFE4E6 !important; color: #F43F5E !important; }
+
+/* Sidebar Bottom Anchor (Dribbble Help/Tools Style) */
+.sidebar-footer {
+  padding: 12px 14px 16px;
+  border-top: 1px solid #F1F3F8;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+.sb-help-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #6B7280;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.14s, color 0.14s;
+}
+.sb-help-btn:hover {
+  background: #F7F8FA;
+  color: #111827;
+}
+
+/* Workspace Right Frame (Topbar + Scrollable Content) */
+.workspace-frame {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--bg-canvas);
+}
+
+/* Persistent Clean Dribbble Top Header Bar */
+.topbar {
+  position: relative;
+  height: 64px;
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border-bottom: 1px solid var(--border);
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  z-index: 80;
+  overflow: visible;
+}
+.tb-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+.tb-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 13px;
+}
+.tb-team-chip {
+  font-weight: 700;
+  color: #111827;
+  background: #F4F6FA;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.tb-sep { color: #CBD5E1; }
+.tb-scope-name {
+  font-weight: 600;
+  color: #4B5563;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 300px;
+}
+.tb-clear-scope {
+  border: none;
+  background: #F1F4F9;
+  color: #64748B;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  font-size: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tb-clear-scope:hover { background: #FFE4E6; color: #E11D48; }
+
+.tb-collab-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 14px;
+  border-left: 1px solid var(--border);
+}
+.tb-avatar-stack {
+  display: flex;
+  align-items: center;
+}
+.tb-mini-av {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #FFFFFF;
+  margin-left: -7px;
+  box-shadow: 0 1px 4px rgba(15, 19, 38, 0.12);
+}
+.tb-mini-av:first-child { margin-left: 0; }
+.tb-mini-more { background: #E5E7EB; color: #374151; }
+.tb-collab-txt { font-size: 12px; color: #8A94A6; white-space: nowrap; }
+
+.tb-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.tb-upload-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 99px !important;
+  padding: 8px 16px !important;
+  font-weight: 700 !important;
+}
+.tb-icon-btn {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #E5E8F0;
+  background: #FFFFFF;
+  color: #4B5563;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tb-icon-btn:hover, .tb-icon-btn.is-active {
+  border-color: #FDA4AF;
+  background: #FFF1F2;
+  color: #F43F5E;
+}
+.tb-notif-dot {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F43F5E;
+  border: 2px solid #FFFFFF;
+}
+
+.tb-menu-wrap { position: relative; }
+.tb-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 4px 12px 4px 5px;
+  border-radius: 99px;
+  border: 1px solid #E5E8F0;
+  background: #FFFFFF;
+  color: #111827;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.tb-profile-btn:hover, .tb-profile-btn.is-active {
+  border-color: #FDA4AF;
+  background: #FFF8F9;
+}
+.tb-profile-av {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tb-profile-name { max-width: 130px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tb-profile-caret { font-size: 10px; color: #8A94A6; }
+
+.tb-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 230px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(15, 19, 38, 0.14);
+  padding: 6px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tb-dropdown-profile { min-width: 250px; }
+.tb-dd-head {
+  padding: 8px 10px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #9CA3AF;
+}
+.tb-dd-user { padding: 10px 10px 8px; }
+.tb-dd-item {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1F2937;
+  cursor: pointer;
+  transition: background 0.12s, color 0.12s;
+}
+.tb-dd-item:hover { background: #F7F8FA; color: #111827; }
+.tb-dd-danger { color: #E11D48; }
+.tb-dd-danger:hover { background: #FFF1F2; color: #BE123C; }
+.tb-dd-sep { height: 1px; background: #F1F3F8; margin: 4px 6px; }
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px 36px;
+  background: var(--bg-canvas);
+}
+
+/* Elevated Dribbble Cards & Surfaces */
+.panel, .kpi-card {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.kpi-card {
+  padding: 18px 20px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.view-header {
+  margin-bottom: 18px;
+}
+.view-title {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #111827;
+}
+.view-subtitle {
+  color: #6B7280;
+  margin-top: 3px;
+}
+
+/* Primary Coral-Rose Buttons & Refined Controls */
+.btn {
+  border-radius: 10px;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #FF5C8A 0%, #F43F5E 100%);
+  border-color: transparent;
+  color: #FFFFFF;
+  box-shadow: 0 4px 14px rgba(244, 63, 94, 0.28);
+}
+.btn-primary:hover {
+  background: linear-gradient(135deg, #F43F5E 0%, #E11D48 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(244, 63, 94, 0.36);
+}
+.btn-secondary {
+  background: #FFFFFF;
+  border: 1px solid #E5E8F0;
+  color: #374151;
+}
+.btn-secondary:hover {
+  background: #F9FAFB;
+  border-color: #CBD5E1;
+  color: #111827;
+}
+.btn-link { color: #F43F5E; white-space: nowrap; flex-shrink: 0; }
+.btn-link:hover { color: #BE123C; }
+.panel-header .btn-link { white-space: nowrap; flex-shrink: 0; }
+#today-search { min-width: 240px; }
+
+.segmented {
+  background: #FFFFFF;
+  border: 1px solid #E5E8F0;
+  border-radius: 11px;
+  padding: 3px;
+}
+.seg-btn {
+  border-radius: 8px;
+  color: #6B7280;
+}
+.seg-btn.active {
+  background: #111827;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(17, 24, 39, 0.16);
+}
+
+.toggle-chip.active-indigo, .toggle-chip.active {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  color: #BE123C;
+}
+.today-filter-pill.active, .filter-chip.active {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  color: #BE123C;
+}
+.today-filter-pill.active span {
+  background: rgba(244, 63, 94, 0.14);
+  color: #BE123C;
+}
+
+/* Flowchart Compact Single-Row Toolbar & Collapsible Filter Drawer */
+.fc-toolbar-compact {
+  margin-bottom: 10px;
+}
+.btn-filter-active {
+  background: #FFF1F2;
+  border: 1px solid #FDA4AF;
+  color: #BE123C;
+}
+.filter-count-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #F43F5E;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 800;
+  margin-left: 5px;
+}
+.fc-filter-drawer {
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fc-filter-drawer-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.fc-legend-inline {
+  margin-bottom: 0;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #F7F8FA;
+  border: 1px solid #ECEEF3;
+}
+.fc-wrapper {
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.fc-scroll {
+  max-height: calc(100vh - 235px);
+}
+
+/* Dribbble-Style Airy Borderless Kanban Board */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(240px, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+.kanban-col {
+  background: transparent;
+  border: none;
+  border-radius: 16px;
+  padding: 4px 2px;
+  min-height: 460px;
+  transition: background 0.15s;
+}
+.kanban-col.is-drop-target {
+  background: #FFF1F2;
+  outline: 2px dashed #FDA4AF;
+  outline-offset: 4px;
+}
+.kanban-col-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  margin-bottom: 14px;
+  padding: 0 4px;
+}
+.kanban-col-title {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 13.5px;
+  color: #111827;
+}
+.kanban-col-title > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kanban-count {
+  font-size: 11.5px;
+  font-weight: 700;
+  background: #ECEEF3;
+  color: #6B7280;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.kanban-add-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #E5E8F0;
+  background: #FFFFFF;
+  color: #6B7280;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+  box-shadow: 0 2px 6px rgba(15, 19, 38, 0.04);
+}
+.kanban-add-circle:hover {
+  border-color: #FDA4AF;
+  background: #FFF1F2;
+  color: #F43F5E;
+  transform: scale(1.06);
+}
+.kanban-cards { display: flex; flex-direction: column; gap: 14px; }
+.kanban-empty {
+  text-align: center;
+  padding: 36px 14px;
+  font-size: 12.5px;
+  color: #9CA3AF;
+  border: 1.5px dashed #DCE1EB;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.55);
+}
+.kanban-card {
+  background: #FFFFFF;
+  border: 1px solid #ECEEF3;
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(15, 19, 38, 0.045);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.kanban-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(15, 19, 38, 0.085);
+  border-color: #FECDD3;
+}
+.kc-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 14px;
+  color: #111827;
+  line-height: 1.38;
+  margin-bottom: 7px;
+}
+.kc-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #6B7280;
+  margin-bottom: 10px;
+}
+.kc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.pastel-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+.kc-placement, .kc-scope-badge {
+  border-radius: 9px;
+  margin-bottom: 10px;
+  padding: 6px 9px;
+  font-size: 11.5px;
+}
+.kc-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid #F3F4F6;
+}
+.kc-due {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+.kc-avatar-chip {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 19, 38, 0.14);
+}
+
+/* Auth Modal & Brand Logo Refresh (Coral-Rose) */
+.brand-logo {
+  background: linear-gradient(135deg, #FF6B9D, #F43F5E);
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.3);
+}
+.auth-card {
+  border-radius: 20px;
+  box-shadow: 0 24px 64px rgba(15, 19, 38, 0.24);
+}
+.auth-forgot-link { color: #F43F5E; }
+.auth-forgot-link:hover { color: #BE123C; }
+
+/* Public SaaS Homepage — Cohesive Dribbble Coral-Rose & Midnight Navy Polish */
+.landing-root {
+  background: radial-gradient(circle at 18% 0%, #FFF1F2 0%, #F7F8FA 48%, #FFFFFF 100%);
+}
+.lp-brand .brand-logo {
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  box-shadow: 0 4px 12px rgba(244, 63, 94, 0.14);
+}
+.lp-eyebrow {
+  background: #FFF1F2;
+  border-color: #FECDD3;
+  color: #BE123C;
+}
+.lp-tab.active {
+  background: #F43F5E;
+  color: #FFFFFF;
+}
+.lp-mock-btn { background: #F43F5E; }
+.lp-step-num {
+  background: linear-gradient(135deg, #FF5C8A, #F43F5E);
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.28);
+}
+.lp-feat-card, .lp-step-card, .lp-mock-shell {
+  border-radius: 18px;
+  border-color: #ECEEF3;
+  box-shadow: 0 8px 28px rgba(15, 19, 38, 0.05);
+}
+
+/* Print hides both rails and topbar cleanly */
+@media print {
+  .ws-rail, .sidebar, .topbar { display: none !important; }
+  .workspace-frame { height: auto; overflow: visible; }
+}
+
+/* Responsive Topbar & Dual Rail */
+@media (max-width: 1120px) {
+  .tb-collab-wrap { display: none; }
+  .sidebar { width: 220px; }
+}
+@media (max-width: 900px) {
+  .kanban-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 900px) {
@@ -2774,8 +3703,12 @@ html, body {
 </head>
 <body>
   <div class="app-shell">
+    <aside id="ws-rail" class="ws-rail" aria-label="Workspaces"></aside>
     <aside id="sidebar" class="sidebar"></aside>
-    <main id="main-content" class="main-content"></main>
+    <div class="workspace-frame">
+      <header id="topbar" class="topbar"></header>
+      <main id="main-content" class="main-content"></main>
+    </div>
   </div>
   <div id="modal-root"></div>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
@@ -5700,7 +6633,7 @@ window.MEDIAPULSE_CONFIG = {
             </div>
             <div class="lp-mock-list">
               <div class="lp-mock-alert is-amber">
-                <span class="lp-pill" style="background:#F5F3FF;color:#7C3AED">MAT</span>
+                <span class="lp-pill" style="background:#FFE4E6;color:#BE123C">MAT</span>
                 <div class="lp-mock-alert-txt">
                   <strong>Material Deadline · Standard Banner Ad [Hero Launch]</strong>
                   <span>Retail Client · OMGP · Digital · Planned</span>
@@ -5709,7 +6642,7 @@ window.MEDIAPULSE_CONFIG = {
                 <span class="lp-mock-snooze">💤 1d</span>
               </div>
               <div class="lp-mock-alert is-indigo">
-                <span class="lp-pill" style="background:#EEF2FF;color:#4F46E5">IO</span>
+                <span class="lp-pill" style="background:#E0F2FE;color:#0369A1">IO</span>
                 <div class="lp-mock-alert-txt">
                   <strong>Booking / IO Cutoff · 15s Non-Skip In-Stream</strong>
                   <span>Retail Client · YouTube (OMGP) · Confirmed</span>
@@ -5826,7 +6759,7 @@ window.MEDIAPULSE_CONFIG = {
         <header class="lp-nav">
           <div class="lp-nav-inner">
             <div class="lp-brand">
-              <div class="brand-logo">MP</div>
+              <div class="brand-logo">${global.MediaUIColors ? global.MediaUIColors.brandCubeSVG(22) : 'MP'}</div>
               <div>
                 <div class="lp-brand-name">MediaPulse</div>
                 <div class="lp-brand-sub">Agency Campaign &amp; Flowchart Hub</div>
@@ -9600,11 +10533,11 @@ window.MEDIAPULSE_CONFIG = {
           </p>
         </div>
         <div class="view-actions">
-          <button class="btn btn-secondary" data-action="export-excel">
+          <button class="btn btn-secondary btn-sm" data-action="export-excel">
             <span class="ico">⬇</span> Export Excel
           </button>
-          <button class="btn btn-primary" data-action="open-upload">
-            <span class="ico">⬆</span> Upload Flowchart (.xlsx)
+          <button class="btn btn-primary btn-sm" data-nav="flowchart">
+            <span>Open Flowchart →</span>
           </button>
         </div>
       </div>
@@ -10145,69 +11078,99 @@ window.MEDIAPULSE_CONFIG = {
           </p>
         </div>
         <div class="view-actions">
-          <button class="btn btn-secondary" data-action="print-fc" title="Print or Save as PDF">🖨 Print / PDF</button>
-          <button class="btn btn-secondary" data-action="export-excel">⬇ Export .xlsx</button>
-          <button class="btn btn-secondary" data-action="open-upload">⬆ Upload File</button>
-          <button class="btn btn-primary" data-action="add-placement">+ Placement</button>
+          <button class="btn btn-secondary btn-sm" data-action="print-fc" title="Print or Save as PDF">🖨 Print / PDF</button>
+          <button class="btn btn-secondary btn-sm" data-action="export-excel">⬇ Export .xlsx</button>
+          <button class="btn btn-primary btn-sm" data-action="add-placement">+ Placement</button>
         </div>
       </div>
 
-      <!-- Flowchart Controls Toolbar -->
-      <div class="toolbar">
-        <div class="toolbar-left">
-          <div class="segmented" role="group" aria-label="Timeline Zoom">
-            <button class="seg-btn ${opts.zoom === 'day' ? 'active' : ''}" data-zoom="day">Day</button>
-            <button class="seg-btn ${opts.zoom === 'week' ? 'active' : ''}" data-zoom="week">Week</button>
-            <button class="seg-btn ${opts.zoom === 'month' ? 'active' : ''}" data-zoom="month">Month</button>
+      <!-- Compact Single-Row Flowchart Controls Toolbar -->
+      ${(() => {
+        const activeFilterCount = (opts.channel !== 'ALL' ? 1 : 0) + (opts.status !== 'ALL' ? 1 : 0) + (opts.colorBy !== 'status' ? 1 : 0);
+        const showFilters = Boolean(opts.showFilterPanel);
+        return `
+          <div class="toolbar fc-toolbar-compact">
+            <div class="toolbar-left">
+              <div class="segmented" role="group" aria-label="Timeline Zoom">
+                <button class="seg-btn ${opts.zoom === 'day' ? 'active' : ''}" data-zoom="day">Day</button>
+                <button class="seg-btn ${opts.zoom === 'week' ? 'active' : ''}" data-zoom="week">Week</button>
+                <button class="seg-btn ${opts.zoom === 'month' ? 'active' : ''}" data-zoom="month">Month</button>
+              </div>
+
+              <label class="inline-select">
+                <span>Group:</span>
+                <select id="fc-groupby">
+                  <option value="channel" ${opts.groupBy === 'channel' ? 'selected' : ''}>Channel</option>
+                  <option value="publisher" ${opts.groupBy === 'publisher' ? 'selected' : ''}>Publisher</option>
+                  <option value="status" ${opts.groupBy === 'status' ? 'selected' : ''}>Status</option>
+                  <option value="campaign" ${opts.groupBy === 'campaign' ? 'selected' : ''}>Campaign</option>
+                  <option value="client" ${opts.groupBy === 'client' ? 'selected' : ''}>Client</option>
+                  <option value="none" ${opts.groupBy === 'none' ? 'selected' : ''}>None</option>
+                </select>
+              </label>
+
+              <div class="segmented" role="group" aria-label="Cost Basis">
+                <button class="seg-btn ${costBasis === 'ctc' ? 'active' : ''}" data-cost-basis="ctc" title="Client Cost (Nett + Agency Commission)">CTC</button>
+                <button class="seg-btn ${costBasis === 'nett' ? 'active' : ''}" data-cost-basis="nett" title="Media Cost (Nett)">Nett</button>
+              </div>
+
+              <button class="toggle-chip ${groupVersions ? 'active-indigo' : ''}" id="fc-toggle-mothers" title="Nest same-placement versions under a collapsible Mother Row">
+                ⊞ Mother Rows
+              </button>
+              ${groupVersions && allMotherKeys.length > 0 ? `
+                <button class="btn btn-xs btn-secondary" id="fc-collapse-all" title="${allMothersCollapsed ? 'Expand all version rows' : 'Collapse all to Mother Rows'}">
+                  ${allMothersCollapsed ? '▸ Expand' : '▾ Collapse'}
+                </button>
+              ` : ''}
+            </div>
+
+            <div class="toolbar-right">
+              <input type="search" id="fc-search" class="input-sm" style="width:190px" placeholder="Search placements..." value="${esc(opts.search)}" />
+              <button type="button" class="btn btn-sm ${showFilters || activeFilterCount ? 'btn-filter-active' : 'btn-secondary'}" id="fc-toggle-filters">
+                <span>Filter &amp; Legend</span>
+                ${activeFilterCount > 0 ? `<span class="filter-count-dot">${activeFilterCount}</span>` : ''}
+              </button>
+            </div>
           </div>
 
-          <label class="inline-select">
-            <span>Group:</span>
-            <select id="fc-groupby">
-              <option value="channel" ${opts.groupBy === 'channel' ? 'selected' : ''}>Channel</option>
-              <option value="publisher" ${opts.groupBy === 'publisher' ? 'selected' : ''}>Publisher</option>
-              <option value="status" ${opts.groupBy === 'status' ? 'selected' : ''}>Status</option>
-              <option value="campaign" ${opts.groupBy === 'campaign' ? 'selected' : ''}>Campaign</option>
-              <option value="client" ${opts.groupBy === 'client' ? 'selected' : ''}>Client</option>
-              <option value="none" ${opts.groupBy === 'none' ? 'selected' : ''}>None</option>
-            </select>
-          </label>
-
-          <label class="inline-select">
-            <span>Color by:</span>
-            <select id="fc-colorby">
-              <option value="status" ${opts.colorBy === 'status' ? 'selected' : ''}>Placement Status</option>
-              <option value="channel" ${opts.colorBy === 'channel' ? 'selected' : ''}>Media Channel</option>
-            </select>
-          </label>
-
-          <div class="segmented" role="group" aria-label="Cost Basis">
-            <button class="seg-btn ${costBasis === 'ctc' ? 'active' : ''}" data-cost-basis="ctc" title="Client Cost (Nett + Agency Commission)">CTC</button>
-            <button class="seg-btn ${costBasis === 'nett' ? 'active' : ''}" data-cost-basis="nett" title="Media Cost (Nett)">Nett</button>
-          </div>
-
-          <button class="toggle-chip ${groupVersions ? 'active-indigo' : ''}" id="fc-toggle-mothers" title="Nest same-placement versions under a collapsible Mother Row">
-            ⊞ Mother Rows
-          </button>
-          ${groupVersions && allMotherKeys.length > 0 ? `
-            <button class="btn btn-xs btn-secondary" id="fc-collapse-all" title="${allMothersCollapsed ? 'Expand all version rows' : 'Collapse all to Mother Rows'}">
-              ${allMothersCollapsed ? '▸ Expand All' : '▾ Collapse All'}
-            </button>
+          ${showFilters ? `
+            <div class="fc-filter-drawer">
+              <div class="fc-filter-drawer-row">
+                <label class="inline-select">
+                  <span>Color by:</span>
+                  <select id="fc-colorby">
+                    <option value="status" ${opts.colorBy === 'status' ? 'selected' : ''}>Placement Status</option>
+                    <option value="channel" ${opts.colorBy === 'channel' ? 'selected' : ''}>Media Channel</option>
+                  </select>
+                </label>
+                <select id="fc-channel" class="input-sm">
+                  <option value="ALL">All Channels</option>
+                  ${channels.map(ch => `<option value="${esc(ch)}" ${opts.channel === ch ? 'selected' : ''}>${esc(ch)}</option>`).join('')}
+                </select>
+                <select id="fc-status" class="input-sm">
+                  <option value="ALL">All Statuses</option>
+                  ${PLACEMENT_STATUSES.map(s => `<option value="${esc(s.id)}" ${opts.status === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+                </select>
+                ${(activeFilterCount > 0 || opts.search) ? `<button type="button" class="btn-link" id="fc-reset-filters">Reset filters</button>` : ''}
+              </div>
+              <div class="fc-legend fc-legend-inline">
+                <span class="fc-legend-label">Status:</span>
+                ${PLACEMENT_STATUSES.map(s => `
+                  <span class="fc-legend-item">
+                    <span class="status-dot" style="background:${s.color}"></span>${esc(s.label)}
+                  </span>
+                `).join('')}
+                <span class="fc-legend-sep">|</span>
+                <span class="fc-legend-label">Cutoffs:</span>
+                <span class="fc-legend-item"><span class="fc-diamond-legend" style="background:#4F46E5"></span>IO</span>
+                <span class="fc-legend-item"><span class="fc-diamond-legend" style="background:#7C3AED"></span>Material</span>
+                <span class="fc-legend-item"><span class="fc-diamond-legend" style="background:#0891B2"></span>Trafficking</span>
+                <span class="fc-legend-item"><span class="fc-diamond-legend" style="background:#D97706"></span>Milestone</span>
+              </div>
+            </div>
           ` : ''}
-        </div>
-
-        <div class="toolbar-right">
-          <input type="search" id="fc-search" class="input-sm" placeholder="Search placements, publishers..." value="${esc(opts.search)}" />
-          <select id="fc-channel" class="input-sm">
-            <option value="ALL">All Channels</option>
-            ${channels.map(ch => `<option value="${esc(ch)}" ${opts.channel === ch ? 'selected' : ''}>${esc(ch)}</option>`).join('')}
-          </select>
-          <select id="fc-status" class="input-sm">
-            <option value="ALL">All Statuses</option>
-            ${PLACEMENT_STATUSES.map(s => `<option value="${esc(s.id)}" ${opts.status === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
-          </select>
-        </div>
-      </div>
+        `;
+      })()}
 
       <!-- Bulk Action Bar (when 1+ items selected on Flowchart) -->
       ${selectedSet.size > 0 ? `
@@ -10223,22 +11186,6 @@ window.MEDIAPULSE_CONFIG = {
           <button class="btn-link" id="fc-bulk-clear">Clear</button>
         </div>
       ` : ''}
-
-      <!-- Status Color Legend -->
-      <div class="fc-legend">
-        <span class="fc-legend-label">Status Legend:</span>
-        ${PLACEMENT_STATUSES.map(s => `
-          <span class="fc-legend-item">
-            <span class="status-dot" style="background:${s.color}"></span>${esc(s.label)}
-          </span>
-        `).join('')}
-        <span class="fc-legend-sep">|</span>
-        <span class="fc-legend-label">Cutoffs:</span>
-        <span class="fc-legend-item"><span class="fc-diamond-legend" style="background:#4F46E5"></span>IO</span>
-        <span class="fc-legend-item"><span class="fc-diamond-legend" style="background:#7C3AED"></span>Material</span>
-        <span class="fc-legend-item"><span class="fc-diamond-legend" style="background:#0891B2"></span>Trafficking</span>
-        <span class="fc-legend-item"><span class="fc-diamond-legend" style="background:#D97706"></span>Milestone</span>
-      </div>
 
       <!-- Flowchart Canvas -->
       ${filtered.length === 0 ? `
@@ -10641,6 +11588,17 @@ window.MEDIAPULSE_CONFIG = {
       app.state.flowchart.groupVersions = !groupVersions;
       app.render();
     });
+    container.querySelector('#fc-toggle-filters')?.addEventListener('click', () => {
+      app.state.flowchart.showFilterPanel = !app.state.flowchart.showFilterPanel;
+      app.render();
+    });
+    container.querySelector('#fc-reset-filters')?.addEventListener('click', () => {
+      app.state.flowchart.channel = 'ALL';
+      app.state.flowchart.status = 'ALL';
+      app.state.flowchart.colorBy = 'status';
+      app.state.flowchart.search = '';
+      app.render();
+    });
     container.querySelector('#fc-collapse-all')?.addEventListener('click', () => {
       if (allMothersCollapsed) collapsedMothers.clear();
       else allMotherKeys.forEach(k => collapsedMothers.add(k));
@@ -10829,9 +11787,8 @@ window.MEDIAPULSE_CONFIG = {
           </p>
         </div>
         <div class="view-actions">
-          <button class="btn btn-secondary" data-action="export-excel">⬇ Export .xlsx</button>
-          <button class="btn btn-secondary" data-action="open-upload">⬆ Upload Flowchart</button>
-          <button class="btn btn-primary" data-action="add-placement">+ Add Placement</button>
+          <button class="btn btn-secondary btn-sm" data-action="export-excel">⬇ Export .xlsx</button>
+          <button class="btn btn-primary btn-sm" data-action="add-placement">+ Add Placement</button>
         </div>
       </div>
 
@@ -11443,8 +12400,22 @@ window.MEDIAPULSE_CONFIG = {
     }
   }
 
+  const CAT_PASTELS = {
+    'Booking & IO': { bg: '#E0F2FE', color: '#0369A1' },
+    'Creative & Materials': { bg: '#FFE4E6', color: '#BE123C' },
+    'Trafficking & Ad Ops': { bg: '#EDE9FE', color: '#6D28D9' },
+    'Launch QA': { bg: '#DCFCE7', color: '#15803D' },
+    'Reporting & Billing': { bg: '#FEF3C7', color: '#B45309' },
+    'Client Comms': { bg: '#FCE7F3', color: '#BE185D' },
+    'General': { bg: '#F1F5F9', color: '#475569' }
+  };
+
   function renderKanbanHTML(tasks, store, today) {
     const { TASK_STATUSES, getPriorityMeta, getStatusMeta, formatShortDate } = global.MediaStore;
+    const ui = global.MediaUIColors || {
+      colorForString: () => '#F43F5E',
+      initialsFor: (n) => String(n || '?').slice(0, 2).toUpperCase()
+    };
     return `
       <div class="kanban-board">
         ${TASK_STATUSES.map(col => {
@@ -11453,28 +12424,28 @@ window.MEDIAPULSE_CONFIG = {
             <div class="kanban-col" data-col-status="${esc(col.id)}">
               <div class="kanban-col-head">
                 <div class="kanban-col-title">
-                  <span class="status-dot" style="background:${col.color}"></span>
                   <span>${esc(col.label)}</span>
                   <span class="kanban-count">${items.length}</span>
                 </div>
-                <button class="icon-btn" title="Add task in ${esc(col.label)}" data-quick-add-col="${esc(col.id)}">＋</button>
+                <button class="kanban-add-circle" title="Add task in ${esc(col.label)}" data-quick-add-col="${esc(col.id)}">＋</button>
               </div>
               <div class="kanban-cards">
                 ${items.length === 0 ? `<div class="kanban-empty">Drop tasks here</div>` : items.map(t => {
                   const pr = getPriorityMeta(t.priority);
+                  const catStyle = CAT_PASTELS[t.category] || CAT_PASTELS.General;
                   const sc = global.MediaStore.getTaskScopeInfo(t, store);
                   const pl = sc.placement;
                   const plSt = pl ? getStatusMeta(pl.status) : null;
                   const isOverdue = t.status !== 'Done' && t.dueDate && t.dueDate < today;
                   const isToday = t.status !== 'Done' && t.dueDate === today;
+                  const ownerName = t.owner || 'Unassigned';
+                  const ownerInit = ui.initialsFor(ownerName);
+                  const ownerBg = ui.colorForString(ownerName);
 
                   return `
                     <div class="kanban-card ${t.status === 'Done' ? 'is-done' : ''}" draggable="true" data-task-id="${esc(t.id)}" data-edit-task="${esc(t.id)}">
-                      <div class="kc-top">
-                        <span class="pill-tiny" style="color:${pr.color};background:${pr.bg}">${esc(pr.label)}</span>
-                        <span class="kc-cat">${esc(t.category)}</span>
-                      </div>
                       <div class="kc-title">${esc(t.title)}</div>
+                      ${t.notes ? `<div class="kc-desc">${esc(t.notes.slice(0, 110))}${t.notes.length > 110 ? '…' : ''}</div>` : ''}
                       ${pl ? `
                         <div class="kc-placement" data-open-placement="${esc(pl.id)}" title="Open linked placement">
                           <span class="status-dot" style="background:${plSt.color}"></span>
@@ -11485,11 +12456,16 @@ window.MEDIAPULSE_CONFIG = {
                           <strong>${esc(sc.badge)}</strong> · <span class="kc-pl-text">${esc(sc.label)}</span>
                         </div>
                       `}
+                      <div class="kc-tags">
+                        <span class="pastel-tag" style="background:${catStyle.bg};color:${catStyle.color}">${esc(t.category || 'General')}</span>
+                        <span class="pastel-tag" style="background:${pr.bg};color:${pr.color}">${esc(pr.label)}</span>
+                      </div>
                       <div class="kc-foot">
                         <span class="kc-due ${isOverdue ? 'text-danger-bold' : isToday ? 'text-warn-bold' : 'muted'}">
-                          ${isOverdue ? '⚠ ' : ''}${t.dueDate ? formatShortDate(t.dueDate) : 'No due date'}
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                          <span>${isOverdue ? 'Overdue · ' : ''}${t.dueDate ? formatShortDate(t.dueDate) : 'No due date'}</span>
                         </span>
-                        <span class="kc-owner">${esc(t.owner || 'Unassigned')}</span>
+                        <span class="kc-avatar-chip" style="background:${ownerBg}" title="${esc(ownerName)}">${esc(ownerInit)}</span>
                       </div>
                     </div>
                   `;
@@ -14014,7 +14990,7 @@ window.MEDIAPULSE_CONFIG = {
   <!-- js/app.js -->
   <script>
 /**
- * MediaPulse — Application Controller & Navigation Shell
+ * MediaPulse — Application Controller & Dribbble Dual-Rail Navigation Shell
  */
 (function (global) {
   function esc(str) {
@@ -14022,12 +14998,54 @@ window.MEDIAPULSE_CONFIG = {
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  const RAIL_COLORS = [
+    'linear-gradient(135deg, #FF5C8A, #F43F5E)',
+    'linear-gradient(135deg, #38BDF8, #0284C7)',
+    'linear-gradient(135deg, #34D399, #059669)',
+    'linear-gradient(135deg, #A78BFA, #7C3AED)',
+    'linear-gradient(135deg, #FBBF24, #D97706)',
+    'linear-gradient(135deg, #FB7185, #E11D48)'
+  ];
+
+  const AVATAR_PALETTE = ['#F43F5E', '#0EA5E9', '#10B981', '#8B5CF6', '#F59E0B', '#EC4899', '#14B8A6'];
+
+  function colorForString(str) {
+    const s = String(str || 'M');
+    let h = 0;
+    for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    return AVATAR_PALETTE[h % AVATAR_PALETTE.length];
+  }
+
+  function initialsFor(name) {
+    const parts = String(name || 'MP').trim().split(/\s+/).filter(Boolean);
+    if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+    return String(name || 'MP').slice(0, 2).toUpperCase();
+  }
+
+  function brandCubeSVG(size) {
+    const s = size || 22;
+    return `
+      <svg width="${s}" height="${s}" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+        <path d="M14 2.5L24.5 8.5V19.5L14 25.5L3.5 19.5V8.5L14 2.5Z" fill="url(#mpCubeGrad)"/>
+        <path d="M14 2.5L24.5 8.5L14 14.2L3.5 8.5L14 2.5Z" fill="rgba(255,255,255,0.34)"/>
+        <path d="M14 14.2L24.5 8.5V19.5L14 25.5V14.2Z" fill="rgba(15,19,38,0.16)"/>
+        <path d="M9.5 13.5L14 16L18.5 13.5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="mpCubeGrad" x1="3.5" y1="2.5" x2="24.5" y2="25.5" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FF6B9D"/>
+            <stop offset="1" stop-color="#F43F5E"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    `;
+  }
+
   class MediaPulseApp {
     constructor() {
-      const campaigns = global.MediaStore.store.getCampaigns();
       this.state = {
-        view: 'today', // 'today' | 'dashboard' | 'flowchart' | 'placements' | 'tasks'
+        view: 'today', // 'today' | 'dashboard' | 'flowchart' | 'placements' | 'tasks' | 'team'
         activeCampaignId: 'ALL',
+        openMenu: null, // null | 'tools' | 'profile'
         today: {
           lookahead: '3w',
           typeFilter: 'ALL',
@@ -14040,6 +15058,7 @@ window.MEDIAPULSE_CONFIG = {
           colorBy: 'status',
           costBasis: 'ctc',
           groupVersions: true,
+          showFilterPanel: false,
           collapsedMothers: new Set(),
           channel: 'ALL',
           status: 'ALL',
@@ -14066,21 +15085,35 @@ window.MEDIAPULSE_CONFIG = {
       };
 
       global.MediaStore.store.subscribe(() => this.render());
-      this.initKeyboardShortcuts();
+      this.initGlobalListeners();
       this.render();
       if (global.MediaCloud) {
         global.MediaCloud.init(this).then(() => this.render());
       }
     }
 
-    initKeyboardShortcuts() {
+    initGlobalListeners() {
       document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') global.MediaModals.closeModal();
+        if (e.key === 'Escape') {
+          if (this.state.openMenu) {
+            this.state.openMenu = null;
+            this.renderTopbar();
+          } else {
+            global.MediaModals.closeModal();
+          }
+        }
+      });
+      document.addEventListener('click', (e) => {
+        if (this.state.openMenu && !e.target.closest('.tb-menu-wrap')) {
+          this.state.openMenu = null;
+          this.renderTopbar();
+        }
       });
     }
 
     setView(view) {
       this.state.view = view;
+      this.state.openMenu = null;
       this.render();
     }
 
@@ -14116,6 +15149,89 @@ window.MEDIAPULSE_CONFIG = {
       }, 2800);
     }
 
+    triggerBackupExport() {
+      const { store, todayISO } = global.MediaStore;
+      const data = store.exportJSON();
+      const blob = new Blob([data], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `MediaPulse_Backup_${todayISO()}.json`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      this.toast('Workspace backup downloaded');
+    }
+
+    triggerRestoreInput() {
+      let input = document.getElementById('json-restore-input');
+      if (!input) {
+        input = document.createElement('input');
+        input.type = 'file';
+        input.id = 'json-restore-input';
+        input.accept = '.json';
+        input.style.display = 'none';
+        document.body.appendChild(input);
+        input.addEventListener('change', async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          try {
+            const text = await f.text();
+            global.MediaStore.store.importJSON(text);
+            this.state.activeCampaignId = 'ALL';
+            this.toast('Workspace restored from backup!');
+          } catch (err) {
+            alert('Restore failed: ' + err.message);
+          }
+          input.value = '';
+        });
+      }
+      input.click();
+    }
+
+    renderWorkspaceRail() {
+      const railEl = document.getElementById('ws-rail');
+      if (!railEl) return;
+      const { store } = global.MediaStore;
+      const activeWs = store.getActiveWorkspace();
+      const accessibleWs = store.getAccessibleWorkspaces();
+
+      railEl.innerHTML = `
+        <div class="ws-rail-top">
+          ${accessibleWs.map((w, idx) => {
+            const isActive = w.id === activeWs?.id;
+            const bg = RAIL_COLORS[idx % RAIL_COLORS.length];
+            const monogram = initialsFor(w.name);
+            return `
+              <button type="button"
+                      class="ws-rail-item ${isActive ? 'active' : ''}"
+                      data-rail-ws="${esc(w.id)}"
+                      title="${esc(w.name)}${isActive ? ' (Active Workspace)' : ' — Click to switch'}">
+                <span class="ws-rail-pill" style="${isActive ? 'background:#FFFFFF;color:#F43F5E' : `background:${bg};color:#FFFFFF`}">
+                  ${isActive ? brandCubeSVG(21) : esc(monogram)}
+                </span>
+              </button>
+            `;
+          }).join('')}
+          <button type="button" class="ws-rail-add" id="rail-new-ws-btn" title="Create a new isolated Workspace">＋</button>
+        </div>
+      `;
+
+      railEl.querySelectorAll('[data-rail-ws]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.railWs;
+          if (id === activeWs?.id) return;
+          store.setActiveWorkspace(id);
+          this.state.activeCampaignId = 'ALL';
+          this.state.selectedPlacementIds.clear();
+          this.toast(`Switched workspace to ${store.getActiveWorkspace()?.name || 'Workspace'}`);
+        });
+      });
+
+      railEl.querySelector('#rail-new-ws-btn')?.addEventListener('click', () => {
+        if (global.MediaCloud) global.MediaCloud.openCreateWorkspaceModal(this);
+      });
+    }
+
     renderSidebar() {
       const { store, todayISO } = global.MediaStore;
       const campaigns = store.getCampaigns();
@@ -14128,77 +15244,79 @@ window.MEDIAPULSE_CONFIG = {
 
       const curUser = store.getCurrentUser();
       const activeWs = store.getActiveWorkspace();
-      const accessibleWs = store.getAccessibleWorkspaces();
       const activeTeam = store.getActiveTeam();
       const accessibleTeams = store.getAccessibleTeams();
       const isSuper = store.isCurrentSuperAdmin();
       const isManager = store.isCurrentManager();
       const seatStats = store.getTeamSeatStats(activeTeam?.id);
       const isCloud = global.MediaCloud && global.MediaCloud.isCloudActive();
-      const userInitials = (curUser?.name || 'CW').split(/\s+/).map(s => s[0]).join('').slice(0, 2).toUpperCase();
+      const roleHandle = isSuper ? '@workspace_admin' : (isManager ? '@team_manager' : '@planner_seat');
 
       const sidebarEl = document.getElementById('sidebar');
+      if (!sidebarEl) return;
+
       sidebarEl.innerHTML = `
-        <div class="brand-header">
-          <div class="brand-logo">MP</div>
-          <div>
-            <div class="brand-name">MediaPulse</div>
-            <div class="brand-tag">${isCloud ? '☁ Cloud Workspace' : 'Interactive Demo'}</div>
+        <!-- Dribbble-style Clean Centered Workspace Emblem Header -->
+        <div class="sb-ws-hero">
+          <div class="sb-ws-emblem">${brandCubeSVG(28)}</div>
+          <div class="sb-ws-title" title="${esc(activeWs?.name || 'MediaPulse')}">${esc(activeWs?.name || 'MediaPulse')}</div>
+          <div class="sb-ws-sub">${isCloud ? esc(curUser?.email || 'Cloud Workspace') : 'Interactive Demo Mode'}</div>
+          <div class="sb-ws-handle">${esc(roleHandle)}</div>
+
+          <div class="sb-team-wrap">
+            <select id="sb-team-switcher" class="sb-team-select" title="Switch Team inside ${esc(activeWs?.name || 'Workspace')}">
+              ${accessibleTeams.map(t => `<option value="${esc(t.id)}" ${t.id === activeTeam?.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}
+            </select>
           </div>
         </div>
 
-        <!-- Compact Workspace Header + Active Team Switcher -->
-        <div class="sb-ws-box">
-          <div class="sb-ws-row">
-            <span class="sb-team-label" style="margin:0">Workspace</span>
-            <button type="button" class="sb-ws-add" id="sb-new-ws-btn" title="Create a new isolated Workspace">＋ New</button>
-          </div>
-          <select id="sb-ws-switcher" class="sb-team-select sb-ws-select" title="Switch Workspace">
-            ${accessibleWs.map(w => `<option value="${esc(w.id)}" ${w.id === activeWs?.id ? 'selected' : ''}>🏢 ${esc(w.name)}</option>`).join('')}
-          </select>
-          <label class="sb-team-label" style="margin-top:7px">Active Team</label>
-          <select id="sb-team-switcher" class="sb-team-select" title="Switch Team inside ${esc(activeWs?.name || 'Workspace')}">
-            ${accessibleTeams.map(t => `<option value="${esc(t.id)}" ${t.id === activeTeam?.id ? 'selected' : ''}>${esc(t.name)}</option>`).join('')}
-          </select>
-        </div>
-
-        <div class="sidebar-cta">
-          <button class="btn btn-primary btn-block" id="sb-upload-btn">⬆ Upload Media Plan</button>
-        </div>
-
+        <!-- Primary Navigation -->
         <nav class="nav-list">
           <button class="nav-item ${this.state.view === 'today' ? 'active' : ''}" data-nav="today">
-            <span class="nav-ico">☀</span>
+            <span class="nav-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </span>
             <span>Today</span>
             ${urgentCount > 0
-              ? `<span class="nav-badge badge-danger-solid" title="${dailySummary.counts.overdue} overdue · ${dailySummary.counts.today} due today">${urgentCount}</span>`
+              ? `<span class="nav-badge badge-coral-solid" title="${dailySummary.counts.overdue} overdue · ${dailySummary.counts.today} due today">${urgentCount}</span>`
               : (dailySummary.counts.upcoming > 0 ? `<span class="nav-badge">${dailySummary.counts.upcoming}</span>` : '')}
           </button>
           <button class="nav-item ${this.state.view === 'dashboard' ? 'active' : ''}" data-nav="dashboard">
-            <span class="nav-ico">◈</span>
+            <span class="nav-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            </span>
             <span>Dashboard</span>
           </button>
           <button class="nav-item ${this.state.view === 'flowchart' ? 'active' : ''}" data-nav="flowchart">
-            <span class="nav-ico">▤</span>
+            <span class="nav-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h6M10 18h7"/></svg>
+            </span>
             <span>Media Flowchart</span>
             <span class="nav-badge">${placements.length}</span>
           </button>
           <button class="nav-item ${this.state.view === 'placements' ? 'active' : ''}" data-nav="placements">
-            <span class="nav-ico">☰</span>
-            <span>Placements & Status</span>
+            <span class="nav-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            </span>
+            <span>Placements &amp; Status</span>
           </button>
           <button class="nav-item ${this.state.view === 'tasks' ? 'active' : ''}" data-nav="tasks">
-            <span class="nav-ico">☑</span>
+            <span class="nav-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="m9 12 2 2 4-4"/></svg>
+            </span>
             <span>Task Tracker</span>
-            <span class="nav-badge ${overdueCount ? 'badge-danger-solid' : ''}">${openTasks.length}</span>
+            <span class="nav-badge ${overdueCount ? 'badge-coral-solid' : ''}">${openTasks.length}</span>
           </button>
           <button class="nav-item ${this.state.view === 'team' ? 'active' : ''}" data-nav="team">
-            <span class="nav-ico">👥</span>
+            <span class="nav-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
             <span>Team &amp; Seats</span>
             <span class="nav-badge">${seatStats.used}/${seatStats.limit}</span>
           </button>
         </nav>
 
+        <!-- Clients & Campaigns Tree -->
         <div class="sidebar-section">
           <div class="sidebar-section-head">
             <span>Clients &amp; Campaigns</span>
@@ -14206,14 +15324,13 @@ window.MEDIAPULSE_CONFIG = {
           </div>
           <div class="camp-nav-list">
             <button class="camp-nav-item ${activeId === 'ALL' ? 'active' : ''}" data-camp="ALL">
-              <span class="camp-dot" style="background:#64748B"></span>
+              <span class="camp-dot" style="background:${activeId === 'ALL' ? '#F43F5E' : '#94A3B8'}"></span>
               <div class="camp-nav-text">
                 <div class="camp-nav-name">All Campaigns</div>
                 <div class="camp-nav-sub">${campaigns.length} active · ${store.getPlacements('ALL').length} items</div>
               </div>
             </button>
             ${(() => {
-              // Group campaigns by Client name (preserving first-seen order)
               const clientGroups = [];
               const clientMap = new Map();
               campaigns.forEach(c => {
@@ -14238,7 +15355,7 @@ window.MEDIAPULSE_CONFIG = {
                   const live = store.getPlacements(c.id).filter(p => p.status === 'Launched').length;
                   return `
                     <div class="camp-nav-item camp-nav-child ${activeId === c.id ? 'active' : ''}" data-camp="${esc(c.id)}">
-                      <span class="camp-dot" style="background:${live ? '#059669' : '#6366F1'}"></span>
+                      <span class="camp-dot" style="background:${live ? '#10B981' : (activeId === c.id ? '#F43F5E' : '#818CF8')}"></span>
                       <div class="camp-nav-text">
                         <div class="camp-nav-name" title="${esc(c.name)}">${esc(c.name)}</div>
                         <div class="camp-nav-sub">${c.planVersion ? esc(c.planVersion) + ' · ' : ''}${cnt} item${cnt === 1 ? '' : 's'}</div>
@@ -14264,44 +15381,21 @@ window.MEDIAPULSE_CONFIG = {
           </div>
         </div>
 
+        <!-- Clean Dribbble-style Bottom Utility Anchor -->
         <div class="sidebar-footer">
-          <button type="button" class="sb-user-card" id="sb-user-seat-btn" title="${isCloud ? 'Sign out' : 'Switch preview seat (Super Admin / Manager / Member)'}">
-            <div class="seat-avatar seat-avatar-sm ${isSuper ? 'is-super' : ''}">${esc(userInitials)}</div>
-            <div class="sb-user-info">
-              <div class="sb-user-name">${esc(curUser.name)}</div>
-              <div class="sb-user-role">${isSuper ? 'Super Admin' : (isManager ? 'Manager' : 'Member · Private Tasks')}</div>
-            </div>
-            <span class="sb-user-switch">${isCloud ? '↪' : '⇄'}</span>
+          <button type="button" class="sb-help-btn" id="sb-open-tools-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            <span>Data &amp; Backup Tools</span>
           </button>
-          <div class="footer-links">
-            <button class="footer-btn" id="sb-sample-xlsx" title="Download a sample Excel matrix flowchart">📄 Sample .xlsx</button>
-            <button class="footer-btn" id="sb-backup" title="Download workspace JSON backup">💾 Backup</button>
-            <button class="footer-btn" id="sb-restore" title="Restore workspace JSON backup">📂 Restore</button>
-            ${isManager ? `<button class="footer-btn" id="sb-reset" title="Reset to sample agency data (Manager only)">↺ Reset</button>` : ''}
-          </div>
-          <input type="file" id="json-restore-input" accept=".json" style="display:none" />
         </div>
       `;
 
-      sidebarEl.querySelector('#sb-ws-switcher')?.addEventListener('change', (e) => {
-        store.setActiveWorkspace(e.target.value);
-        this.state.activeCampaignId = 'ALL';
-        this.state.selectedPlacementIds.clear();
-        this.toast(`Switched workspace to ${store.getActiveWorkspace()?.name || 'Workspace'}`);
-      });
-      sidebarEl.querySelector('#sb-new-ws-btn')?.addEventListener('click', () => {
-        if (global.MediaCloud) global.MediaCloud.openCreateWorkspaceModal(this);
-      });
       sidebarEl.querySelector('#sb-team-switcher')?.addEventListener('change', (e) => {
         store.setActiveTeam(e.target.value);
         this.state.activeCampaignId = 'ALL';
         this.state.selectedPlacementIds.clear();
         this.toast(`Switched to ${store.getActiveTeam().name}`);
       });
-      sidebarEl.querySelector('#sb-user-seat-btn')?.addEventListener('click', () => {
-        if (global.MediaCloud) global.MediaCloud.signOut(this);
-      });
-      sidebarEl.querySelector('#sb-upload-btn')?.addEventListener('click', () => this.openUploadModal());
       sidebarEl.querySelector('#sb-new-camp')?.addEventListener('click', () => this.openCampaignModal(null));
       sidebarEl.querySelectorAll('[data-nav]').forEach(btn => {
         btn.addEventListener('click', () => this.setView(btn.dataset.nav));
@@ -14330,50 +15424,196 @@ window.MEDIAPULSE_CONFIG = {
           this.openCampaignModal(btn.dataset.editCamp);
         });
       });
+      sidebarEl.querySelector('#sb-open-tools-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.state.openMenu = this.state.openMenu === 'tools' ? null : 'tools';
+        this.renderTopbar();
+      });
+    }
 
-      sidebarEl.querySelector('#sb-sample-xlsx')?.addEventListener('click', () => {
+    renderTopbar() {
+      const topbarEl = document.getElementById('topbar');
+      if (!topbarEl) return;
+      const { store } = global.MediaStore;
+      const curUser = store.getCurrentUser();
+      const activeTeam = store.getActiveTeam();
+      const activeCampId = this.state.activeCampaignId;
+      const isClientScope = store.isClientScope(activeCampId);
+      const activeCamp = (!isClientScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
+      const scopeLabel = activeCamp
+        ? `${activeCamp.client} — ${activeCamp.name}`
+        : (isClientScope ? `${store.getClientFromScope(activeCampId)} (All Campaigns)` : 'All Campaigns');
+
+      const dailySummary = store.computeDailyAlerts(activeCampId, this.state.today?.lookahead || '3w');
+      const urgentCount = dailySummary.counts.urgent;
+      const isSuper = store.isCurrentSuperAdmin();
+      const isManager = store.isCurrentManager();
+      const isCloud = global.MediaCloud && global.MediaCloud.isCloudActive();
+      const teamMembers = activeTeam ? store.getTeamMembers(activeTeam.id) : [];
+      const userInitials = initialsFor(curUser?.name || 'CW');
+      const userBg = colorForString(curUser?.email || curUser?.name);
+
+      const viewLabels = {
+        today: 'Today Action Center',
+        dashboard: 'Executive Dashboard',
+        flowchart: 'Media Flowchart',
+        placements: 'Placements & Status',
+        tasks: 'Task Tracker',
+        team: 'Workspace, Teams & Seats'
+      };
+
+      topbarEl.innerHTML = `
+        <div class="tb-left">
+          <div class="tb-breadcrumb">
+            <span class="tb-team-chip">${esc(activeTeam?.name || 'Core Team')}</span>
+            <span class="tb-sep">/</span>
+            <span class="tb-scope-name" title="${esc(scopeLabel)}">${esc(scopeLabel)}</span>
+            ${activeCampId !== 'ALL' ? `<button type="button" class="tb-clear-scope" id="tb-clear-scope" title="View All Campaigns">✕</button>` : ''}
+          </div>
+          ${teamMembers.length > 0 ? `
+            <div class="tb-collab-wrap" title="Active members in ${esc(activeTeam?.name || 'team')}">
+              <div class="tb-avatar-stack">
+                ${teamMembers.slice(0, 4).map(m => `
+                  <span class="tb-mini-av" style="background:${colorForString(m.email || m.name)}" title="${esc(m.name)} (${m.role})">${esc(initialsFor(m.name))}</span>
+                `).join('')}
+                ${teamMembers.length > 4 ? `<span class="tb-mini-av tb-mini-more">+${teamMembers.length - 4}</span>` : ''}
+              </div>
+              <span class="tb-collab-txt">${teamMembers.length} member${teamMembers.length === 1 ? '' : 's'} active</span>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="tb-right">
+          <button type="button" class="btn btn-primary btn-sm tb-upload-btn" id="tb-upload-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Upload Plan</span>
+          </button>
+
+          <button type="button" class="tb-icon-btn ${this.state.view === 'today' ? 'is-active' : ''}" id="tb-alerts-btn" title="${urgentCount ? `${urgentCount} urgent alerts due — Open Today` : 'Open Today Action Center'}">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            ${urgentCount > 0 ? `<span class="tb-notif-dot"></span>` : ''}
+          </button>
+
+          <!-- Data & Tools Dropdown -->
+          <div class="tb-menu-wrap">
+            <button type="button" class="tb-icon-btn ${this.state.openMenu === 'tools' ? 'is-active' : ''}" id="tb-tools-btn" title="Data & Backup Tools">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            </button>
+            ${this.state.openMenu === 'tools' ? `
+              <div class="tb-dropdown" id="tb-tools-menu">
+                <div class="tb-dd-head">Data &amp; Backup Tools</div>
+                <button type="button" class="tb-dd-item" id="dd-sample-xlsx">📄 Download Sample .xlsx</button>
+                <button type="button" class="tb-dd-item" id="dd-backup-json">💾 Backup Workspace (.json)</button>
+                <button type="button" class="tb-dd-item" id="dd-restore-json">📂 Restore from Backup (.json)</button>
+                ${isManager ? `
+                  <div class="tb-dd-sep"></div>
+                  <button type="button" class="tb-dd-item tb-dd-danger" id="dd-reset-demo">↺ Reset to Demo Data</button>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- User Profile Dropdown (Dribbble top-right style) -->
+          <div class="tb-menu-wrap">
+            <button type="button" class="tb-profile-btn ${this.state.openMenu === 'profile' ? 'is-active' : ''}" id="tb-profile-btn">
+              <span class="tb-profile-av" style="background:${userBg}">${esc(userInitials)}</span>
+              <span class="tb-profile-name">${esc(curUser?.name || 'Planner')}</span>
+              <span class="tb-profile-caret">▾</span>
+            </button>
+            ${this.state.openMenu === 'profile' ? `
+              <div class="tb-dropdown tb-dropdown-profile" id="tb-profile-menu">
+                <div class="tb-dd-user">
+                  <strong>${esc(curUser?.name || 'Planner')}</strong>
+                  <div class="tiny-muted">${esc(curUser?.email || '')}</div>
+                  <div style="margin-top:5px">
+                    <span class="role-badge ${isSuper ? 'role-super' : (isManager ? 'role-manager' : 'role-member')}">
+                      ${isSuper ? 'Workspace Super Admin' : (isManager ? 'Team Manager' : 'Team Member')}
+                    </span>
+                  </div>
+                </div>
+                <div class="tb-dd-sep"></div>
+                <button type="button" class="tb-dd-item" id="dd-new-ws">🏢 Create New Workspace</button>
+                ${isCloud
+                  ? `<button type="button" class="tb-dd-item" id="dd-change-pass">🔑 Change Password</button>`
+                  : `<button type="button" class="tb-dd-item" id="dd-switch-seat">⇄ Switch Preview Seat</button>`}
+                <div class="tb-dd-sep"></div>
+                <button type="button" class="tb-dd-item tb-dd-danger" id="dd-signout">${isCloud ? '↪ Sign Out' : '← Back to Homepage'}</button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+
+      topbarEl.querySelector('#tb-clear-scope')?.addEventListener('click', () => this.setActiveCampaign('ALL'));
+      topbarEl.querySelector('#tb-upload-btn')?.addEventListener('click', () => this.openUploadModal());
+      topbarEl.querySelector('#tb-alerts-btn')?.addEventListener('click', () => this.setView('today'));
+
+      topbarEl.querySelector('#tb-tools-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.state.openMenu = this.state.openMenu === 'tools' ? null : 'tools';
+        this.renderTopbar();
+      });
+      topbarEl.querySelector('#tb-profile-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        this.state.openMenu = this.state.openMenu === 'profile' ? null : 'profile';
+        this.renderTopbar();
+      });
+
+      topbarEl.querySelector('#dd-sample-xlsx')?.addEventListener('click', () => {
+        this.state.openMenu = null;
+        this.renderTopbar();
         global.MediaExcelParser.downloadSampleMatrixExcel();
         this.toast('Downloaded sample Excel matrix flowchart!');
       });
-
-      sidebarEl.querySelector('#sb-backup')?.addEventListener('click', () => {
-        const data = store.exportJSON();
-        const blob = new Blob([data], { type: 'application/json' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = `MediaPulse_Backup_${todayISO()}.json`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1500);
-        this.toast('Workspace backup downloaded');
+      topbarEl.querySelector('#dd-backup-json')?.addEventListener('click', () => {
+        this.state.openMenu = null;
+        this.renderTopbar();
+        this.triggerBackupExport();
       });
-
-      const restoreInput = sidebarEl.querySelector('#json-restore-input');
-      sidebarEl.querySelector('#sb-restore')?.addEventListener('click', () => restoreInput.click());
-      restoreInput?.addEventListener('change', async (e) => {
-        const f = e.target.files?.[0];
-        if (!f) return;
-        try {
-          const text = await f.text();
-          store.importJSON(text);
-          this.state.activeCampaignId = 'ALL';
-          this.toast('Workspace restored from backup!');
-        } catch (err) {
-          alert('Restore failed: ' + err.message);
-        }
+      topbarEl.querySelector('#dd-restore-json')?.addEventListener('click', () => {
+        this.state.openMenu = null;
+        this.renderTopbar();
+        this.triggerRestoreInput();
       });
-
-      sidebarEl.querySelector('#sb-reset')?.addEventListener('click', () => {
+      topbarEl.querySelector('#dd-reset-demo')?.addEventListener('click', () => {
+        this.state.openMenu = null;
+        this.renderTopbar();
         if (!confirm('Reset workspace back to the sample agency demo campaigns?')) return;
         store.resetDemoData();
         this.state.activeCampaignId = 'ALL';
         this.toast('Workspace reset to demo data');
       });
+      topbarEl.querySelector('#dd-new-ws')?.addEventListener('click', () => {
+        this.state.openMenu = null;
+        this.renderTopbar();
+        if (global.MediaCloud) global.MediaCloud.openCreateWorkspaceModal(this);
+      });
+      topbarEl.querySelector('#dd-change-pass')?.addEventListener('click', () => {
+        this.state.openMenu = null;
+        this.renderTopbar();
+        if (global.MediaCloud) global.MediaCloud.showResetPasswordModal(this, false);
+      });
+      topbarEl.querySelector('#dd-switch-seat')?.addEventListener('click', () => {
+        this.state.openMenu = null;
+        this.renderTopbar();
+        if (global.MediaCloud) global.MediaCloud.openSeatSwitcherModal(this);
+      });
+      topbarEl.querySelector('#dd-signout')?.addEventListener('click', () => {
+        this.state.openMenu = null;
+        this.renderTopbar();
+        if (global.MediaCloud) {
+          if (isCloud) global.MediaCloud.signOut(this);
+          else global.MediaCloud.exitInteractiveDemo(this);
+        }
+      });
     }
 
     render() {
+      this.renderWorkspaceRail();
       this.renderSidebar();
+      this.renderTopbar();
       const main = document.getElementById('main-content');
+      if (!main) return;
       if (this.state.view === 'today') global.MediaViews.renderToday(main, this);
       else if (this.state.view === 'dashboard') global.MediaViews.renderDashboard(main, this);
       else if (this.state.view === 'flowchart') global.MediaViews.renderFlowchart(main, this);
@@ -14382,6 +15622,8 @@ window.MEDIAPULSE_CONFIG = {
       else if (this.state.view === 'team') global.MediaViews.renderTeam(main, this);
     }
   }
+
+  global.MediaUIColors = { colorForString, initialsFor, brandCubeSVG };
 
   document.addEventListener('DOMContentLoaded', () => {
     global.app = new MediaPulseApp();
