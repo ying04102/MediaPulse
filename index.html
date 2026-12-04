@@ -622,8 +622,8 @@ html, body {
 .fc-sticky-cols {
   position: sticky;
   left: 0;
-  z-index: 4;
-  width: 746px;
+  z-index: 7;
+  width: var(--fc-sticky-total, 768px);
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -633,11 +633,11 @@ html, body {
 
 .fc-col-chk { width: 32px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 .fc-col-chk input[type="checkbox"] { cursor: pointer; accent-color: var(--accent); width: 14px; height: 14px; }
-.fc-col-name { width: 228px; padding: 0 10px 0 4px; min-width: 0; }
-.fc-col-ver { width: 148px; padding: 0 8px; min-width: 0; display: flex; align-items: center; }
-.fc-col-kpi { width: 76px; padding: 0 6px; text-align: center; }
-.fc-col-budget { width: 104px; padding: 0 8px; text-align: right; font-size: 12px; }
-.fc-col-status { width: 130px; padding: 0 6px; display: flex; justify-content: center; }
+.fc-col-name { width: var(--fc-w-name, 244px); padding: 0 10px 0 4px; min-width: 0; flex-shrink: 0; }
+.fc-col-ver { width: var(--fc-w-ver, 148px); padding: 0 8px; min-width: 0; display: flex; align-items: center; flex-shrink: 0; }
+.fc-col-kpi { width: var(--fc-w-kpi, 78px); padding: 0 6px; text-align: center; flex-shrink: 0; }
+.fc-col-budget { width: var(--fc-w-budget, 108px); padding: 0 8px; text-align: right; font-size: 12px; flex-shrink: 0; }
+.fc-col-status { width: var(--fc-w-status, 130px); padding: 0 6px; display: flex; justify-content: center; flex-shrink: 0; }
 .fc-col-act { width: 28px; display: flex; justify-content: center; flex-shrink: 0; }
 
 .creative-ver-pill {
@@ -677,7 +677,7 @@ html, body {
   display: flex;
   position: sticky;
   top: 0;
-  z-index: 8;
+  z-index: 10;
   background: #F8FAFC;
   border-bottom: 1px solid var(--border-strong);
 }
@@ -688,7 +688,7 @@ html, body {
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: #475569;
-  z-index: 10;
+  z-index: 12;
 }
 
 .fc-super-row, .fc-sub-row { display: flex; }
@@ -733,12 +733,13 @@ html, body {
   align-items: center;
 }
 .fc-group-label {
-  width: 452px;
+  width: var(--fc-group-label-w, 470px);
   padding: 8px 10px 8px 4px;
   display: flex;
   align-items: center;
   gap: 8px;
   min-width: 0;
+  flex-shrink: 0;
   font-weight: 700;
   font-size: 12.5px;
   line-height: 1.35;
@@ -903,8 +904,8 @@ html, body {
   top: 0;
   bottom: 0;
   width: 2px;
-  background: #EF4444;
-  z-index: 5;
+  background: #F43F5E;
+  z-index: 4;
   pointer-events: none;
 }
 .fc-today-pill {
@@ -912,7 +913,7 @@ html, body {
   top: 4px;
   display: inline-block;
   transform: translateX(-50%);
-  background: #EF4444;
+  background: #F43F5E;
   color: #fff;
   font-size: 9.5px;
   font-weight: 800;
@@ -929,9 +930,9 @@ html, body {
   border-top: 2px solid var(--border-strong);
   position: sticky;
   bottom: 0;
-  z-index: 6;
+  z-index: 9;
 }
-.fc-foot-sticky { background: #F8FAFC; }
+.fc-foot-sticky { background: #F8FAFC; z-index: 11; }
 .fc-foot-track { display: flex; align-items: center; }
 .fc-foot-cell { text-align: center; font-size: 11.5px; font-weight: 700; color: #475569; border-right: 1px solid #E2E8F0; flex-shrink: 0; }
 
@@ -3692,6 +3693,154 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   .kanban-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ==========================================================================
+   CRISP VECTOR SVG ICONS, RESIZABLE COLUMNS & SIDEBAR CAMPAIGN SEARCH
+   ========================================================================== */
+.mp-ico {
+  display: inline-block;
+  vertical-align: -2px;
+  flex-shrink: 0;
+}
+.btn .mp-ico, .tb-dd-item .mp-ico, .seg-btn .mp-ico, .toggle-chip .mp-ico, .pill-soft .mp-ico, .lp-eyebrow .mp-ico, .lp-tab .mp-ico, .lp-trust-strip .mp-ico {
+  vertical-align: middle;
+}
+.btn, .tb-dd-item, .seg-btn, .toggle-chip, .pill-soft, .lp-eyebrow, .lp-tab, .lp-trust-strip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-block { justify-content: center; }
+.tb-dd-item { display: flex; justify-content: flex-start; gap: 9px; }
+
+.meta-ico-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #F1F4F9;
+  color: #64748B;
+  flex-shrink: 0;
+  transition: background 0.14s, color 0.14s;
+}
+.meta-ico-badge.is-target {
+  background: #FFF1F2;
+  color: #F43F5E;
+}
+.meta-ico-badge:hover {
+  background: #FFE4E6;
+  color: #E11D48;
+}
+.meta-ico-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #64748B;
+}
+.empty-icon-svg {
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 12px;
+  border-radius: 18px;
+  background: #FFF1F2;
+  color: #F43F5E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lp-feat-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #FFF1F2;
+  color: #F43F5E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+/* Sidebar Campaign Search Input */
+.sb-camp-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 4px 8px;
+}
+.sb-camp-search-wrap .mp-ico {
+  position: absolute;
+  left: 9px;
+  color: #9CA3AF;
+  pointer-events: none;
+}
+.sb-camp-search {
+  width: 100%;
+  padding: 6px 10px 6px 28px;
+  border-radius: 9px;
+  border: 1px solid #E5E8F0;
+  background: #F7F8FA;
+  color: #111827;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.14s, background 0.14s;
+}
+.sb-camp-search:focus {
+  border-color: #FDA4AF;
+  background: #FFFFFF;
+}
+.sb-camp-search::placeholder { color: #9CA3AF; }
+
+/* Search Input with Leading SVG Icon (Toolbars) */
+.search-input-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.search-input-wrap .mp-ico {
+  position: absolute;
+  left: 10px;
+  color: #9CA3AF;
+  pointer-events: none;
+}
+.search-with-ico {
+  padding-left: 30px !important;
+}
+
+/* Draggable Column Resize Handles (Flowchart + Data Tables) */
+.fc-resizable-hd {
+  position: relative;
+  user-select: none;
+}
+.col-resize-handle {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: -3px;
+  width: 7px;
+  cursor: col-resize;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.col-resize-handle::after {
+  content: '';
+  width: 2px;
+  height: 100%;
+  border-radius: 2px;
+  background: transparent;
+  transition: background 0.14s;
+}
+.col-resize-handle:hover::after,
+.col-resize-handle.is-resizing::after {
+  background: #F43F5E;
+}
+.fc-head-sticky .fc-resizable-hd:hover .col-resize-handle::after,
+.data-table thead th:hover .col-resize-handle::after {
+  background: rgba(244, 63, 94, 0.45);
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -3714,6 +3863,139 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <!-- js/icons.js -->
+  <script>
+/**
+ * MediaPulse — Crisp Vector SVG Icon Library (Zero Emojis) & Table Column Resize Helper
+ */
+(function (global) {
+  const PATHS = {
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>',
+    print: '<polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+    download: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>',
+    upload: '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>',
+    calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>',
+    zap: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
+    trash: '<polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',
+    edit: '<path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>',
+    key: '<path d="m21 2-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0 3 3L22 7l-3-3m-3.5 3.5L19 4"/>',
+    building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    lock: '<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+    eye: '<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+    bell: '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+    save: '<path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/>',
+    folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+    briefcase: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    rotate: '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+    refresh: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>',
+    check: '<polyline points="20 6 9 17 4 12"/>',
+    checkCircle: '<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>',
+    clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+    snooze: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
+    search: '<circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>',
+    filter: '<polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>',
+    layers: '<polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/>',
+    chart: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>',
+    tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/>',
+    mail: '<path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/>',
+    shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+    rocket: '<path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/>',
+    play: '<polygon points="5 3 19 12 5 21 5 3"/>',
+    file: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/>',
+    fileText: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>',
+    logOut: '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+    alert: '<path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>',
+    list: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+    kanban: '<rect x="3" y="3" width="5" height="18" rx="1"/><rect x="10" y="3" width="5" height="12" rx="1"/><rect x="17" y="3" width="4" height="15" rx="1"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/>',
+    flowchart: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h6M10 18h7"/>',
+    cloud: '<path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>',
+    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>',
+    pin: '<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
+    radio: '<circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/>',
+    switch: '<polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+    activity: '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>',
+    sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
+    arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
+    arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
+    plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'
+  };
+
+  function icon(name, size, extraClass) {
+    const p = PATHS[name] || PATHS.file;
+    const sz = size || 14;
+    const cls = extraClass ? `mp-ico ${extraClass}` : 'mp-ico';
+    return `<svg class="${cls}" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  }
+
+  /**
+   * Attach smooth drag-to-resize column handles to any standard HTML data table.
+   * Persists custom widths in localStorage under `storageKey`. Double-click resets.
+   */
+  function attachTableColumnResize(tableEl, storageKey) {
+    if (!tableEl) return;
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_e) { saved = {}; }
+
+    const ths = Array.from(tableEl.querySelectorAll('thead th'));
+    ths.forEach((th, idx) => {
+      const colKey = th.dataset.colKey || `col_${idx}`;
+      if (saved[colKey]) {
+        th.style.width = saved[colKey] + 'px';
+        th.style.minWidth = saved[colKey] + 'px';
+      }
+      if (th.classList.contains('no-resize') || idx === ths.length - 1) return;
+      if (th.querySelector('.col-resize-handle')) return;
+
+      th.style.position = 'relative';
+      const handle = document.createElement('span');
+      handle.className = 'col-resize-handle';
+      handle.title = 'Drag to resize column (double-click to reset)';
+      th.appendChild(handle);
+
+      handle.addEventListener('click', (e) => e.stopPropagation());
+      handle.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        th.style.width = '';
+        th.style.minWidth = '';
+        delete saved[colKey];
+        try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_e) {}
+      });
+
+      handle.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const startX = e.clientX;
+        const startW = th.getBoundingClientRect().width;
+        handle.classList.add('is-resizing');
+        document.body.style.cursor = 'col-resize';
+
+        const onMove = (mv) => {
+          const nextW = Math.max(58, Math.min(620, Math.round(startW + (mv.clientX - startX))));
+          th.style.width = nextW + 'px';
+          th.style.minWidth = nextW + 'px';
+          saved[colKey] = nextW;
+        };
+        const onUp = () => {
+          handle.classList.remove('is-resizing');
+          document.body.style.cursor = '';
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_e) {}
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
+    });
+  }
+
+  global.MediaIcons = { icon, attachTableColumnResize };
+})(window);
+
+  </script>
   <!-- js/config.js -->
   <script>
 /**
@@ -3738,6 +4020,19 @@ window.MEDIAPULSE_CONFIG = {
  */
 (function (global) {
   const STORAGE_KEY = 'mediapulse_workspace_v1';
+
+  const CAMPAIGN_STATUSES = [
+    { id: 'Planning',  label: 'Planning',  color: '#64748B', bg: '#F1F5F9', border: '#CBD5E1' },
+    { id: 'Approved',  label: 'Approved',  color: '#2563EB', bg: '#DBEAFE', border: '#93C5FD' },
+    { id: 'Active',    label: 'Active',    color: '#059669', bg: '#D1FAE5', border: '#6EE7B7' },
+    { id: 'On Hold',   label: 'On Hold',   color: '#D97706', bg: '#FEF3C7', border: '#FCD34D' },
+    { id: 'Completed', label: 'Completed', color: '#0F766E', bg: '#CCFBF1', border: '#5EEAD4' },
+    { id: 'Archived',  label: 'Archived',  color: '#94A3B8', bg: '#F8FAFC', border: '#E2E8F0' }
+  ];
+
+  function getCampaignStatusMeta(id) {
+    return CAMPAIGN_STATUSES.find(s => s.id === id) || CAMPAIGN_STATUSES[2];
+  }
 
   const PLACEMENT_STATUSES = [
     { id: 'Planned',        label: 'Planned',        color: '#64748B', bg: '#F1F5F9', border: '#CBD5E1', step: 1 },
@@ -5531,6 +5826,7 @@ window.MEDIAPULSE_CONFIG = {
         startDate: camp.startDate || todayISO(),
         endDate: camp.endDate || addDaysStr(todayISO(), 30),
         owner: camp.owner || curUser.name,
+        status: camp.status || 'Active',
         notes: camp.notes || '',
         updatedByName: curUser.name,
         createdAt: todayISO(),
@@ -5547,13 +5843,18 @@ window.MEDIAPULSE_CONFIG = {
       const idx = this.state.campaigns.findIndex(c => c.id === id && c.teamId === tid);
       if (idx === -1) return null;
       const curUser = this.getCurrentUser();
+      const prevStatus = this.state.campaigns[idx].status || 'Active';
       this.state.campaigns[idx] = {
         ...this.state.campaigns[idx],
         ...patch,
         updatedByName: curUser.name,
         updatedAt: new Date().toISOString()
       };
-      this.logActivity('campaign_updated', 'campaign', id, `Updated campaign "${this.state.campaigns[idx].name}"`);
+      const nextStatus = this.state.campaigns[idx].status || 'Active';
+      const summary = patch.status && patch.status !== prevStatus
+        ? `Changed campaign "${this.state.campaigns[idx].name}" status to ${nextStatus}`
+        : `Updated campaign "${this.state.campaigns[idx].name}"`;
+      this.logActivity('campaign_updated', 'campaign', id, summary);
       this.save({ type: 'campaign_upsert', record: this.state.campaigns[idx] });
       return this.state.campaigns[idx];
     }
@@ -6563,6 +6864,8 @@ window.MEDIAPULSE_CONFIG = {
 
   global.MediaStore = {
     store: new Store(),
+    CAMPAIGN_STATUSES,
+    getCampaignStatusMeta,
     PLACEMENT_STATUSES,
     CUTOFF_META,
     TASK_STATUSES,
@@ -6638,8 +6941,8 @@ window.MEDIAPULSE_CONFIG = {
                   <strong>Material Deadline · Standard Banner Ad [Hero Launch]</strong>
                   <span>Retail Client · OMGP · Digital · Planned</span>
                 </div>
-                <span class="lp-mock-btn">✓ Mark Materials Sent</span>
-                <span class="lp-mock-snooze">💤 1d</span>
+                <span class="lp-mock-btn">Mark Materials Sent</span>
+                <span class="lp-mock-snooze">1d</span>
               </div>
               <div class="lp-mock-alert is-indigo">
                 <span class="lp-pill" style="background:#E0F2FE;color:#0369A1">IO</span>
@@ -6647,8 +6950,8 @@ window.MEDIAPULSE_CONFIG = {
                   <strong>Booking / IO Cutoff · 15s Non-Skip In-Stream</strong>
                   <span>Retail Client · YouTube (OMGP) · Confirmed</span>
                 </div>
-                <span class="lp-mock-btn">✓ Mark IO Signed</span>
-                <span class="lp-mock-snooze">💤 1d</span>
+                <span class="lp-mock-btn">Mark IO Signed</span>
+                <span class="lp-mock-snooze">1d</span>
               </div>
               <div class="lp-mock-alert">
                 <span class="lp-pill" style="background:#FFFBEB;color:#D97706">Milestone</span>
@@ -6656,8 +6959,8 @@ window.MEDIAPULSE_CONFIG = {
                   <strong>KOL Script Approval · IG Reels Collaboration</strong>
                   <span>Beauty Client · HolidaySmart · 3PP Social</span>
                 </div>
-                <span class="lp-mock-btn">✓ Mark Done</span>
-                <span class="lp-mock-snooze">💤 1d</span>
+                <span class="lp-mock-btn">Mark Done</span>
+                <span class="lp-mock-snooze">1d</span>
               </div>
             </div>
           </div>
@@ -6686,7 +6989,7 @@ window.MEDIAPULSE_CONFIG = {
                 </div>
                 <ul>
                   <li>Sees &amp; edits all Team flowcharts, budgets &amp; cutoffs</li>
-                  <li>👁 Sees <strong>all team members' Tasks</strong> &amp; assigns to anyone</li>
+                  <li>Sees <strong>all team members' Tasks</strong> &amp; assigns to anyone</li>
                   <li>Invite / revoke seats &amp; delete campaigns</li>
                   <li>Inspect full Team Activity Audit Log</li>
                 </ul>
@@ -6698,7 +7001,7 @@ window.MEDIAPULSE_CONFIG = {
                 </div>
                 <ul>
                   <li>Collaborates freely on shared Team flowcharts &amp; plans</li>
-                  <li>🔒 Sees &amp; edits <strong>only their own Tasks</strong> (hidden from peers)</li>
+                  <li>Sees &amp; edits <strong>only their own Tasks</strong> (hidden from peers)</li>
                   <li>Personal alert Snooze (never hides from Manager)</li>
                   <li>Protected from accidental campaign deletion</li>
                 </ul>
@@ -6719,7 +7022,7 @@ window.MEDIAPULSE_CONFIG = {
           </div>
           <div class="lp-fc-grp"><span class="status-dot" style="background:#0284C7"></span> Digital · 57.9%</div>
           <div class="lp-fc-row">
-            <div><strong>OMGP</strong><div class="tiny-muted">Standard Banner Ad 🎯</div></div>
+            <div><strong>OMGP</strong><div class="tiny-muted">Standard Banner Ad</div></div>
             <div><span class="creative-ver-pill">Hero Matcha Latte</span></div>
             <div class="tabular"><strong>HK$30,918</strong><div class="tiny-muted">946.7K Imps</div></div>
             <div><span class="lp-st-pill" style="background:#DBEAFE;color:#2563EB">Confirmed</span></div>
@@ -6730,7 +7033,7 @@ window.MEDIAPULSE_CONFIG = {
           </div>
           <div class="lp-fc-grp"><span class="status-dot" style="background:#6366F1"></span> Social · 29.5%</div>
           <div class="lp-fc-row">
-            <div><strong>Meta</strong><div class="tiny-muted">Social Feed Boosting 🎯</div></div>
+            <div><strong>Meta</strong><div class="tiny-muted">Social Feed Boosting</div></div>
             <div><span class="creative-ver-pill">Hero Matcha Latte</span></div>
             <div class="tabular"><strong>HK$15,765</strong><div class="tiny-muted">500K Imps</div></div>
             <div><span class="lp-st-pill" style="background:#D1FAE5;color:#059669">Launched</span></div>
@@ -6771,7 +7074,7 @@ window.MEDIAPULSE_CONFIG = {
               <a href="#lp-how">How It Works</a>
             </nav>
             <div class="lp-nav-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="lp-nav-demo">▶ Try Demo</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="lp-nav-demo">${global.MediaIcons ? global.MediaIcons.icon('play', 13) : ''} Try Demo</button>
               <button type="button" class="btn btn-secondary btn-sm" id="lp-nav-signin">Sign In</button>
               <button type="button" class="btn btn-primary btn-sm" id="lp-nav-start">Start Free Workspace</button>
             </div>
@@ -6781,21 +7084,21 @@ window.MEDIAPULSE_CONFIG = {
         <main class="lp-main">
           <!-- Hero -->
           <section class="lp-hero">
-            <div class="lp-eyebrow">✨ Open to Every Media Planner &amp; Agency Team</div>
+            <div class="lp-eyebrow">${global.MediaIcons ? global.MediaIcons.icon('sparkles', 13) : ''} Open to Every Media Planner &amp; Agency Team</div>
             <h1 class="lp-h1">Turn Complex Excel Media Plans into Live Visual Flowcharts &amp; Daily Launch Readiness</h1>
             <p class="lp-lead">
               Built for real media planning workflows. Upload agency Excel/CSV schedules, auto-consolidate channels,
               track manual IO &amp; material cutoffs, and collaborate across isolated Workspaces &amp; Teams with private member tasks.
             </p>
             <div class="lp-hero-ctas">
-              <button type="button" class="btn btn-primary lp-cta-lg" id="lp-hero-start">🚀 Start Free Workspace</button>
-              <button type="button" class="btn btn-secondary lp-cta-lg" id="lp-hero-demo">▶ Try Interactive Demo</button>
+              <button type="button" class="btn btn-primary lp-cta-lg" id="lp-hero-start">${global.MediaIcons ? global.MediaIcons.icon('rocket', 16) : ''} Start Free Workspace</button>
+              <button type="button" class="btn btn-secondary lp-cta-lg" id="lp-hero-demo">${global.MediaIcons ? global.MediaIcons.icon('play', 15) : ''} Try Interactive Demo</button>
               <button type="button" class="btn-link lp-signin-link" id="lp-hero-signin">Already have an account? Sign In →</button>
             </div>
             <div class="lp-trust-strip">
-              <span>✓ Your own isolated Workspace (Super Admin by default)</span>
-              <span>✓ Smart ExcelJS + Revision Diff Sync</span>
-              <span>✓ Database-enforced Team &amp; Task Privacy</span>
+              <span>${global.MediaIcons ? global.MediaIcons.icon('check', 13) : ''} Your own isolated Workspace (Super Admin by default)</span>
+              <span>${global.MediaIcons ? global.MediaIcons.icon('check', 13) : ''} Smart ExcelJS + Revision Diff Sync</span>
+              <span>${global.MediaIcons ? global.MediaIcons.icon('check', 13) : ''} Database-enforced Team &amp; Task Privacy</span>
             </div>
           </section>
 
@@ -6805,9 +7108,9 @@ window.MEDIAPULSE_CONFIG = {
               <div class="lp-mock-bar">
                 <div class="lp-mock-dots"><span></span><span></span><span></span></div>
                 <div class="lp-mock-tabs">
-                  <button type="button" class="lp-tab ${activePreview === 'flowchart' ? 'active' : ''}" data-lp-tab="flowchart">▤ Visual Media Flowchart</button>
-                  <button type="button" class="lp-tab ${activePreview === 'today' ? 'active' : ''}" data-lp-tab="today">☀ Today Action Center</button>
-                  <button type="button" class="lp-tab ${activePreview === 'rbac' ? 'active' : ''}" data-lp-tab="rbac">👥 Workspace &amp; Role Permissions</button>
+                  <button type="button" class="lp-tab ${activePreview === 'flowchart' ? 'active' : ''}" data-lp-tab="flowchart">${global.MediaIcons ? global.MediaIcons.icon('flowchart', 13) : ''} Visual Media Flowchart</button>
+                  <button type="button" class="lp-tab ${activePreview === 'today' ? 'active' : ''}" data-lp-tab="today">${global.MediaIcons ? global.MediaIcons.icon('sun', 13) : ''} Today Action Center</button>
+                  <button type="button" class="lp-tab ${activePreview === 'rbac' ? 'active' : ''}" data-lp-tab="rbac">${global.MediaIcons ? global.MediaIcons.icon('users', 13) : ''} Workspace &amp; Role Permissions</button>
                 </div>
               </div>
               ${buildPreviewHTML()}
@@ -6822,32 +7125,32 @@ window.MEDIAPULSE_CONFIG = {
             </div>
             <div class="lp-feat-grid">
               <div class="lp-feat-card">
-                <div class="lp-feat-ico">📊</div>
+                <div class="lp-feat-ico">${global.MediaIcons ? global.MediaIcons.icon('chart', 22) : ''}</div>
                 <h3>Smart Agency Excel Parser &amp; Revision Sync</h3>
                 <p>Parses merged cells, multi-version creative rows, Nett / AC / CTC, KPIs &amp; Targeting — and syncs R3 → R4 revisions while preserving every status, IO #, and cutoff.</p>
               </div>
               <div class="lp-feat-card">
-                <div class="lp-feat-ico">🏷</div>
+                <div class="lp-feat-ico">${global.MediaIcons ? global.MediaIcons.icon('tag', 22) : ''}</div>
                 <h3>Consolidated Channel Intelligence</h3>
                 <p>No messy abbreviations. Automatically classifies Display/Video → <strong>Digital</strong>, Meta/Own Social → <strong>Social</strong>, KOL/Publisher Social → <strong>3PP Social</strong>, Newspaper/Magazine → <strong>Print</strong>, and Outdoor/MTR → <strong>OOH</strong>.</p>
               </div>
               <div class="lp-feat-card">
-                <div class="lp-feat-ico">☀</div>
+                <div class="lp-feat-ico">${global.MediaIcons ? global.MediaIcons.icon('sun', 22) : ''}</div>
                 <h3>Zero-Noise Morning Briefing</h3>
                 <p>Set optional Booking/IO, Material, Trafficking, or custom milestones via mini-calendar (individually or in bulk). Working-day lookahead alerts clear in 1 click.</p>
               </div>
               <div class="lp-feat-card">
-                <div class="lp-feat-ico">🏢</div>
+                <div class="lp-feat-ico">${global.MediaIcons ? global.MediaIcons.icon('building', 22) : ''}</div>
                 <h3>Self-Serve Workspaces &amp; Strict Isolation</h3>
                 <p>Any planner who creates a Workspace becomes its <strong>Workspace Super Admin</strong> automatically — create Teams, set seat caps, and keep competing clients strictly isolated.</p>
               </div>
               <div class="lp-feat-card">
-                <div class="lp-feat-ico">🔒</div>
+                <div class="lp-feat-ico">${global.MediaIcons ? global.MediaIcons.icon('lock', 22) : ''}</div>
                 <h3>Private Member Tasks, Full Manager View</h3>
                 <p>Both Managers and Members collaborate freely on shared Team flowcharts and statuses, while personal tasks stay strictly private to each planner and their Team Manager.</p>
               </div>
               <div class="lp-feat-card">
-                <div class="lp-feat-ico">📜</div>
+                <div class="lp-feat-ico">${global.MediaIcons ? global.MediaIcons.icon('activity', 22) : ''}</div>
                 <h3>Personal Snooze &amp; Activity Audit Log</h3>
                 <p>Snoozing an alert on Today only hides it for you — never for your Manager. Full Team Activity Log records every plan upload, status update, and seat change.</p>
               </div>
@@ -6877,7 +7180,7 @@ window.MEDIAPULSE_CONFIG = {
               </div>
             </div>
             <div style="text-align:center;margin-top:28px">
-              <button type="button" class="btn btn-primary lp-cta-lg" id="lp-foot-start">🚀 Create Your Free Workspace</button>
+              <button type="button" class="btn btn-primary lp-cta-lg" id="lp-foot-start">${global.MediaIcons ? global.MediaIcons.icon('rocket', 16) : ''} Create Your Free Workspace</button>
             </div>
           </section>
         </main>
@@ -7113,9 +7416,9 @@ window.MEDIAPULSE_CONFIG = {
         document.body.appendChild(b);
       }
       b.innerHTML = `
-        <span>✨ <strong>Interactive Demo Mode</strong> — Explore sample Workspaces, Teams, Flowchart &amp; Role Permissions locally.</span>
+        <span>${global.MediaIcons ? global.MediaIcons.icon('sparkles', 14) : ''} <strong>Interactive Demo Mode</strong> — Explore sample Workspaces, Teams, Flowchart &amp; Role Permissions locally.</span>
         <div class="demo-banner-actions">
-          <button type="button" class="btn btn-xs btn-primary" id="demo-go-signup">🚀 Start Free Workspace</button>
+          <button type="button" class="btn btn-xs btn-primary" id="demo-go-signup">${global.MediaIcons ? global.MediaIcons.icon('rocket', 13) : ''} Start Free Workspace</button>
           <button type="button" class="btn btn-xs btn-secondary" id="demo-go-signin">Sign In</button>
           <button type="button" class="btn-link" id="demo-back-home" style="color:#E2E8F0;font-size:12px">← Homepage</button>
         </div>
@@ -7134,7 +7437,7 @@ window.MEDIAPULSE_CONFIG = {
         id: r.id, teamId: r.team_id, client: r.client, brand: r.brand, name: r.name,
         msNumber: r.ms_number, planVersion: r.plan_version, market: r.market, currency: r.currency,
         totalBudget: Number(r.total_budget) || 0, startDate: r.start_date, endDate: r.end_date,
-        owner: r.owner, notes: r.notes, revisions: r.revisions || [],
+        owner: r.owner, status: r.status || 'Active', notes: r.notes, revisions: r.revisions || [],
         updatedByName: r.updated_by_name || '', createdAt: r.created_at, updatedAt: r.updated_at
       };
     }
@@ -7145,6 +7448,7 @@ window.MEDIAPULSE_CONFIG = {
         ms_number: c.msNumber || '', plan_version: c.planVersion || '', market: c.market || 'HK / APAC',
         currency: c.currency || 'HKD', total_budget: Number(c.totalBudget) || 0,
         start_date: c.startDate || '', end_date: c.endDate || '', owner: c.owner || '',
+        status: c.status || 'Active',
         notes: c.notes || '', revisions: c.revisions || [],
         updated_by: this.session?.user?.id || null, updated_by_name: c.updatedByName || '',
         updated_at: new Date().toISOString()
@@ -7487,9 +7791,9 @@ window.MEDIAPULSE_CONFIG = {
                 <button type="submit" class="btn btn-primary btn-block" id="auth-submit-btn">
                   ${mode === 'signup'
                     ? 'Create Account & Continue'
-                    : (mode === 'forgot' ? '✉ Send Password Reset Link' : 'Sign In with Password')}
+                    : (mode === 'forgot' ? 'Send Password Reset Link' : 'Sign In with Password')}
                 </button>
-                ${mode === 'signin' ? `<button type="button" class="btn btn-secondary btn-block" id="auth-magic-btn">✉ Send One-Click Magic Login Link</button>` : ''}
+                ${mode === 'signin' ? `<button type="button" class="btn btn-secondary btn-block" id="auth-magic-btn">${global.MediaIcons ? global.MediaIcons.icon('mail', 14) : ''} Send One-Click Magic Login Link</button>` : ''}
                 ${mode === 'forgot' ? `<button type="button" class="btn btn-secondary btn-block" id="auth-back-signin-btn">← Back to Sign In</button>` : ''}
               </div>
             </form>
@@ -7668,7 +7972,7 @@ window.MEDIAPULSE_CONFIG = {
             <div id="rp-msg" class="auth-msg"></div>
             <div style="display:flex;flex-direction:column;gap:8px;margin-top:14px">
               <button type="submit" class="btn btn-primary btn-block" id="rp-submit-btn">
-                🔑 Save New Password
+                ${global.MediaIcons ? global.MediaIcons.icon('key', 14) : ''} Save New Password
               </button>
               <button type="button" class="btn btn-secondary btn-block" id="rp-cancel-btn">
                 ${isRecovery ? 'Skip for Now & Open Workspace' : 'Cancel'}
@@ -7721,7 +8025,7 @@ window.MEDIAPULSE_CONFIG = {
         if (error) {
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.textContent = '🔑 Save New Password';
+            submitBtn.textContent = 'Save New Password';
           }
           msgEl.style.color = '#DC2626';
           msgEl.textContent = error.message;
@@ -7801,7 +8105,7 @@ window.MEDIAPULSE_CONFIG = {
             </label>
             <div id="onb-msg" class="auth-msg"></div>
             <button type="submit" class="btn btn-primary btn-block" id="onb-submit-btn" style="margin-top:12px">
-              🚀 Create Workspace &amp; Enter MediaPulse
+              ${global.MediaIcons ? global.MediaIcons.icon('rocket', 14) : ''} Create Workspace &amp; Enter MediaPulse
             </button>
           </form>
 
@@ -7835,7 +8139,7 @@ window.MEDIAPULSE_CONFIG = {
           }, 900);
         } catch (err) {
           btn.disabled = false;
-          btn.textContent = '🚀 Create Workspace & Enter MediaPulse';
+          btn.textContent = 'Create Workspace & Enter MediaPulse';
           msg.style.color = '#DC2626';
           msg.textContent = err.message || 'Could not create workspace.';
         }
@@ -10192,7 +10496,7 @@ window.MEDIAPULSE_CONFIG = {
 
           <div class="today-row-due tabular">
             <div class="today-due-rel ${bucket === 'overdue' ? 'text-danger' : (bucket === 'today' ? 'text-warn' : 'muted')}">
-              ${isSnoozed ? `💤 Until ${formatShortDate(item.snoozeUntil)}` : esc(item.relLabel)}
+              ${isSnoozed ? `${global.MediaIcons ? global.MediaIcons.icon('snooze', 12) : ''} Until ${formatShortDate(item.snoozeUntil)}` : esc(item.relLabel)}
             </div>
             <div class="today-due-date">${formatShortDate(item.dueDate)}</div>
           </div>
@@ -10210,7 +10514,7 @@ window.MEDIAPULSE_CONFIG = {
                 ✓ ${esc(item.actionLabel)}
               </button>
               <div class="snooze-group" title="Snooze alert">
-                <button class="btn-snooze" data-snooze-key="${esc(item.key)}" data-snooze-days="1" title="Snooze until tomorrow">💤 1d</button>
+                <button class="btn-snooze" data-snooze-key="${esc(item.key)}" data-snooze-days="1" title="Snooze until tomorrow">${global.MediaIcons ? global.MediaIcons.icon('snooze', 12) : ''} 1d</button>
                 <button class="btn-snooze" data-snooze-key="${esc(item.key)}" data-snooze-days="2" title="Snooze +2 days">+2d</button>
               </div>
             `}
@@ -10250,13 +10554,13 @@ window.MEDIAPULSE_CONFIG = {
           <h1 class="view-title">${getGreeting()}, ${esc(firstName)} — Today's Action Center</h1>
           <p class="view-subtitle">
             <strong>${esc(todayFullStr)}</strong> · Team: <strong>${esc(activeTeam?.name || '')}</strong> · Scope: ${esc(scopeLabel)} ·
-            ${isManager ? '<span class="pill-soft">👁 Manager: All team tasks</span>' : '<span class="pill-soft">🔒 Member: Your own tasks + team cutoffs</span>'} ·
+            ${isManager ? `<span class="pill-soft">${global.MediaIcons ? global.MediaIcons.icon('eye', 12) : ''} Manager: All team tasks</span>` : `<span class="pill-soft">${global.MediaIcons ? global.MediaIcons.icon('lock', 12) : ''} Member: Your own tasks + team cutoffs</span>`} ·
             Through <strong>${formatShortDate(data.horizonISO)}</strong>
           </p>
         </div>
         <div class="view-actions">
-          <button class="btn btn-secondary" data-nav="flowchart">▤ Open Flowchart</button>
-          <button class="btn btn-primary" id="today-add-task">+ New Task</button>
+          <button class="btn btn-secondary btn-sm" data-nav="flowchart">${global.MediaIcons ? global.MediaIcons.icon('flowchart', 14) : ''} Open Flowchart</button>
+          <button class="btn btn-primary btn-sm" id="today-add-task">${global.MediaIcons ? global.MediaIcons.icon('plus', 14) : '+'} New Task</button>
         </div>
       </div>
 
@@ -10312,7 +10616,7 @@ window.MEDIAPULSE_CONFIG = {
           <input type="search" id="today-search" class="input-sm" placeholder="Filter client, media, placement, task..." value="${esc(opts.search)}" />
           ${data.counts.snoozed > 0 ? `
             <button class="btn btn-xs btn-secondary" id="today-toggle-snoozed-btn">
-              💤 Snoozed (${data.counts.snoozed}) ${opts.showSnoozed ? '▴' : '▾'}
+              ${global.MediaIcons ? global.MediaIcons.icon('snooze', 12) : ''} Snoozed (${data.counts.snoozed}) ${opts.showSnoozed ? '▴' : '▾'}
             </button>
           ` : ''}
         </div>
@@ -10321,7 +10625,7 @@ window.MEDIAPULSE_CONFIG = {
       <!-- Urgency Sections -->
       ${totalVisible === 0 ? `
         <div class="panel empty-state today-all-clear">
-          <div class="empty-icon">✨</div>
+          <div class="empty-icon-svg">${global.MediaIcons ? global.MediaIcons.icon('checkCircle', 34) : ''}</div>
           <h3>${data.counts.totalActive === 0 ? 'All clear — nothing urgent right now!' : 'No items match this filter'}</h3>
           <p class="muted">
             ${data.counts.totalActive === 0
@@ -10329,8 +10633,8 @@ window.MEDIAPULSE_CONFIG = {
               : 'Try switching the type filter or lookahead window above.'}
           </p>
           <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
-            <button class="btn btn-primary" data-nav="flowchart">▤ Set Cutoffs on Flowchart</button>
-            <button class="btn btn-secondary" id="today-empty-task">+ Add Task</button>
+            <button class="btn btn-primary btn-sm" data-nav="flowchart">${global.MediaIcons ? global.MediaIcons.icon('flowchart', 14) : ''} Set Cutoffs on Flowchart</button>
+            <button class="btn btn-secondary btn-sm" id="today-empty-task">${global.MediaIcons ? global.MediaIcons.icon('plus', 14) : '+'} Add Task</button>
           </div>
         </div>
       ` : `
@@ -10345,7 +10649,7 @@ window.MEDIAPULSE_CONFIG = {
           <div class="today-bucket-head">
             <div class="today-bucket-title">
               <span class="today-bucket-dot"></span>
-              <h2>💤 Snoozed Alerts</h2>
+              <h2>${global.MediaIcons ? global.MediaIcons.icon('snooze', 14) : ''} Snoozed Alerts</h2>
               <span class="today-bucket-count tabular">${snoozedList.length}</span>
             </div>
             <span class="muted" style="font-size:12px">Auto-wakes on the snooze date — or click Wake Up anytime</span>
@@ -10534,10 +10838,10 @@ window.MEDIAPULSE_CONFIG = {
         </div>
         <div class="view-actions">
           <button class="btn btn-secondary btn-sm" data-action="export-excel">
-            <span class="ico">⬇</span> Export Excel
+            ${global.MediaIcons ? global.MediaIcons.icon('download', 14) : ''} <span>Export Excel</span>
           </button>
           <button class="btn btn-primary btn-sm" data-nav="flowchart">
-            <span>Open Flowchart →</span>
+            <span>Open Flowchart</span> ${global.MediaIcons ? global.MediaIcons.icon('arrowRight', 14) : ''}
           </button>
         </div>
       </div>
@@ -10545,7 +10849,7 @@ window.MEDIAPULSE_CONFIG = {
       <!-- Compact Today Readiness Strip -->
       <div class="dash-today-strip ${dailyAlerts.counts.overdue ? 'has-overdue' : (dailyAlerts.counts.today ? 'has-today' : 'is-clear')}">
         <div class="dash-today-left">
-          <span class="dash-today-ico">☀</span>
+          <span class="dash-today-ico">${global.MediaIcons ? global.MediaIcons.icon('sun', 16) : ''}</span>
           <div>
             <strong>Today's Readiness Briefing:</strong>
             ${dailyAlerts.counts.totalActive === 0
@@ -10820,6 +11124,279 @@ window.MEDIAPULSE_CONFIG = {
 })(window);
 
   </script>
+  <!-- js/views/campaigns.js -->
+  <script>
+/**
+ * MediaPulse — Campaigns Portfolio & Status Manager View
+ * Dedicated tab to search campaigns, track lifecycle statuses (Planning / Approved / Active / On Hold / Completed / Archived),
+ * inspect live placement progress, and update statuses in 1 click.
+ */
+(function (global) {
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderCampaigns(container, app) {
+    const {
+      store, CAMPAIGN_STATUSES, getCampaignStatusMeta,
+      formatCurrency, formatShortDate
+    } = global.MediaStore;
+    const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+
+    const opts = app.state.campaignFilters || { status: 'ALL', client: 'ALL', search: '' };
+    app.state.campaignFilters = opts;
+
+    const allCampaigns = store.getCampaigns();
+    const isManager = store.isCurrentManager();
+    const clients = Array.from(new Set(allCampaigns.map(c => (c.client || 'Unassigned Client').trim()))).sort();
+
+    // Status counts across team
+    const statusCounts = { ALL: allCampaigns.length };
+    CAMPAIGN_STATUSES.forEach(s => { statusCounts[s.id] = 0; });
+    allCampaigns.forEach(c => {
+      const st = c.status || 'Active';
+      statusCounts[st] = (statusCounts[st] || 0) + 1;
+    });
+
+    const q = (opts.search || '').trim().toLowerCase();
+    const filtered = allCampaigns.filter(c => {
+      const st = c.status || 'Active';
+      if (opts.status !== 'ALL' && st !== opts.status) return false;
+      if (opts.client !== 'ALL' && (c.client || 'Unassigned Client').trim() !== opts.client) return false;
+      if (q) {
+        const hay = `${c.client} ${c.name} ${c.brand} ${c.msNumber} ${c.planVersion} ${c.owner} ${st}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    container.innerHTML = `
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Campaigns &amp; Status Manager</h1>
+          <p class="view-subtitle">
+            Manage campaign lifecycle stages across ${allCampaigns.length} campaign${allCampaigns.length === 1 ? '' : 's'} ·
+            ${statusCounts.Active || 0} active · ${statusCounts.Planning || 0} planning · ${statusCounts.Completed || 0} completed
+          </p>
+        </div>
+        <div class="view-actions">
+          <button class="btn btn-primary btn-sm" id="camp-view-new-btn">
+            ${ico('plus', 14)} <span>New Campaign</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Campaign Status Filter Chips -->
+      <div class="status-chip-bar">
+        <button class="filter-chip ${opts.status === 'ALL' ? 'active' : ''}" data-camp-status-chip="ALL">
+          All <span class="chip-count">${statusCounts.ALL}</span>
+        </button>
+        ${CAMPAIGN_STATUSES.map(s => `
+          <button class="filter-chip ${opts.status === s.id ? 'active' : ''}" data-camp-status-chip="${esc(s.id)}">
+            <span class="status-dot" style="background:${s.color}"></span>
+            ${esc(s.label)}
+            <span class="chip-count">${statusCounts[s.id] || 0}</span>
+          </button>
+        `).join('')}
+      </div>
+
+      <!-- Search & Client Filter Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-input-wrap">
+            ${ico('search', 14)}
+            <input type="search" id="camp-search" class="input-sm search-with-ico" style="min-width:260px" placeholder="Search campaign, client, brand, MS#, lead..." value="${esc(opts.search)}" />
+          </div>
+          <select id="camp-client-filter" class="input-sm">
+            <option value="ALL">All Clients</option>
+            ${clients.map(cl => `<option value="${esc(cl)}" ${opts.client === cl ? 'selected' : ''}>${esc(cl)}</option>`).join('')}
+          </select>
+          ${(opts.status !== 'ALL' || opts.client !== 'ALL' || opts.search) ? `
+            <button type="button" class="btn-link" id="camp-clear-filters">Reset filters</button>
+          ` : ''}
+        </div>
+        <div class="toolbar-right">
+          <span class="tiny-muted">Tip: Drag column borders to resize width</span>
+        </div>
+      </div>
+
+      ${filtered.length === 0 ? `
+        <div class="panel empty-state">
+          <div class="empty-icon-svg">${ico('briefcase', 34)}</div>
+          <h3>No campaigns match your filters</h3>
+          <p class="muted">Create a new campaign or upload an Excel media schedule from the Top Bar.</p>
+          <div style="margin-top:14px">
+            <button class="btn btn-primary btn-sm" id="camp-empty-new">${ico('plus', 14)} New Campaign</button>
+          </div>
+        </div>
+      ` : `
+        <div class="panel table-panel">
+          <div class="table-scroll">
+            <table class="data-table" id="campaigns-data-table">
+              <thead>
+                <tr>
+                  <th data-col-key="client">Client &amp; Campaign</th>
+                  <th data-col-key="status">Campaign Status</th>
+                  <th data-col-key="flight">Flight Period</th>
+                  <th data-col-key="progress">Placements Live</th>
+                  <th data-col-key="cost" class="num">Total Cost (CTC)</th>
+                  <th data-col-key="tasks">Open Tasks</th>
+                  <th data-col-key="owner">Lead</th>
+                  <th class="no-resize" style="width:110px"></th>
+                </tr>
+              </thead>
+              <tbody>
+                ${filtered.map(c => {
+                  const st = getCampaignStatusMeta(c.status || 'Active');
+                  const pls = store.getPlacements(c.id);
+                  const liveCount = pls.filter(p => p.status === 'Launched' || p.status === 'Completed').length;
+                  const pct = pls.length ? Math.round((liveCount / pls.length) * 100) : 0;
+                  const totalCtc = pls.reduce((s, p) => s + (Number(p.clientCost ?? p.budget) || 0), 0) || Number(c.totalBudget || 0);
+                  const totalNett = pls.reduce((s, p) => s + (Number(p.mediaCostNett ?? p.budget) || 0), 0);
+                  const openTasks = store.getTasks(c.id).filter(t => t.status !== 'Done').length;
+                  const cur = c.currency || 'HKD';
+                  const isArchived = (c.status || 'Active') === 'Archived';
+
+                  return `
+                    <tr class="${isArchived ? 'row-muted' : ''}">
+                      <td>
+                        <a href="#" class="row-title-link" data-open-camp-fc="${esc(c.id)}" onclick="event.preventDefault()">
+                          ${esc(c.name)}
+                        </a>
+                        <div class="tiny-muted">
+                          <strong>${esc(c.client || 'Unassigned Client')}</strong>
+                          ${c.brand ? ` · ${esc(c.brand)}` : ''}
+                          ${c.msNumber ? ` · ${esc(c.msNumber)}` : ''}
+                          ${c.planVersion ? ` <span class="pill-tiny" style="background:#F1F5F9;color:#475569">${esc(c.planVersion)}</span>` : ''}
+                        </div>
+                      </td>
+                      <td>
+                        <select class="status-select-pill" data-camp-status-sel="${esc(c.id)}" style="color:${st.color};background:${st.bg};border-color:${st.border}">
+                          ${CAMPAIGN_STATUSES.map(opt => `<option value="${esc(opt.id)}" ${(c.status || 'Active') === opt.id ? 'selected' : ''}>${esc(opt.label)}</option>`).join('')}
+                        </select>
+                      </td>
+                      <td class="tabular" style="white-space:nowrap">
+                        ${formatShortDate(c.startDate)} – ${formatShortDate(c.endDate)}
+                      </td>
+                      <td>
+                        <div style="display:flex;align-items:center;gap:8px;min-width:120px">
+                          <div class="progress-track" style="flex:1;margin:0"><div class="progress-fill" style="width:${pct}%;background:${pct === 100 ? '#059669' : '#F43F5E'}"></div></div>
+                          <span class="tabular tiny-muted" style="margin:0;white-space:nowrap">${liveCount}/${pls.length}</span>
+                        </div>
+                      </td>
+                      <td class="num tabular">
+                        <strong>${formatCurrency(totalCtc, cur)}</strong>
+                        ${totalNett > 0 && Math.abs(totalCtc - totalNett) > 1 ? `<div class="tiny-muted">Nett ${formatCurrency(totalNett, cur)}</div>` : ''}
+                      </td>
+                      <td>
+                        <button type="button" class="task-pill-btn ${openTasks ? 'has-open' : ''}" data-open-camp-tasks="${esc(c.id)}">
+                          ${openTasks} open
+                        </button>
+                      </td>
+                      <td>${esc(c.owner || '—')}</td>
+                      <td>
+                        <div class="row-actions">
+                          <button type="button" class="icon-btn" data-open-camp-fc="${esc(c.id)}" title="Open Media Flowchart">${ico('flowchart', 14)}</button>
+                          <button type="button" class="icon-btn" data-edit-camp-row="${esc(c.id)}" title="Edit Campaign Details">${ico('edit', 14)}</button>
+                          ${isManager ? `<button type="button" class="icon-btn icon-btn-danger" data-del-camp-row="${esc(c.id)}" title="Delete Campaign">${ico('trash', 14)}</button>` : ''}
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `}
+    `;
+
+    // Bind events
+    container.querySelector('#camp-view-new-btn')?.addEventListener('click', () => app.openCampaignModal(null));
+    container.querySelector('#camp-empty-new')?.addEventListener('click', () => app.openCampaignModal(null));
+
+    container.querySelectorAll('[data-camp-status-chip]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        opts.status = btn.dataset.campStatusChip;
+        app.render();
+      });
+    });
+
+    const searchEl = container.querySelector('#camp-search');
+    if (searchEl) {
+      searchEl.addEventListener('input', (e) => {
+        opts.search = e.target.value;
+        app.render();
+        const refocused = container.querySelector('#camp-search');
+        if (refocused) { refocused.focus(); refocused.setSelectionRange(refocused.value.length, refocused.value.length); }
+      });
+    }
+
+    container.querySelector('#camp-client-filter')?.addEventListener('change', (e) => {
+      opts.client = e.target.value;
+      app.render();
+    });
+
+    container.querySelector('#camp-clear-filters')?.addEventListener('click', () => {
+      opts.status = 'ALL';
+      opts.client = 'ALL';
+      opts.search = '';
+      app.render();
+    });
+
+    container.querySelectorAll('[data-camp-status-sel]').forEach(sel => {
+      sel.addEventListener('change', (e) => {
+        const id = sel.dataset.campStatusSel;
+        const nextSt = e.target.value;
+        store.updateCampaign(id, { status: nextSt });
+        app.toast(`Campaign status updated to ${nextSt}`);
+      });
+    });
+
+    container.querySelectorAll('[data-open-camp-fc]').forEach(el => {
+      el.addEventListener('click', () => {
+        app.setActiveCampaign(el.dataset.openCampFc);
+        app.setView('flowchart');
+      });
+    });
+
+    container.querySelectorAll('[data-open-camp-tasks]').forEach(el => {
+      el.addEventListener('click', () => {
+        app.setActiveCampaign(el.dataset.openCampTasks);
+        app.setView('tasks');
+      });
+    });
+
+    container.querySelectorAll('[data-edit-camp-row]').forEach(btn => {
+      btn.addEventListener('click', () => app.openCampaignModal(btn.dataset.editCampRow));
+    });
+
+    container.querySelectorAll('[data-del-camp-row]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const camp = store.getCampaign(btn.dataset.delCampRow);
+        if (!camp) return;
+        if (!confirm(`Delete campaign "${camp.client} — ${camp.name}" and all its placements & tasks?`)) return;
+        try {
+          store.deleteCampaign(camp.id);
+          if (app.state.activeCampaignId === camp.id) app.state.activeCampaignId = 'ALL';
+          app.toast('Campaign deleted');
+        } catch (err) {
+          alert(err.message);
+        }
+      });
+    });
+
+    if (global.MediaIcons) {
+      global.MediaIcons.attachTableColumnResize(container.querySelector('#campaigns-data-table'), 'mp_colw_campaigns');
+    }
+  }
+
+  global.MediaViews = global.MediaViews || {};
+  global.MediaViews.renderCampaigns = renderCampaigns;
+})(window);
+
+  </script>
   <!-- js/views/flowchart.js -->
   <script>
 /**
@@ -11065,6 +11642,18 @@ window.MEDIAPULSE_CONFIG = {
       return activeCount;
     });
 
+    const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+    const DEFAULT_FC_WIDTHS = { name: 244, ver: 148, kpi: 78, budget: 108, status: 130 };
+    if (!opts.colWidths) {
+      let savedW = {};
+      try { savedW = JSON.parse(localStorage.getItem('mp_fc_colw') || '{}'); } catch (_e) { savedW = {}; }
+      opts.colWidths = { ...DEFAULT_FC_WIDTHS, ...savedW };
+    }
+    const cw = opts.colWidths;
+    const stickyTotal = 32 + cw.name + cw.ver + cw.kpi + cw.budget + cw.status + 28;
+    const groupLabelW = cw.name + cw.ver + cw.kpi;
+    const fcCssVars = `--fc-w-name:${cw.name}px;--fc-w-ver:${cw.ver}px;--fc-w-kpi:${cw.kpi}px;--fc-w-budget:${cw.budget}px;--fc-w-status:${cw.status}px;--fc-sticky-total:${stickyTotal}px;--fc-group-label-w:${groupLabelW}px`;
+
     container.innerHTML = `
       <div class="view-header">
         <div>
@@ -11078,9 +11667,9 @@ window.MEDIAPULSE_CONFIG = {
           </p>
         </div>
         <div class="view-actions">
-          <button class="btn btn-secondary btn-sm" data-action="print-fc" title="Print or Save as PDF">🖨 Print / PDF</button>
-          <button class="btn btn-secondary btn-sm" data-action="export-excel">⬇ Export .xlsx</button>
-          <button class="btn btn-primary btn-sm" data-action="add-placement">+ Placement</button>
+          <button class="btn btn-secondary btn-sm" data-action="print-fc" title="Print or Save as PDF">${ico('print', 14)} Print / PDF</button>
+          <button class="btn btn-secondary btn-sm" data-action="export-excel">${ico('download', 14)} Export .xlsx</button>
+          <button class="btn btn-primary btn-sm" data-action="add-placement">${ico('plus', 14)} Placement</button>
         </div>
       </div>
 
@@ -11115,7 +11704,7 @@ window.MEDIAPULSE_CONFIG = {
               </div>
 
               <button class="toggle-chip ${groupVersions ? 'active-indigo' : ''}" id="fc-toggle-mothers" title="Nest same-placement versions under a collapsible Mother Row">
-                ⊞ Mother Rows
+                ${ico('layers', 13)} Mother Rows
               </button>
               ${groupVersions && allMotherKeys.length > 0 ? `
                 <button class="btn btn-xs btn-secondary" id="fc-collapse-all" title="${allMothersCollapsed ? 'Expand all version rows' : 'Collapse all to Mother Rows'}">
@@ -11125,9 +11714,12 @@ window.MEDIAPULSE_CONFIG = {
             </div>
 
             <div class="toolbar-right">
-              <input type="search" id="fc-search" class="input-sm" style="width:190px" placeholder="Search placements..." value="${esc(opts.search)}" />
+              <div class="search-input-wrap">
+                ${ico('search', 14)}
+                <input type="search" id="fc-search" class="input-sm search-with-ico" style="width:190px" placeholder="Search placements..." value="${esc(opts.search)}" />
+              </div>
               <button type="button" class="btn btn-sm ${showFilters || activeFilterCount ? 'btn-filter-active' : 'btn-secondary'}" id="fc-toggle-filters">
-                <span>Filter &amp; Legend</span>
+                ${ico('filter', 13)} <span>Filter &amp; Legend</span>
                 ${activeFilterCount > 0 ? `<span class="filter-count-dot">${activeFilterCount}</span>` : ''}
               </button>
             </div>
@@ -11180,9 +11772,9 @@ window.MEDIAPULSE_CONFIG = {
             <option value="">Change status to...</option>
             ${PLACEMENT_STATUSES.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('')}
           </select>
-          <button class="btn btn-xs btn-secondary" id="fc-bulk-cutoffs">📅 Set Cutoffs</button>
-          <button class="btn btn-xs btn-secondary" id="fc-bulk-gen-tasks">⚡ Generate Launch Tasks</button>
-          <button class="btn btn-xs btn-danger-ghost" id="fc-bulk-delete">🗑 Delete Selected</button>
+          <button class="btn btn-xs btn-secondary" id="fc-bulk-cutoffs">${ico('calendar', 13)} Set Cutoffs</button>
+          <button class="btn btn-xs btn-secondary" id="fc-bulk-gen-tasks">${ico('zap', 13)} Generate Launch Tasks</button>
+          <button class="btn btn-xs btn-danger-ghost" id="fc-bulk-delete">${ico('trash', 13)} Delete Selected</button>
           <button class="btn-link" id="fc-bulk-clear">Clear</button>
         </div>
       ` : ''}
@@ -11190,28 +11782,28 @@ window.MEDIAPULSE_CONFIG = {
       <!-- Flowchart Canvas -->
       ${filtered.length === 0 ? `
         <div class="panel empty-state">
-          <div class="empty-icon">📊</div>
+          <div class="empty-icon-svg">${ico('flowchart', 34)}</div>
           <h3>No placements match your current view</h3>
           <p class="muted">Upload your agency Excel matrix flowchart (.xlsx) or add a placement manually to visualize your flighting schedule.</p>
           <div style="display:flex;gap:10px;justify-content:center;margin-top:16px">
-            <button class="btn btn-primary" data-action="open-upload">⬆ Upload Excel Flowchart</button>
-            <button class="btn btn-secondary" data-action="add-placement">+ Add Placement</button>
+            <button class="btn btn-primary" data-action="open-upload">${ico('upload', 14)} Upload Excel Flowchart</button>
+            <button class="btn btn-secondary" data-action="add-placement">${ico('plus', 14)} Add Placement</button>
           </div>
         </div>
       ` : `
         <div class="fc-wrapper">
           <div class="fc-scroll">
-            <div class="fc-table" style="min-width:${746 + timeline.totalWidth}px">
+            <div class="fc-table" id="fc-table-root" style="min-width:${stickyTotal + timeline.totalWidth}px;${fcCssVars}">
 
-              <!-- Sticky Header Row -->
+              <!-- Sticky Header Row (with Draggable Column Resize Handles) -->
               <div class="fc-head-row">
                 <div class="fc-sticky-cols fc-head-sticky">
                   <div class="fc-col-chk"><input type="checkbox" id="fc-select-all" ${allVisibleSelected ? 'checked' : ''} title="Select all visible items" /></div>
-                  <div class="fc-col-name">Media / Placement</div>
-                  <div class="fc-col-ver">Creative Version</div>
-                  <div class="fc-col-kpi">KPI</div>
-                  <div class="fc-col-budget">Cost & Entitlement</div>
-                  <div class="fc-col-status">Status</div>
+                  <div class="fc-col-name fc-resizable-hd">Media / Placement<span class="col-resize-handle" data-fc-resize="name" title="Drag to resize column (double-click to reset)"></span></div>
+                  <div class="fc-col-ver fc-resizable-hd">Creative Version<span class="col-resize-handle" data-fc-resize="ver" title="Drag to resize column (double-click to reset)"></span></div>
+                  <div class="fc-col-kpi fc-resizable-hd">KPI<span class="col-resize-handle" data-fc-resize="kpi" title="Drag to resize column (double-click to reset)"></span></div>
+                  <div class="fc-col-budget fc-resizable-hd">Cost &amp; Entitlement<span class="col-resize-handle" data-fc-resize="budget" title="Drag to resize column (double-click to reset)"></span></div>
+                  <div class="fc-col-status fc-resizable-hd">Status<span class="col-resize-handle" data-fc-resize="status" title="Drag to resize column (double-click to reset)"></span></div>
                   <div class="fc-col-act"></div>
                 </div>
                 <div class="fc-timeline-head" style="width:${timeline.totalWidth}px">
@@ -11234,7 +11826,7 @@ window.MEDIAPULSE_CONFIG = {
               <!-- Groups & Placement Rows -->
               <div class="fc-body" style="position:relative">
                 ${timeline.showToday ? `
-                  <div class="fc-today-line" style="left:${746 + timeline.todayOffset}px">
+                  <div class="fc-today-line" id="fc-today-line" data-today-offset="${timeline.todayOffset}" style="left:${stickyTotal + timeline.todayOffset}px">
                     <span class="fc-today-pill">Today</span>
                   </div>
                 ` : ''}
@@ -11369,8 +11961,8 @@ window.MEDIAPULSE_CONFIG = {
                               <div class="fc-child-line">
                                 <span class="fc-tree-branch">└</span>
                                 <span class="muted" style="font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.placementName)}</span>
-                                ${p.notes ? `<span title="${esc(p.notes)}">📝</span>` : ''}
-                                ${openTaskCount ? `<span class="fc-task-badge" title="${openTaskCount} open task(s)">✓ ${openTaskCount}</span>` : ''}
+                                ${p.notes ? `<span class="meta-ico-badge" title="${esc(p.notes)}">${ico('fileText', 12)}</span>` : ''}
+                                ${openTaskCount ? `<span class="fc-task-badge" title="${openTaskCount} open task(s)">${ico('check', 11)} ${openTaskCount}</span>` : ''}
                               </div>
                             ` : `
                               <div class="fc-pl-title" title="${esc(p.publisher)} — ${esc(p.placementName)}">
@@ -11378,9 +11970,9 @@ window.MEDIAPULSE_CONFIG = {
                               </div>
                               <div class="fc-pl-sub">
                                 <span class="fc-pub" title="${esc(p.placementName)}">${esc(p.placementName)}</span>
-                                ${p.targeting ? `<span title="Targeting:\n${esc(p.targeting)}">🎯</span>` : ''}
-                                ${p.notes ? `<span title="${esc(p.notes)}">📝</span>` : ''}
-                                ${openTaskCount ? `<span class="fc-task-badge" title="${openTaskCount} open task(s)">✓ ${openTaskCount}</span>` : ''}
+                                ${p.targeting ? `<span class="meta-ico-badge is-target" title="Targeting:\n${esc(p.targeting)}">${ico('target', 12)}</span>` : ''}
+                                ${p.notes ? `<span class="meta-ico-badge" title="${esc(p.notes)}">${ico('fileText', 12)}</span>` : ''}
+                                ${openTaskCount ? `<span class="fc-task-badge" title="${openTaskCount} open task(s)">${ico('check', 11)} ${openTaskCount}</span>` : ''}
                               </div>
                             `}
                           </div>
@@ -11404,7 +11996,7 @@ window.MEDIAPULSE_CONFIG = {
                             </select>
                           </div>
                           <div class="fc-col-act">
-                            <button class="icon-btn icon-btn-danger fc-del-btn" data-fc-del="${esc(p.id)}" data-fc-del-label="${esc(isChild ? p.placementName + ' — ' + childLabel : p.publisher + ' — ' + p.placementName)}" title="${isChild ? 'Delete this version' : 'Delete placement'}">🗑</button>
+                            <button class="icon-btn icon-btn-danger fc-del-btn" data-fc-del="${esc(p.id)}" data-fc-del-label="${esc(isChild ? p.placementName + ' — ' + childLabel : p.publisher + ' — ' + p.placementName)}" title="${isChild ? 'Delete this version' : 'Delete placement'}">${ico('trash', 13)}</button>
                           </div>
                         </div>
 
@@ -11477,8 +12069,8 @@ window.MEDIAPULSE_CONFIG = {
                             </div>
                             <div class="fc-pl-sub" style="padding-left:18px">
                               <span class="fc-pub" title="${esc(cl.placementName)}">${esc(cl.placementName)}</span>
-                              ${cl.sharedTargeting ? `<span class="targeting-icon-btn" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()" title="View Targeting Details:\n${esc(cl.sharedTargeting)}">🎯</span>` : (cl.hasNotes ? '<span title="Remarks on child version(s)">📝</span>' : '')}
-                              ${motherTaskCount ? `<span class="fc-task-badge" title="${motherTaskCount} open task(s) across versions">✓ ${motherTaskCount}</span>` : ''}
+                              ${cl.sharedTargeting ? `<span class="meta-ico-badge is-target targeting-icon-btn" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()" title="View Targeting Details:\n${esc(cl.sharedTargeting)}">${ico('target', 12)}</span>` : (cl.hasNotes ? `<span class="meta-ico-badge" title="Remarks on child version(s)">${ico('fileText', 12)}</span>` : '')}
+                              ${motherTaskCount ? `<span class="fc-task-badge" title="${motherTaskCount} open task(s) across versions">${ico('check', 11)} ${motherTaskCount}</span>` : ''}
                             </div>
                           </div>
                           <div class="fc-col-ver fc-mother-click" data-toggle-mother="${esc(cl.key)}">
@@ -11500,7 +12092,7 @@ window.MEDIAPULSE_CONFIG = {
                             </select>
                           </div>
                           <div class="fc-col-act">
-                            <button class="icon-btn icon-btn-danger fc-del-btn" data-fc-del-mother="${esc(childIdsAttr)}" data-fc-del-label="${esc(cl.placementName + ' (' + cl.items.length + ' versions)')}" title="Delete entire placement (all ${cl.items.length} versions)">🗑</button>
+                            <button class="icon-btn icon-btn-danger fc-del-btn" data-fc-del-mother="${esc(childIdsAttr)}" data-fc-del-label="${esc(cl.placementName + ' (' + cl.items.length + ' versions)')}" title="Delete entire placement (all ${cl.items.length} versions)">${ico('trash', 13)}</button>
                           </div>
                         </div>
 
@@ -11598,6 +12190,67 @@ window.MEDIAPULSE_CONFIG = {
       app.state.flowchart.colorBy = 'status';
       app.state.flowchart.search = '';
       app.render();
+    });
+
+    // Smooth 60fps Draggable Flowchart Column Resize Handles
+    const fcTableEl = container.querySelector('#fc-table-root');
+    const fcTodayEl = container.querySelector('#fc-today-line');
+    const COL_MIN_MAX = {
+      name: [160, 520],
+      ver: [90, 320],
+      kpi: [64, 180],
+      budget: [88, 220],
+      status: [108, 210]
+    };
+    const applyFcWidths = () => {
+      if (!fcTableEl) return;
+      const w = opts.colWidths;
+      const totalSticky = 32 + w.name + w.ver + w.kpi + w.budget + w.status + 28;
+      const grpW = w.name + w.ver + w.kpi;
+      fcTableEl.style.setProperty('--fc-w-name', `${w.name}px`);
+      fcTableEl.style.setProperty('--fc-w-ver', `${w.ver}px`);
+      fcTableEl.style.setProperty('--fc-w-kpi', `${w.kpi}px`);
+      fcTableEl.style.setProperty('--fc-w-budget', `${w.budget}px`);
+      fcTableEl.style.setProperty('--fc-w-status', `${w.status}px`);
+      fcTableEl.style.setProperty('--fc-sticky-total', `${totalSticky}px`);
+      fcTableEl.style.setProperty('--fc-group-label-w', `${grpW}px`);
+      fcTableEl.style.minWidth = `${totalSticky + timeline.totalWidth}px`;
+      if (fcTodayEl) {
+        const off = Number(fcTodayEl.dataset.todayOffset) || 0;
+        fcTodayEl.style.left = `${totalSticky + off}px`;
+      }
+    };
+    container.querySelectorAll('[data-fc-resize]').forEach(handle => {
+      const key = handle.dataset.fcResize;
+      handle.addEventListener('click', (e) => e.stopPropagation());
+      handle.addEventListener('dblclick', (e) => {
+        e.stopPropagation();
+        opts.colWidths[key] = DEFAULT_FC_WIDTHS[key];
+        applyFcWidths();
+        try { localStorage.setItem('mp_fc_colw', JSON.stringify(opts.colWidths)); } catch (_err) {}
+      });
+      handle.addEventListener('mousedown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        const startX = e.clientX;
+        const startW = opts.colWidths[key];
+        const [minW, maxW] = COL_MIN_MAX[key] || [80, 420];
+        handle.classList.add('is-resizing');
+        document.body.style.cursor = 'col-resize';
+        const onMove = (mv) => {
+          opts.colWidths[key] = Math.max(minW, Math.min(maxW, Math.round(startW + (mv.clientX - startX))));
+          applyFcWidths();
+        };
+        const onUp = () => {
+          handle.classList.remove('is-resizing');
+          document.body.style.cursor = '';
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          try { localStorage.setItem('mp_fc_colw', JSON.stringify(opts.colWidths)); } catch (_err) {}
+        };
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
     });
     container.querySelector('#fc-collapse-all')?.addEventListener('click', () => {
       if (allMothersCollapsed) collapsedMothers.clear();
@@ -11787,8 +12440,8 @@ window.MEDIAPULSE_CONFIG = {
           </p>
         </div>
         <div class="view-actions">
-          <button class="btn btn-secondary btn-sm" data-action="export-excel">⬇ Export .xlsx</button>
-          <button class="btn btn-primary btn-sm" data-action="add-placement">+ Add Placement</button>
+          <button class="btn btn-secondary btn-sm" data-action="export-excel">${global.MediaIcons ? global.MediaIcons.icon('download', 14) : ''} Export .xlsx</button>
+          <button class="btn btn-primary btn-sm" data-action="add-placement">${global.MediaIcons ? global.MediaIcons.icon('plus', 14) : '+'} Add Placement</button>
         </div>
       </div>
 
@@ -11815,7 +12468,7 @@ window.MEDIAPULSE_CONFIG = {
             ${channels.map(ch => `<option value="${esc(ch)}" ${filters.channel === ch ? 'selected' : ''}>${esc(ch)}</option>`).join('')}
           </select>
           <button class="toggle-chip ${groupVersions ? 'active-indigo' : ''}" id="pl-toggle-mothers" title="Group same-placement versions under a collapsible Mother Row">
-            ⊞ Mother Rows
+            ${global.MediaIcons ? global.MediaIcons.icon('layers', 13) : ''} Mother Rows
           </button>
           ${groupVersions && motherKeys.length > 0 ? `
             <button class="btn btn-xs btn-secondary" id="pl-collapse-all">
@@ -11834,9 +12487,9 @@ window.MEDIAPULSE_CONFIG = {
               <option value="">Change status to...</option>
               ${PLACEMENT_STATUSES.map(s => `<option value="${esc(s.id)}">${esc(s.label)}</option>`).join('')}
             </select>
-            <button class="btn btn-xs btn-secondary" id="bulk-cutoffs">📅 Set Cutoffs</button>
-            <button class="btn btn-xs btn-secondary" id="bulk-gen-tasks">⚡ Generate Launch Tasks</button>
-            <button class="btn btn-xs btn-danger-ghost" id="bulk-delete">Delete</button>
+            <button class="btn btn-xs btn-secondary" id="bulk-cutoffs">${global.MediaIcons ? global.MediaIcons.icon('calendar', 13) : ''} Set Cutoffs</button>
+            <button class="btn btn-xs btn-secondary" id="bulk-gen-tasks">${global.MediaIcons ? global.MediaIcons.icon('zap', 13) : ''} Generate Launch Tasks</button>
+            <button class="btn btn-xs btn-danger-ghost" id="bulk-delete">${global.MediaIcons ? global.MediaIcons.icon('trash', 13) : ''} Delete</button>
             <button class="btn-link" id="bulk-clear">Clear</button>
           </div>
         ` : ''}
@@ -11846,27 +12499,27 @@ window.MEDIAPULSE_CONFIG = {
       <div class="panel table-panel">
         ${filtered.length === 0 ? `
           <div class="empty-state">
-            <div class="empty-icon">📋</div>
+            <div class="empty-icon-svg">${global.MediaIcons ? global.MediaIcons.icon('list', 34) : ''}</div>
             <h3>No placements found</h3>
             <p class="muted">Try resetting your filters, adding a placement, or uploading an Excel media plan.</p>
           </div>
         ` : `
           <div class="table-scroll">
-            <table class="data-table">
+            <table class="data-table" id="placements-data-table">
               <thead>
                 <tr>
-                  <th style="width:36px"><input type="checkbox" id="pl-select-all" ${allVisibleSelected ? 'checked' : ''} /></th>
-                  <th>Channel & Media</th>
-                  <th>Placement</th>
-                  <th>Creative Version</th>
-                  <th>KPI / Rate</th>
-                  <th class="num">Entitlement</th>
-                  <th>Flight Window</th>
-                  <th class="num">Client Cost (CTC)</th>
-                  <th>Status</th>
-                  <th>IO # / Owner</th>
-                  <th>Tasks</th>
-                  <th style="width:88px"></th>
+                  <th class="no-resize" style="width:36px"><input type="checkbox" id="pl-select-all" ${allVisibleSelected ? 'checked' : ''} /></th>
+                  <th data-col-key="media">Channel &amp; Media</th>
+                  <th data-col-key="placement">Placement</th>
+                  <th data-col-key="version">Creative Version</th>
+                  <th data-col-key="kpi">KPI / Rate</th>
+                  <th data-col-key="entitlement" class="num">Entitlement</th>
+                  <th data-col-key="flight">Flight Window</th>
+                  <th data-col-key="cost" class="num">Client Cost (CTC)</th>
+                  <th data-col-key="status">Status</th>
+                  <th data-col-key="owner">IO # / Owner</th>
+                  <th data-col-key="tasks">Tasks</th>
+                  <th class="no-resize" style="width:88px"></th>
                 </tr>
               </thead>
               <tbody>
@@ -11896,14 +12549,14 @@ window.MEDIAPULSE_CONFIG = {
                             <div class="tr-child-title">
                               <span class="fc-tree-branch">└</span>
                               <a href="#" class="row-title-link muted" data-open-placement="${esc(p.id)}">${esc(p.placementName)}</a>
-                              ${p.notes ? '<span class="tiny-muted">📝</span>' : ''}
+                              ${p.notes ? `<span class="meta-ico-badge" title="Notes">${global.MediaIcons ? global.MediaIcons.icon('fileText', 12) : ''}</span>` : ''}
                             </div>
                           ` : `
                             <a href="#" class="row-title-link" data-open-placement="${esc(p.id)}">${esc(p.placementName)}</a>
-                            <div class="tiny-muted">
-                              ${p.format ? esc(p.format) : ''}
-                              ${p.targeting ? ' 🎯 Targeting' : ''}
-                              ${p.notes ? ' · 📝 Specs' : ''}
+                            <div class="tiny-muted" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                              ${p.format ? `<span>${esc(p.format)}</span>` : ''}
+                              ${p.targeting ? `<span class="meta-ico-inline">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} Targeting</span>` : ''}
+                              ${p.notes ? `<span class="meta-ico-inline">${global.MediaIcons ? global.MediaIcons.icon('fileText', 12) : ''} Specs</span>` : ''}
                             </div>
                           `}
                         </td>
@@ -11943,9 +12596,9 @@ window.MEDIAPULSE_CONFIG = {
                           </button>
                         </td>
                         <td class="row-actions">
-                          <button class="icon-btn" title="Edit / Details" data-open-placement="${esc(p.id)}">✎</button>
-                          <button class="icon-btn" title="Auto-generate launch checklist tasks" data-gen-checklist="${esc(p.id)}">⚡</button>
-                          <button class="icon-btn icon-btn-danger" title="Delete placement" data-del-placement="${esc(p.id)}">🗑</button>
+                          <button class="icon-btn" title="Edit / Details" data-open-placement="${esc(p.id)}">${global.MediaIcons ? global.MediaIcons.icon('edit', 13) : ''}</button>
+                          <button class="icon-btn" title="Auto-generate launch checklist tasks" data-gen-checklist="${esc(p.id)}">${global.MediaIcons ? global.MediaIcons.icon('zap', 13) : ''}</button>
+                          <button class="icon-btn icon-btn-danger" title="Delete placement" data-del-placement="${esc(p.id)}">${global.MediaIcons ? global.MediaIcons.icon('trash', 13) : ''}</button>
                         </td>
                       </tr>
                     `;
@@ -11976,7 +12629,7 @@ window.MEDIAPULSE_CONFIG = {
                             <strong>${esc(cl.placementName)}</strong>
                           </div>
                           <div class="tiny-muted" style="padding-left:18px">
-                            ${cl.sharedTargeting ? `<a href="#" class="btn-link" style="font-size:11px" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()">🎯 Targeting</a>` : (cl.hasNotes ? '📝 Specs' : '')}
+                            ${cl.sharedTargeting ? `<a href="#" class="btn-link meta-ico-inline" style="font-size:11px" data-open-placement="${esc(cl.items[0].id)}" onclick="event.stopPropagation()">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} Targeting</a>` : (cl.hasNotes ? `<span class="meta-ico-inline">${global.MediaIcons ? global.MediaIcons.icon('fileText', 12) : ''} Specs</span>` : '')}
                           </div>
                         </td>
                         <td class="tr-mother-toggle" data-toggle-pl-mother="${esc(cl.key)}">
@@ -12009,7 +12662,7 @@ window.MEDIAPULSE_CONFIG = {
                         </td>
                         <td class="row-actions">
                           <button class="icon-btn" data-toggle-pl-mother="${esc(cl.key)}" title="${isCollapsed ? 'Expand versions' : 'Collapse versions'}">${isCollapsed ? '▸' : '▾'}</button>
-                          <button class="icon-btn icon-btn-danger" data-del-mother="${esc(childIdsAttr)}" data-del-label="${esc(cl.placementName + ' (' + cl.items.length + ' versions)')}" title="Delete entire placement (all ${cl.items.length} versions)">🗑</button>
+                          <button class="icon-btn icon-btn-danger" data-del-mother="${esc(childIdsAttr)}" data-del-label="${esc(cl.placementName + ' (' + cl.items.length + ' versions)')}" title="Delete entire placement (all ${cl.items.length} versions)">${global.MediaIcons ? global.MediaIcons.icon('trash', 13) : ''}</button>
                         </td>
                       </tr>
                     `;
@@ -12184,6 +12837,9 @@ window.MEDIAPULSE_CONFIG = {
     container.querySelector('[data-action="open-upload"]')?.addEventListener('click', () => app.openUploadModal());
     container.querySelector('[data-action="add-placement"]')?.addEventListener('click', () => app.openPlacementModal(null));
     container.querySelector('[data-action="export-excel"]')?.addEventListener('click', () => global.MediaExcelExporter.exportCampaignWorkbook(activeCampId));
+    if (global.MediaIcons) {
+      global.MediaIcons.attachTableColumnResize(container.querySelector('#placements-data-table'), 'mp_colw_placements');
+    }
   }
 
   global.MediaViews = global.MediaViews || {};
@@ -12255,29 +12911,32 @@ window.MEDIAPULSE_CONFIG = {
           <p class="view-subtitle">
             ${openCount} open · ${overdueCount ? `<span class="text-danger-bold">${overdueCount} overdue</span> · ` : ''}${doneCount} completed ·
             ${isManager
-              ? '<span class="pill-soft">👁 Manager View: All team members\' tasks visible</span>'
-              : `<span class="pill-soft">🔒 Private Tasks: Showing only ${esc(curUser.name)}'s tasks</span>`}
+              ? `<span class="pill-soft">${global.MediaIcons ? global.MediaIcons.icon('eye', 12) : ''} Manager View: All team members' tasks visible</span>`
+              : `<span class="pill-soft">${global.MediaIcons ? global.MediaIcons.icon('lock', 12) : ''} Private Tasks: Showing only ${esc(curUser.name)}'s tasks</span>`}
           </p>
         </div>
         <div class="view-actions">
           <div class="segmented">
-            <button class="seg-btn ${opts.mode === 'kanban' ? 'active' : ''}" data-task-mode="kanban">◫ Kanban</button>
-            <button class="seg-btn ${opts.mode === 'list' ? 'active' : ''}" data-task-mode="list">☰ List</button>
+            <button class="seg-btn ${opts.mode === 'kanban' ? 'active' : ''}" data-task-mode="kanban">${global.MediaIcons ? global.MediaIcons.icon('kanban', 13) : ''} Kanban</button>
+            <button class="seg-btn ${opts.mode === 'list' ? 'active' : ''}" data-task-mode="list">${global.MediaIcons ? global.MediaIcons.icon('list', 13) : ''} List</button>
           </div>
-          <button class="btn btn-primary" data-action="add-task">+ Add Task</button>
+          <button class="btn btn-primary btn-sm" data-action="add-task">${global.MediaIcons ? global.MediaIcons.icon('plus', 14) : '+'} Add Task</button>
         </div>
       </div>
 
       <!-- Task Filters Toolbar -->
       <div class="toolbar">
         <div class="toolbar-left" style="flex-wrap:wrap">
-          <input type="search" id="tk-search" class="input-sm" style="min-width:210px" placeholder="Search tasks, placements..." value="${esc(opts.search)}" />
+          <div class="search-input-wrap">
+            ${global.MediaIcons ? global.MediaIcons.icon('search', 14) : ''}
+            <input type="search" id="tk-search" class="input-sm search-with-ico" style="min-width:210px" placeholder="Search tasks, placements..." value="${esc(opts.search)}" />
+          </div>
           <select id="tk-placement" class="input-sm" style="max-width:230px">
             <option value="ALL">All Scopes &amp; Placements</option>
-            <option value="NON_CAMPAIGN" ${opts.placementId === 'NON_CAMPAIGN' ? 'selected' : ''}>📌 Non-Campaign Tasks</option>
-            <option value="CAMPAIGN_ONLY" ${opts.placementId === 'CAMPAIGN_ONLY' ? 'selected' : ''}>📋 Whole Campaign Only</option>
-            <option value="MEDIA_ONLY" ${opts.placementId === 'MEDIA_ONLY' ? 'selected' : ''}>📡 Media-Level Only</option>
-            ${placements.map(p => `<option value="${esc(p.id)}" ${opts.placementId === p.id ? 'selected' : ''}>🎯 ${esc(p.publisher)} — ${esc(p.placementName)}</option>`).join('')}
+            <option value="NON_CAMPAIGN" ${opts.placementId === 'NON_CAMPAIGN' ? 'selected' : ''}>Non-Campaign Tasks</option>
+            <option value="CAMPAIGN_ONLY" ${opts.placementId === 'CAMPAIGN_ONLY' ? 'selected' : ''}>Whole Campaign Only</option>
+            <option value="MEDIA_ONLY" ${opts.placementId === 'MEDIA_ONLY' ? 'selected' : ''}>Media-Level Only</option>
+            ${placements.map(p => `<option value="${esc(p.id)}" ${opts.placementId === p.id ? 'selected' : ''}>${esc(p.publisher)} — ${esc(p.placementName)}</option>`).join('')}
           </select>
           <select id="tk-category" class="input-sm">
             <option value="ALL">All Categories</option>
@@ -12295,7 +12954,7 @@ window.MEDIAPULSE_CONFIG = {
           ` : ''}
           <label class="toggle-chip ${opts.onlyDueSoon ? 'active' : ''}">
             <input type="checkbox" id="tk-duesoon" ${opts.onlyDueSoon ? 'checked' : ''} style="display:none" />
-            ⏰ Overdue / Due in 7d
+            ${global.MediaIcons ? global.MediaIcons.icon('clock', 13) : ''} Overdue / Due in 7d
           </label>
         </div>
       </div>
@@ -12483,9 +13142,9 @@ window.MEDIAPULSE_CONFIG = {
     if (!tasks.length) {
       return `
         <div class="panel empty-state">
-          <div class="empty-icon">✅</div>
+          <div class="empty-icon-svg">${global.MediaIcons ? global.MediaIcons.icon('checkCircle', 34) : ''}</div>
           <h3>No tasks match your filters</h3>
-          <p class="muted">Create a new task or click ⚡ on any placement to auto-generate a 5-step media launch checklist.</p>
+          <p class="muted">Create a new task or click the checklist icon on any placement to auto-generate a 5-step media launch checklist.</p>
         </div>
       `;
     }
@@ -12548,7 +13207,7 @@ window.MEDIAPULSE_CONFIG = {
                       </select>
                     </td>
                     <td>
-                      <button class="icon-btn icon-btn-danger" data-del-task="${esc(t.id)}" title="Delete task">🗑</button>
+                      <button class="icon-btn icon-btn-danger" data-del-task="${esc(t.id)}" title="Delete task">${global.MediaIcons ? global.MediaIcons.icon('trash', 13) : ''}</button>
                     </td>
                   </tr>
                 `;
@@ -12616,22 +13275,22 @@ window.MEDIAPULSE_CONFIG = {
             Workspace: <strong>${esc(activeWs.name)}</strong> ·
             Active Team: <strong>${esc(activeTeam.name)}</strong> ·
             Your Access: <span class="role-badge ${isSuper ? 'role-super' : (isManager ? 'role-manager' : 'role-member')}">${isSuper ? 'Workspace Super Admin' : (isManager ? 'Team Manager' : 'Team Member')}</span> ·
-            Mode: <span class="pill-soft">${isCloud ? '☁ Supabase Cloud Live' : '🖥 Interactive Demo'}</span>
+            Mode: <span class="pill-soft">${global.MediaIcons ? global.MediaIcons.icon(isCloud ? 'cloud' : 'monitor', 12) : ''} ${isCloud ? 'Supabase Cloud Live' : 'Interactive Demo'}</span>
           </p>
         </div>
         <div class="view-actions">
-          ${!isCloud ? `<button class="btn btn-secondary" id="team-switch-seat-btn">⇄ Switch Preview Seat</button>` : ''}
-          ${isCloud ? `<button class="btn btn-secondary" id="team-change-pass-btn">🔑 Change Password</button>` : ''}
-          ${isSuper ? `<button class="btn btn-secondary" id="ws-rename-btn">✎ Rename Workspace</button>` : ''}
-          ${isSuper ? `<button class="btn btn-primary" id="team-new-team-btn">+ Create New Team</button>` : ''}
+          ${!isCloud ? `<button class="btn btn-secondary btn-sm" id="team-switch-seat-btn">${global.MediaIcons ? global.MediaIcons.icon('switch', 14) : ''} Switch Preview Seat</button>` : ''}
+          ${isCloud ? `<button class="btn btn-secondary btn-sm" id="team-change-pass-btn">${global.MediaIcons ? global.MediaIcons.icon('key', 14) : ''} Change Password</button>` : ''}
+          ${isSuper ? `<button class="btn btn-secondary btn-sm" id="ws-rename-btn">${global.MediaIcons ? global.MediaIcons.icon('edit', 14) : ''} Rename Workspace</button>` : ''}
+          ${isSuper ? `<button class="btn btn-primary btn-sm" id="team-new-team-btn">${global.MediaIcons ? global.MediaIcons.icon('plus', 14) : '+'} Create New Team</button>` : ''}
         </div>
       </div>
 
       <!-- Sub-Navigation Tabs -->
       <div class="toolbar" style="margin-bottom:16px">
         <div class="segmented">
-          <button class="seg-btn ${tab === 'seats' ? 'active' : ''}" data-team-tab="seats">👥 Seats &amp; Permissions (${seatStats.used}/${seatStats.limit})</button>
-          <button class="seg-btn ${tab === 'activity' ? 'active' : ''}" data-team-tab="activity">📜 Team Activity Log (${logs.length})</button>
+          <button class="seg-btn ${tab === 'seats' ? 'active' : ''}" data-team-tab="seats">${global.MediaIcons ? global.MediaIcons.icon('users', 13) : ''} Seats &amp; Permissions (${seatStats.used}/${seatStats.limit})</button>
+          <button class="seg-btn ${tab === 'activity' ? 'active' : ''}" data-team-tab="activity">${global.MediaIcons ? global.MediaIcons.icon('activity', 13) : ''} Team Activity Log (${logs.length})</button>
         </div>
         ${isSuper ? `
           <div class="toolbar-right">
@@ -12705,7 +13364,7 @@ window.MEDIAPULSE_CONFIG = {
                 </div>
                 ${isFull ? `
                   <div class="diff-safe-note" style="background:#FEF2F2;border-color:#FECACA;color:#991B1B">
-                    ⚠ Seat cap reached (${seatStats.used}/${seatStats.limit}). ${isSuper ? 'Click "Rename / Edit Seat Cap" above to expand seats.' : 'Ask a Super Admin to expand seats or remove an unused seat.'}
+                    ${global.MediaIcons ? global.MediaIcons.icon('alert', 14) : ''} Seat cap reached (${seatStats.used}/${seatStats.limit}). ${isSuper ? 'Click "Rename / Edit Seat Cap" above to expand seats.' : 'Ask a Super Admin to expand seats or remove an unused seat.'}
                   </div>
                 ` : `
                   <form id="invite-seat-form" class="invite-form-row">
@@ -12769,7 +13428,7 @@ window.MEDIAPULSE_CONFIG = {
                             `}
                           </td>
                           <td class="tiny-muted">
-                            ${m.role === 'manager' || m.isSuperAdmin ? '👁 All team tasks &amp; assign to anyone' : '🔒 Own tasks only (private)'}
+                            ${m.role === 'manager' || m.isSuperAdmin ? `${global.MediaIcons ? global.MediaIcons.icon('eye', 12) : ''} All team tasks &amp; assign to anyone` : `${global.MediaIcons ? global.MediaIcons.icon('lock', 12) : ''} Own tasks only (private)`}
                           </td>
                           <td style="text-align:right;white-space:nowrap">
                             ${!isCloud && !isSelf ? `<button class="btn btn-xs btn-secondary" data-demo-impersonate="${esc(m.userId)}" title="Preview MediaPulse logged in as ${esc(m.name)}">Test Seat</button>` : ''}
@@ -12833,13 +13492,13 @@ window.MEDIAPULSE_CONFIG = {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr><td>View &amp; edit Team Campaigns, Flowcharts, Budgets &amp; Cutoffs</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr>
-                  <tr><td>Upload / Sync Media Plan Revisions (.xlsx/.csv)</td><td style="text-align:center">✅</td><td style="text-align:center">✅</td></tr>
-                  <tr><td>See &amp; manage <strong>other teammates' Tasks</strong></td><td style="text-align:center">✅ All</td><td style="text-align:center">🔒 Own Only</td></tr>
-                  <tr><td>Assign Tasks to any teammate</td><td style="text-align:center">✅</td><td style="text-align:center">Self Only</td></tr>
+                  <tr><td>View &amp; edit Team Campaigns, Flowcharts, Budgets &amp; Cutoffs</td><td style="text-align:center;color:#059669">${global.MediaIcons ? global.MediaIcons.icon('check', 14) : 'Yes'}</td><td style="text-align:center;color:#059669">${global.MediaIcons ? global.MediaIcons.icon('check', 14) : 'Yes'}</td></tr>
+                  <tr><td>Upload / Sync Media Plan Revisions (.xlsx/.csv)</td><td style="text-align:center;color:#059669">${global.MediaIcons ? global.MediaIcons.icon('check', 14) : 'Yes'}</td><td style="text-align:center;color:#059669">${global.MediaIcons ? global.MediaIcons.icon('check', 14) : 'Yes'}</td></tr>
+                  <tr><td>See &amp; manage <strong>other teammates' Tasks</strong></td><td style="text-align:center;color:#059669;font-weight:600">All</td><td style="text-align:center;color:#64748B">${global.MediaIcons ? global.MediaIcons.icon('lock', 12) : ''} Own Only</td></tr>
+                  <tr><td>Assign Tasks to any teammate</td><td style="text-align:center;color:#059669">${global.MediaIcons ? global.MediaIcons.icon('check', 14) : 'Yes'}</td><td style="text-align:center;color:#64748B">Self Only</td></tr>
                   <tr><td>Personal Alert Snooze on Today</td><td style="text-align:center">Personal</td><td style="text-align:center">Personal</td></tr>
-                  <tr><td>Delete entire Campaign / Reset Workspace</td><td style="text-align:center">✅</td><td style="text-align:center">🚫</td></tr>
-                  <tr><td>Invite / Remove Seats &amp; Change Roles</td><td style="text-align:center">✅</td><td style="text-align:center">🚫</td></tr>
+                  <tr><td>Delete entire Campaign / Reset Workspace</td><td style="text-align:center;color:#059669">${global.MediaIcons ? global.MediaIcons.icon('check', 14) : 'Yes'}</td><td style="text-align:center;color:#CBD5E1">—</td></tr>
+                  <tr><td>Invite / Remove Seats &amp; Change Roles</td><td style="text-align:center;color:#059669">${global.MediaIcons ? global.MediaIcons.icon('check', 14) : 'Yes'}</td><td style="text-align:center;color:#CBD5E1">—</td></tr>
                   <tr><td>See other Teams' Clients &amp; Campaigns</td><td style="text-align:center">Isolated*</td><td style="text-align:center">Isolated*</td></tr>
                 </tbody>
               </table>
@@ -12866,7 +13525,7 @@ window.MEDIAPULSE_CONFIG = {
                         </div>
                         <div style="display:flex;align-items:center;gap:6px">
                           ${isCur ? '<span class="pill-tiny" style="background:#EEF2FF;color:#4338CA">Active</span>' : '<span class="muted" style="font-size:12px">Switch →</span>'}
-                          ${allTeams.length > 1 ? `<button type="button" class="icon-btn icon-btn-danger" data-delete-team="${esc(t.id)}" data-delete-team-name="${esc(t.name)}" title="Delete team">🗑</button>` : ''}
+                          ${allTeams.length > 1 ? `<button type="button" class="icon-btn icon-btn-danger" data-delete-team="${esc(t.id)}" data-delete-team-name="${esc(t.name)}" title="Delete team">${global.MediaIcons ? global.MediaIcons.icon('trash', 13) : ''}</button>` : ''}
                         </div>
                       </div>
                     `;
@@ -13181,7 +13840,7 @@ window.MEDIAPULSE_CONFIG = {
               ${!parsedWorkbook ? `
                 <div class="dropzone" id="excel-dropzone">
                   <input type="file" id="excel-file-input" accept=".xlsx,.xls,.csv" style="display:none" />
-                  <div class="dropzone-icon">📊</div>
+                  <div class="empty-icon-svg">${global.MediaIcons ? global.MediaIcons.icon('upload', 28) : ''}</div>
                   <div class="dropzone-title">Drop your agency Excel flowchart here, or <span class="link-accent">browse files</span></div>
                   <div class="dropzone-sub">Automatically detects Month/Week date columns, cell highlight colors, merged channels, budgets, and multi-wave flights.</div>
                   <div class="dropzone-pills">
@@ -13201,7 +13860,7 @@ window.MEDIAPULSE_CONFIG = {
               ` : `
                 <div class="import-file-bar">
                   <div>
-                    <strong>📄 ${esc(parsedWorkbook.fileName)}</strong>
+                    <strong>${global.MediaIcons ? global.MediaIcons.icon('fileText', 14) : ''} ${esc(parsedWorkbook.fileName)}</strong>
                     <span class="pill-soft" style="margin-left:8px">${esc(parsedWorkbook.engine)} Engine</span>
                     <span class="pill-soft" style="margin-left:4px">${analysis.mode === 'matrix' ? `Matrix Flowchart (${analysis.dateColumns.length} date cols · ${analysis.stepDays}d step)` : 'Tabular Start/End Mode'}</span>
                   </div>
@@ -13285,7 +13944,7 @@ window.MEDIAPULSE_CONFIG = {
                   <div class="cfg-title">3. Destination & Revision Sync</div>
                   <div class="dest-row">
                     <label class="radio-pill ${opts.destMode === 'sync' ? 'is-sync-active' : ''}">
-                      <input type="radio" name="dest-mode" value="sync" ${opts.destMode === 'sync' ? 'checked' : ''} ${campaigns.length === 0 ? 'disabled' : ''} /> 🔄 Sync Revision into Existing Campaign
+                      <input type="radio" name="dest-mode" value="sync" ${opts.destMode === 'sync' ? 'checked' : ''} ${campaigns.length === 0 ? 'disabled' : ''} /> ${global.MediaIcons ? global.MediaIcons.icon('refresh', 13) : ''} Sync Revision into Existing Campaign
                     </label>
                     <label class="radio-pill">
                       <input type="radio" name="dest-mode" value="new" ${opts.destMode === 'new' ? 'checked' : ''} /> ＋ Create New Campaign
@@ -13357,7 +14016,7 @@ window.MEDIAPULSE_CONFIG = {
                     <div class="diff-panel">
                       <div class="diff-head">
                         <div>
-                          <strong>🔄 Revision Diff Preview</strong>
+                          <strong>${global.MediaIcons ? global.MediaIcons.icon('refresh', 14) : ''} Revision Diff Preview</strong>
                           ${targetCamp?.planVersion || opts.newPlanVersion ? `<span class="pill-soft" style="margin-left:6px">${esc(targetCamp?.planVersion || 'Current')} → ${esc(opts.newPlanVersion || 'New Rev')}</span>` : ''}
                         </div>
                         <div class="diff-chips">
@@ -13433,7 +14092,7 @@ window.MEDIAPULSE_CONFIG = {
                                   <strong>${esc(ex.publisher)} — ${esc(ex.placementName)}</strong>
                                   ${ex.version ? `<span class="tag-neutral">${esc(ex.version)}</span>` : ''}
                                   <span class="muted tabular">${formatShortDate(ex.startDate)}–${formatShortDate(ex.endDate)} · ${formatCurrency(ex.clientCost ?? ex.budget, dCur)}</span>
-                                  ${isLiveOrBooked ? `<span class="badge-danger" style="font-size:10.5px">⚠ Currently ${esc(ex.status)}</span>` : ''}
+                                  ${isLiveOrBooked ? `<span class="badge-danger" style="font-size:10.5px">${global.MediaIcons ? global.MediaIcons.icon('alert', 11) : ''} Currently ${esc(ex.status)}</span>` : ''}
                                   ${item.openTasksCount ? `<span class="badge-danger" style="font-size:10.5px">${item.openTasksCount} open task${item.openTasksCount === 1 ? '' : 's'}</span>` : ''}
                                 </div>
                               </label>
@@ -13480,7 +14139,7 @@ window.MEDIAPULSE_CONFIG = {
                                 <td>
                                   <strong>${esc(p.placementName)}</strong>
                                   ${isMulti ? ` <span class="mother-count-pill">${vers.length} versions</span>` : (p.version ? ` <span class="tag-neutral">${esc(p.version)}</span>` : '')}
-                                  ${p.targeting ? `<div class="preview-targeting-chip" title="${esc(p.targeting)}">🎯 ${esc(p.targeting.replace(/\n/g, ' · ').slice(0, 110))}${p.targeting.length > 110 ? '…' : ''}</div>` : ''}
+                                  ${p.targeting ? `<div class="preview-targeting-chip" title="${esc(p.targeting)}">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} ${esc(p.targeting.replace(/\n/g, ' · ').slice(0, 110))}${p.targeting.length > 110 ? '…' : ''}</div>` : ''}
                                 </td>
                                 <td class="tabular" style="font-size:11.5px;white-space:nowrap">${esc(global.MediaStore.formatKPI(p, cur))}</td>
                                 <td class="tabular" style="font-size:11.5px;white-space:nowrap">${esc(global.MediaStore.formatEntitlement(p))}</td>
@@ -13520,7 +14179,7 @@ window.MEDIAPULSE_CONFIG = {
               ${parsedWorkbook ? `
                 ${opts.destMode === 'sync' && currentDiff ? `
                   <button class="btn btn-primary" id="confirm-import" ${(diffSelection.addKeys.size + diffSelection.updateKeys.size + diffSelection.removeKeys.size) === 0 ? 'disabled' : ''}>
-                    🔄 Apply Revision Sync (+${diffSelection.addKeys.size} / ~${diffSelection.updateKeys.size} / -${diffSelection.removeKeys.size})
+                    Apply Revision Sync (+${diffSelection.addKeys.size} / ~${diffSelection.updateKeys.size} / -${diffSelection.removeKeys.size})
                   </button>
                 ` : `
                   <button class="btn btn-primary" id="confirm-import" ${extracted.length === 0 ? 'disabled' : ''}>
@@ -13624,7 +14283,7 @@ window.MEDIAPULSE_CONFIG = {
             if (btn) {
               const tot = diffSelection.addKeys.size + diffSelection.updateKeys.size + diffSelection.removeKeys.size;
               btn.disabled = tot === 0;
-              btn.textContent = `🔄 Apply Revision Sync (+${diffSelection.addKeys.size} / ~${diffSelection.updateKeys.size} / -${diffSelection.removeKeys.size})`;
+              btn.textContent = `Apply Revision Sync (+${diffSelection.addKeys.size} / ~${diffSelection.updateKeys.size} / -${diffSelection.removeKeys.size})`;
             }
           });
         });
@@ -13830,7 +14489,7 @@ window.MEDIAPULSE_CONFIG = {
               <!-- Manual Cutoffs & Custom Milestones -->
               <div class="drawer-section" id="drawer-cutoffs-section">
                 <div class="section-label" style="display:flex;justify-content:space-between;align-items:center">
-                  <span>📅 Cutoffs &amp; Custom Milestones</span>
+                  <span>${global.MediaIcons ? global.MediaIcons.icon('calendar', 14) : ''} Cutoffs &amp; Custom Milestones</span>
                   <span class="tiny-muted">Optional — alerts only fire when set</span>
                 </div>
                 <div id="drawer-cutoff-slot"></div>
@@ -13888,7 +14547,7 @@ window.MEDIAPULSE_CONFIG = {
                 </div>
 
                 <label class="field" style="margin-top:10px">
-                  <span>🎯 Targeting & Audience Details</span>
+                  <span>${global.MediaIcons ? global.MediaIcons.icon('target', 14) : ''} Targeting &amp; Audience Details</span>
                   <textarea name="targeting" rows="4" placeholder="Interest targeting, custom audiences, whitelisting, frequency cap...">${esc(pl.targeting || '')}</textarea>
                 </label>
 
@@ -13907,7 +14566,7 @@ window.MEDIAPULSE_CONFIG = {
               <div class="drawer-section">
                 <div class="section-label" style="display:flex;justify-content:space-between;align-items:center">
                   <span>Linked Tasks (${tasks.filter(t => t.status !== 'Done').length} open / ${tasks.length} total)</span>
-                  <button type="button" class="btn btn-xs btn-secondary" id="drawer-gen-checklist">⚡ Auto-Generate Launch Checklist</button>
+                  <button type="button" class="btn btn-xs btn-secondary" id="drawer-gen-checklist">${global.MediaIcons ? global.MediaIcons.icon('zap', 12) : ''} Auto-Generate Launch Checklist</button>
                 </div>
 
                 <div class="quick-task-add">
@@ -13917,7 +14576,7 @@ window.MEDIAPULSE_CONFIG = {
                 </div>
 
                 <div class="drawer-tasks-list">
-                  ${tasks.length === 0 ? `<div class="muted" style="font-size:12.5px;padding:10px 0">No tasks linked yet. Add one above or click ⚡ Auto-Generate Launch Checklist.</div>` : tasks.map(t => {
+                  ${tasks.length === 0 ? `<div class="muted" style="font-size:12.5px;padding:10px 0">No tasks linked yet. Add one above or click Auto-Generate Launch Checklist.</div>` : tasks.map(t => {
                     const pr = getPriorityMeta(t.priority);
                     return `
                       <div class="drawer-task-item ${t.status === 'Done' ? 'is-done' : ''}">
@@ -14009,7 +14668,7 @@ window.MEDIAPULSE_CONFIG = {
             <div class="custom-ms-add">
               <input type="text" id="dc-custom-label" class="input-sm" value="${esc(prevInputVal)}" placeholder="Add custom milestone (e.g. KOL Script Cutoff, Print Proof)..." />
               <button type="button" class="btn btn-xs btn-secondary" id="dc-custom-date-btn">
-                📅 ${newCustomDate ? formatShortDate(newCustomDate) : 'Pick Date'}
+                ${global.MediaIcons ? global.MediaIcons.icon('calendar', 13) : ''} ${newCustomDate ? formatShortDate(newCustomDate) : 'Pick Date'}
               </button>
               <button type="button" class="btn btn-xs btn-primary" id="dc-custom-add-btn">+ Add</button>
             </div>
@@ -14444,22 +15103,22 @@ window.MEDIAPULSE_CONFIG = {
 
     function getScopeSummary() {
       if (!selClient) {
-        return { cls: 'scope-none', icon: '📌', title: 'Non-Client / Non-Campaign Task', desc: 'General task — not linked to any client or campaign.' };
+        return { cls: 'scope-none', icon: global.MediaIcons ? global.MediaIcons.icon('pin', 14) : '', title: 'Non-Client / Non-Campaign Task', desc: 'General task — not linked to any client or campaign.' };
       }
       if (!selCampId) {
-        return { cls: 'scope-client', icon: '🏢', title: `Non-Campaign Task (${selClient})`, desc: 'Client-level task — not tied to a specific campaign.' };
+        return { cls: 'scope-client', icon: global.MediaIcons ? global.MediaIcons.icon('building', 14) : '', title: `Non-Campaign Task (${selClient})`, desc: 'Client-level task — not tied to a specific campaign.' };
       }
       const campObj = store.getCampaign(selCampId);
       if (!selMedia) {
-        return { cls: 'scope-campaign', icon: '📋', title: `Whole Campaign: ${campObj?.name || ''}`, desc: 'Applies to the campaign as a whole, not an individual media or placement.' };
+        return { cls: 'scope-campaign', icon: global.MediaIcons ? global.MediaIcons.icon('briefcase', 14) : '', title: `Whole Campaign: ${campObj?.name || ''}`, desc: 'Applies to the campaign as a whole, not an individual media or placement.' };
       }
       if (!selPlId) {
-        return { cls: 'scope-media', icon: '📡', title: `Media-Specific: ${selMedia}`, desc: `Applies to ${selMedia} within ${campObj?.name || 'this campaign'}.` };
+        return { cls: 'scope-media', icon: global.MediaIcons ? global.MediaIcons.icon('radio', 14) : '', title: `Media-Specific: ${selMedia}`, desc: `Applies to ${selMedia} within ${campObj?.name || 'this campaign'}.` };
       }
       const plObj = store.getPlacement(selPlId);
       return {
         cls: 'scope-placement',
-        icon: '🎯',
+        icon: global.MediaIcons ? global.MediaIcons.icon('target', 14) : '',
         title: `Linked Placement: ${plObj ? plObj.placementName + (plObj.version ? ' (' + plObj.version + ')' : '') : ''}`,
         desc: `Tied directly to this specific placement under ${selMedia}.`
       };
@@ -14541,7 +15200,7 @@ window.MEDIAPULSE_CONFIG = {
                 <label class="field">
                   <span style="display:flex;justify-content:space-between;align-items:center">
                     <span>Task Title</span>
-                    <span class="auto-cat-pill" id="tm-auto-cat" title="Automatically identified from your task title">✨ Category: <strong>${esc(autoCategory)}</strong></span>
+                    <span class="auto-cat-pill" id="tm-auto-cat" title="Automatically identified from your task title">${global.MediaIcons ? global.MediaIcons.icon('sparkles', 12) : ''} Category: <strong>${esc(autoCategory)}</strong></span>
                   </span>
                   <input type="text" id="tm-title" name="title" value="${esc(titleVal)}" placeholder="e.g. Chase JCDecaux countersigned IO or Verify YouTube launch QA..." required />
                 </label>
@@ -14677,7 +15336,7 @@ window.MEDIAPULSE_CONFIG = {
 
     const updateLiveCat = () => {
       const pill = root.querySelector('#tm-auto-cat');
-      if (pill) pill.innerHTML = `✨ Category: <strong>${esc(inferTaskCategory(titleVal, notesVal))}</strong>`;
+      if (pill) pill.innerHTML = `${global.MediaIcons ? global.MediaIcons.icon('sparkles', 12) : ''} Category: <strong>${esc(inferTaskCategory(titleVal, notesVal))}</strong>`;
     };
 
     titleEl?.addEventListener('input', (e) => { titleVal = e.target.value; updateLiveCat(); });
@@ -14756,10 +15415,18 @@ window.MEDIAPULSE_CONFIG = {
                 </label>
                 <label class="field"><span>Brand / Product</span><input type="text" name="brand" value="${esc(existing?.brand || '')}" placeholder="e.g. Tempo / Vinda" /></label>
               </div>
-              <label class="field" style="margin-top:10px">
-                <span>Campaign Name</span>
-                <input type="text" name="name" value="${esc(existing?.name || '')}" placeholder="e.g. Q1 Brand & Performance Push" required />
-              </label>
+              <div class="form-row-2" style="margin-top:10px">
+                <label class="field">
+                  <span>Campaign Name</span>
+                  <input type="text" name="name" value="${esc(existing?.name || '')}" placeholder="e.g. Q1 Brand & Performance Push" required />
+                </label>
+                <label class="field">
+                  <span>Campaign Status</span>
+                  <select name="status">
+                    ${(global.MediaStore.CAMPAIGN_STATUSES || []).map(s => `<option value="${esc(s.id)}" ${(existing?.status || 'Active') === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+                  </select>
+                </label>
+              </div>
               <div class="form-row-3" style="margin-top:10px">
                 <label class="field"><span>Market</span><input type="text" name="market" value="${esc(existing?.market || 'Regional')}" /></label>
                 <label class="field">
@@ -14784,7 +15451,7 @@ window.MEDIAPULSE_CONFIG = {
               <div>
                 ${existing && store.canDeleteCampaign()
                   ? `<button type="button" class="btn btn-xs btn-danger-ghost" id="cm-delete">Delete Campaign</button>`
-                  : (existing ? `<span class="tiny-muted">🔒 Only Team Managers can delete campaigns</span>` : '')}
+                  : (existing ? `<span class="tiny-muted">${global.MediaIcons ? global.MediaIcons.icon('lock', 12) : ''} Only Team Managers can delete campaigns</span>` : '')}
               </div>
               <div style="display:flex;gap:8px">
                 <button type="button" class="btn btn-secondary" id="cancel-modal">Cancel</button>
@@ -14813,6 +15480,7 @@ window.MEDIAPULSE_CONFIG = {
         client: fd.get('client').trim(),
         brand: fd.get('brand').trim(),
         name: fd.get('name').trim(),
+        status: fd.get('status') || 'Active',
         market: fd.get('market').trim(),
         currency: fd.get('currency'),
         totalBudget: Number(fd.get('totalBudget')) || 0,
@@ -15043,9 +15711,15 @@ window.MEDIAPULSE_CONFIG = {
   class MediaPulseApp {
     constructor() {
       this.state = {
-        view: 'today', // 'today' | 'dashboard' | 'flowchart' | 'placements' | 'tasks' | 'team'
+        view: 'today', // 'today' | 'dashboard' | 'campaigns' | 'flowchart' | 'placements' | 'tasks' | 'team'
         activeCampaignId: 'ALL',
+        campaignSearch: '',
         openMenu: null, // null | 'tools' | 'profile'
+        campaignFilters: {
+          status: 'ALL',
+          client: 'ALL',
+          search: ''
+        },
         today: {
           lookahead: '3w',
           typeFilter: 'ALL',
@@ -15287,6 +15961,13 @@ window.MEDIAPULSE_CONFIG = {
             </span>
             <span>Dashboard</span>
           </button>
+          <button class="nav-item ${this.state.view === 'campaigns' ? 'active' : ''}" data-nav="campaigns">
+            <span class="nav-ico">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            </span>
+            <span>Campaigns</span>
+            <span class="nav-badge">${campaigns.length}</span>
+          </button>
           <button class="nav-item ${this.state.view === 'flowchart' ? 'active' : ''}" data-nav="flowchart">
             <span class="nav-ico">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 14h6M10 18h7"/></svg>
@@ -15316,24 +15997,37 @@ window.MEDIAPULSE_CONFIG = {
           </button>
         </nav>
 
-        <!-- Clients & Campaigns Tree -->
+        <!-- Clients & Campaigns Tree + Live Search -->
         <div class="sidebar-section">
           <div class="sidebar-section-head">
             <span>Clients &amp; Campaigns</span>
-            <button class="icon-btn" id="sb-new-camp" title="New Campaign / Client">＋</button>
+            <button class="icon-btn" id="sb-new-camp" title="New Campaign / Client">${global.MediaIcons ? global.MediaIcons.icon('plus', 13) : '+'}</button>
+          </div>
+          <div class="sb-camp-search-wrap">
+            ${global.MediaIcons ? global.MediaIcons.icon('search', 13) : ''}
+            <input type="search" id="sb-camp-search" class="sb-camp-search" placeholder="Search campaigns..." value="${esc(this.state.campaignSearch || '')}" />
           </div>
           <div class="camp-nav-list">
             <button class="camp-nav-item ${activeId === 'ALL' ? 'active' : ''}" data-camp="ALL">
               <span class="camp-dot" style="background:${activeId === 'ALL' ? '#F43F5E' : '#94A3B8'}"></span>
               <div class="camp-nav-text">
                 <div class="camp-nav-name">All Campaigns</div>
-                <div class="camp-nav-sub">${campaigns.length} active · ${store.getPlacements('ALL').length} items</div>
+                <div class="camp-nav-sub">${campaigns.length} total · ${store.getPlacements('ALL').length} items</div>
               </div>
             </button>
             ${(() => {
+              const campQ = (this.state.campaignSearch || '').trim().toLowerCase();
+              const filteredCamps = campQ
+                ? campaigns.filter(c => `${c.client || ''} ${c.name || ''} ${c.brand || ''} ${c.msNumber || ''} ${c.planVersion || ''} ${c.status || ''}`.toLowerCase().includes(campQ))
+                : campaigns;
+
+              if (campQ && filteredCamps.length === 0) {
+                return `<div class="tiny-muted" style="padding:10px 8px;text-align:center">No campaigns match "${esc(this.state.campaignSearch)}"</div>`;
+              }
+
               const clientGroups = [];
               const clientMap = new Map();
-              campaigns.forEach(c => {
+              filteredCamps.forEach(c => {
                 const rawName = (c.client || 'Unassigned Client').trim();
                 const key = rawName.toLowerCase();
                 if (!clientMap.has(key)) {
@@ -15347,20 +16041,20 @@ window.MEDIAPULSE_CONFIG = {
               return clientGroups.map(cg => {
                 const clientScopeId = 'CLIENT::' + cg.name;
                 const isClientActive = activeId === clientScopeId;
-                const isCollapsed = this.state.collapsedClients.has(cg.key);
+                const isCollapsed = campQ ? false : this.state.collapsedClients.has(cg.key);
                 const clientPlacementsCount = cg.campaigns.reduce((s, c) => s + store.getPlacements(c.id).length, 0);
 
                 const campItemsHtml = isCollapsed ? '' : cg.campaigns.map(c => {
                   const cnt = store.getPlacements(c.id).length;
-                  const live = store.getPlacements(c.id).filter(p => p.status === 'Launched').length;
+                  const cSt = global.MediaStore.getCampaignStatusMeta ? global.MediaStore.getCampaignStatusMeta(c.status || 'Active') : { color: '#059669', label: 'Active' };
                   return `
                     <div class="camp-nav-item camp-nav-child ${activeId === c.id ? 'active' : ''}" data-camp="${esc(c.id)}">
-                      <span class="camp-dot" style="background:${live ? '#10B981' : (activeId === c.id ? '#F43F5E' : '#818CF8')}"></span>
+                      <span class="camp-dot" style="background:${cSt.color}" title="Campaign Status: ${esc(cSt.label)}"></span>
                       <div class="camp-nav-text">
-                        <div class="camp-nav-name" title="${esc(c.name)}">${esc(c.name)}</div>
-                        <div class="camp-nav-sub">${c.planVersion ? esc(c.planVersion) + ' · ' : ''}${cnt} item${cnt === 1 ? '' : 's'}</div>
+                        <div class="camp-nav-name" title="${esc(c.name)} (${esc(cSt.label)})">${esc(c.name)}</div>
+                        <div class="camp-nav-sub">${esc(cSt.label)} · ${c.planVersion ? esc(c.planVersion) + ' · ' : ''}${cnt} item${cnt === 1 ? '' : 's'}</div>
                       </div>
-                      <button class="icon-btn camp-edit-btn" data-edit-camp="${esc(c.id)}" title="Edit Campaign">✎</button>
+                      <button class="icon-btn camp-edit-btn" data-edit-camp="${esc(c.id)}" title="Edit Campaign">${global.MediaIcons ? global.MediaIcons.icon('edit', 12) : '✎'}</button>
                     </div>
                   `;
                 }).join('');
@@ -15371,7 +16065,7 @@ window.MEDIAPULSE_CONFIG = {
                       <button class="client-chev-btn" data-toggle-client="${esc(cg.key)}" title="${isCollapsed ? 'Expand client' : 'Collapse client'}">${isCollapsed ? '▸' : '▾'}</button>
                       <div class="client-group-title" title="${esc(cg.name)} (${cg.campaigns.length} campaigns · ${clientPlacementsCount} items)">${esc(cg.name)}</div>
                       <span class="client-group-count">${cg.campaigns.length}</span>
-                      <button class="icon-btn client-add-btn" data-add-camp-client="${esc(cg.name)}" title="Add campaign under ${esc(cg.name)}">＋</button>
+                      <button class="icon-btn client-add-btn" data-add-camp-client="${esc(cg.name)}" title="Add campaign under ${esc(cg.name)}">${global.MediaIcons ? global.MediaIcons.icon('plus', 11) : '+'}</button>
                     </div>
                     ${campItemsHtml}
                   </div>
@@ -15397,6 +16091,15 @@ window.MEDIAPULSE_CONFIG = {
         this.toast(`Switched to ${store.getActiveTeam().name}`);
       });
       sidebarEl.querySelector('#sb-new-camp')?.addEventListener('click', () => this.openCampaignModal(null));
+      const campSearchInput = sidebarEl.querySelector('#sb-camp-search');
+      if (campSearchInput) {
+        campSearchInput.addEventListener('input', (e) => {
+          this.state.campaignSearch = e.target.value;
+          this.renderSidebar();
+          const el = document.getElementById('sb-camp-search');
+          if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+        });
+      }
       sidebarEl.querySelectorAll('[data-nav]').forEach(btn => {
         btn.addEventListener('click', () => this.setView(btn.dataset.nav));
       });
@@ -15502,12 +16205,12 @@ window.MEDIAPULSE_CONFIG = {
             ${this.state.openMenu === 'tools' ? `
               <div class="tb-dropdown" id="tb-tools-menu">
                 <div class="tb-dd-head">Data &amp; Backup Tools</div>
-                <button type="button" class="tb-dd-item" id="dd-sample-xlsx">📄 Download Sample .xlsx</button>
-                <button type="button" class="tb-dd-item" id="dd-backup-json">💾 Backup Workspace (.json)</button>
-                <button type="button" class="tb-dd-item" id="dd-restore-json">📂 Restore from Backup (.json)</button>
+                <button type="button" class="tb-dd-item" id="dd-sample-xlsx">${global.MediaIcons ? global.MediaIcons.icon('fileText', 14) : ''} Download Sample .xlsx</button>
+                <button type="button" class="tb-dd-item" id="dd-backup-json">${global.MediaIcons ? global.MediaIcons.icon('save', 14) : ''} Backup Workspace (.json)</button>
+                <button type="button" class="tb-dd-item" id="dd-restore-json">${global.MediaIcons ? global.MediaIcons.icon('folder', 14) : ''} Restore from Backup (.json)</button>
                 ${isManager ? `
                   <div class="tb-dd-sep"></div>
-                  <button type="button" class="tb-dd-item tb-dd-danger" id="dd-reset-demo">↺ Reset to Demo Data</button>
+                  <button type="button" class="tb-dd-item tb-dd-danger" id="dd-reset-demo">${global.MediaIcons ? global.MediaIcons.icon('rotate', 14) : ''} Reset to Demo Data</button>
                 ` : ''}
               </div>
             ` : ''}
@@ -15532,12 +16235,12 @@ window.MEDIAPULSE_CONFIG = {
                   </div>
                 </div>
                 <div class="tb-dd-sep"></div>
-                <button type="button" class="tb-dd-item" id="dd-new-ws">🏢 Create New Workspace</button>
+                <button type="button" class="tb-dd-item" id="dd-new-ws">${global.MediaIcons ? global.MediaIcons.icon('building', 14) : ''} Create New Workspace</button>
                 ${isCloud
-                  ? `<button type="button" class="tb-dd-item" id="dd-change-pass">🔑 Change Password</button>`
-                  : `<button type="button" class="tb-dd-item" id="dd-switch-seat">⇄ Switch Preview Seat</button>`}
+                  ? `<button type="button" class="tb-dd-item" id="dd-change-pass">${global.MediaIcons ? global.MediaIcons.icon('key', 14) : ''} Change Password</button>`
+                  : `<button type="button" class="tb-dd-item" id="dd-switch-seat">${global.MediaIcons ? global.MediaIcons.icon('switch', 14) : ''} Switch Preview Seat</button>`}
                 <div class="tb-dd-sep"></div>
-                <button type="button" class="tb-dd-item tb-dd-danger" id="dd-signout">${isCloud ? '↪ Sign Out' : '← Back to Homepage'}</button>
+                <button type="button" class="tb-dd-item tb-dd-danger" id="dd-signout">${global.MediaIcons ? global.MediaIcons.icon(isCloud ? 'logOut' : 'arrowLeft', 14) : ''} ${isCloud ? 'Sign Out' : 'Back to Homepage'}</button>
               </div>
             ` : ''}
           </div>
@@ -15616,6 +16319,7 @@ window.MEDIAPULSE_CONFIG = {
       if (!main) return;
       if (this.state.view === 'today') global.MediaViews.renderToday(main, this);
       else if (this.state.view === 'dashboard') global.MediaViews.renderDashboard(main, this);
+      else if (this.state.view === 'campaigns') global.MediaViews.renderCampaigns(main, this);
       else if (this.state.view === 'flowchart') global.MediaViews.renderFlowchart(main, this);
       else if (this.state.view === 'placements') global.MediaViews.renderPlacements(main, this);
       else if (this.state.view === 'tasks') global.MediaViews.renderTasks(main, this);
