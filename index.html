@@ -8812,8 +8812,15 @@ window.MEDIAPULSE_CONFIG = {
           if (rowCount === 0 || colCount === 0) return;
 
           const rows = [];
+          const hiddenRows = [];
           for (let r = 1; r <= rowCount; r++) {
             const rowObj = ws.getRow(r);
+            const isRowHidden = Boolean(
+              rowObj.hidden
+              || (rowObj.model && rowObj.model.hidden)
+              || (typeof rowObj.height === 'number' && rowObj.height <= 0.1)
+            );
+            hiddenRows.push(isRowHidden);
             const rowCells = [];
             for (let c = 1; c <= colCount; c++) {
               const cell = rowObj.getCell(c);
@@ -8848,7 +8855,8 @@ window.MEDIAPULSE_CONFIG = {
             }
             rows.push(rowCells);
           }
-          sheets.push({ name: ws.name, rowCount, colCount, rows });
+          const isSheetHidden = ws.state === 'hidden' || ws.state === 'veryHidden';
+          sheets.push({ name: ws.name, rowCount, colCount, rows, hiddenRows, hidden: isSheetHidden });
         });
 
         if (sheets.length) return { fileName: file.name, engine: 'ExcelJS', sheets };
@@ -8859,14 +8867,22 @@ window.MEDIAPULSE_CONFIG = {
 
     if (global.XLSX) {
       const wb = global.XLSX.read(buffer, { type: 'array', cellDates: true });
-      const sheets = wb.SheetNames.map(name => {
+      const sheetVis = wb.Workbook?.Sheets || [];
+      const sheets = wb.SheetNames.map((name, sIdx) => {
         const ws = wb.Sheets[name];
         const aoa = global.XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: '' });
         const merges = ws['!merges'] || [];
+        const wsRowsMeta = ws['!rows'] || [];
         const rowCount = Math.min(aoa.length, 600);
         const colCount = Math.min(aoa.reduce((m, r) => Math.max(m, r.length), 0), 200);
         const rows = [];
+        const hiddenRows = [];
         for (let r = 0; r < rowCount; r++) {
+          const rm = wsRowsMeta[r];
+          const isRowHidden = Boolean(
+            rm && (rm.hidden || (typeof rm.hpt === 'number' && rm.hpt <= 0.1) || (typeof rm.hpx === 'number' && rm.hpx <= 0.5))
+          );
+          hiddenRows.push(isRowHidden);
           const src = aoa[r] || [];
           const rowCells = [];
           for (let c = 0; c < colCount; c++) {
@@ -8914,7 +8930,8 @@ window.MEDIAPULSE_CONFIG = {
             }
           }
         });
-        return { name, rowCount, colCount, rows };
+        const isSheetHidden = Boolean(sheetVis[sIdx] && sheetVis[sIdx].Hidden > 0);
+        return { name, rowCount, colCount, rows, hiddenRows, hidden: isSheetHidden };
       }).filter(s => s.rowCount > 0 && s.colCount > 0);
       return { fileName: file.name, engine: 'SheetJS', sheets };
     }
@@ -8935,6 +8952,7 @@ window.MEDIAPULSE_CONFIG = {
       bestRowIdx = overrideHeaderRowIndex;
     } else {
       for (let r = 0; r < maxScan; r++) {
+        if (sheet.hiddenRows && sheet.hiddenRows[r]) continue;
         const row = sheet.rows[r];
         const prevRow = r > 0 ? sheet.rows[r - 1] : null;
         let metaHits = 0;
@@ -9019,7 +9037,11 @@ window.MEDIAPULSE_CONFIG = {
     let currentYear = new Date().getFullYear();
 
     const grandParentRow = bestRowIdx > 1 ? sheet.rows[bestRowIdx - 2] : null;
-    const sampleRows = sheet.rows.slice(dataStartRow, Math.min(sheet.rows.length, dataStartRow + 55));
+    const sampleRows = [];
+    for (let r = dataStartRow; r < sheet.rows.length && sampleRows.length < 55; r++) {
+      if (sheet.hiddenRows && sheet.hiddenRows[r]) continue;
+      sampleRows.push(sheet.rows[r]);
+    }
     const fieldCandidates = []; // { field, col, score, hdr }
 
     for (let c = 0; c < headerRow.length; c++) {
@@ -9365,6 +9387,7 @@ window.MEDIAPULSE_CONFIG = {
 
     const bannerScanEnd = Math.max(bestRowIdx, Math.min(sheet.rows.length, 15));
     for (let r = 0; r < bannerScanEnd; r++) {
+      if (sheet.hiddenRows && sheet.hiddenRows[r]) continue;
       const row = sheet.rows[r] || [];
       for (let c = 0; c < Math.min(row.length - 1, 10); c++) {
         const rawK = String(row[c]?.text || '').trim();
@@ -9400,8 +9423,13 @@ window.MEDIAPULSE_CONFIG = {
       if (campM && !detectedCampaignName) detectedCampaignName = campM[1].trim();
     }
 
+    let hiddenRowsSkipped = 0;
     for (let r = dataStartRow; r < sheet.rows.length; r++) {
       const row = sheet.rows[r] || [];
+      if (sheet.hiddenRows && sheet.hiddenRows[r]) {
+        if (row.some(cell => cell && String(cell.text || '').trim())) hiddenRowsSkipped++;
+        continue;
+      }
       for (let c = 0; c < Math.min(row.length, 25); c++) {
         if (/^budget\s*\(ctc\)/i.test(row[c]?.text || '')) {
           for (let k = c + 1; k < Math.min(row.length, c + 5); k++) {
@@ -9439,7 +9467,8 @@ window.MEDIAPULSE_CONFIG = {
       detectedMsNo,
       detectedPlanVersion,
       detectedCurrency: detectedCurrency || 'USD',
-      detectedBudgetCTC
+      detectedBudgetCTC,
+      hiddenRowsSkipped
     };
   }
 
@@ -9623,6 +9652,8 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     for (let r = startIdx; r < sheet.rows.length; r++) {
+      // Strictly skip hidden / collapsed rows in Excel (e.g. cancelled/template lines hidden by planner)
+      if (sheet.hiddenRows && sheet.hiddenRows[r]) continue;
       const row = sheet.rows[r];
       if (!row) continue;
 
@@ -9632,7 +9663,16 @@ window.MEDIAPULSE_CONFIG = {
         continue;
       }
 
-      const getOwnVal = (idx) => (idx >= 0 && row[idx] ? String(row[idx].text || '').trim() : '');
+      const getOwnVal = (idx) => {
+        if (idx < 0 || !row[idx]) return '';
+        const own = String(row[idx].text || '').trim();
+        if (own) return own;
+        // If this visible row is a vertical-merge slave whose master row was hidden, inherit the master text safely
+        if (row[idx].isVerticalSlave && sheet.hiddenRows && sheet.hiddenRows[row[idx].masterRow]) {
+          return String(row[idx].mergedText || '').trim();
+        }
+        return '';
+      };
       const getOwnRaw = (idx) => (idx >= 0 && row[idx] ? row[idx].value : '');
       const getMergedVal = (idx) => (idx >= 0 && row[idx] ? String(row[idx].mergedText || '').trim() : '');
       const isVertSlave = (idx) => Boolean(idx >= 0 && row[idx] && row[idx].isVerticalSlave);
@@ -13855,7 +13895,7 @@ window.MEDIAPULSE_CONFIG = {
                     <strong>Want to test the matrix flowchart import right away?</strong>
                     <div class="muted" style="font-size:12.5px">Download a realistic agency Excel matrix template (merged Month headers, weekly dates, shaded flight bars & weekly spend).</div>
                   </div>
-                  <button class="btn btn-secondary" id="dl-sample-xlsx">⬇ Download Sample Matrix (.xlsx)</button>
+                  <button class="btn btn-secondary" id="dl-sample-xlsx">${global.MediaIcons ? global.MediaIcons.icon('download', 14) : ''} Download Sample Matrix (.xlsx)</button>
                 </div>
               ` : `
                 <div class="import-file-bar">
@@ -13863,6 +13903,7 @@ window.MEDIAPULSE_CONFIG = {
                     <strong>${global.MediaIcons ? global.MediaIcons.icon('fileText', 14) : ''} ${esc(parsedWorkbook.fileName)}</strong>
                     <span class="pill-soft" style="margin-left:8px">${esc(parsedWorkbook.engine)} Engine</span>
                     <span class="pill-soft" style="margin-left:4px">${analysis.mode === 'matrix' ? `Matrix Flowchart (${analysis.dateColumns.length} date cols · ${analysis.stepDays}d step)` : 'Tabular Start/End Mode'}</span>
+                    ${analysis.hiddenRowsSkipped > 0 ? `<span class="pill-soft" style="margin-left:4px;background:#FFF1F2;color:#BE123C">${analysis.hiddenRowsSkipped} hidden row${analysis.hiddenRowsSkipped === 1 ? '' : 's'} skipped</span>` : ''}
                   </div>
                   <button class="btn btn-xs btn-secondary" id="change-file-btn">Choose Another File</button>
                 </div>
