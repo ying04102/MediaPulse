@@ -2874,9 +2874,9 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   transform: scale(1.06);
 }
 
-/* Pure-White Secondary Navigation Sidebar (Dribbble Style) */
+/* Pure-White Secondary Navigation Sidebar (Dribbble Style + Collapsible Hover-Peek) */
 .sidebar {
-  width: 244px;
+  width: 248px;
   flex-shrink: 0;
   height: 100vh;
   background: #FFFFFF;
@@ -2888,6 +2888,47 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   overflow-x: hidden;
   scrollbar-width: thin;
   scrollbar-color: rgba(148, 163, 184, 0.3) transparent;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease, box-shadow 0.2s ease;
+  z-index: 30;
+}
+.nav-item > span:not(.nav-ico):not(.nav-badge) {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Collapsed & Hover-Peek Sidebar States (floats cleanly below Top Bar so toggle button stays clickable!) */
+.app-shell.sidebar-collapsed .sidebar {
+  position: fixed;
+  left: 64px;
+  top: 64px;
+  bottom: 0;
+  height: calc(100vh - 64px);
+  width: 248px;
+  border-top: 1px solid var(--border);
+  border-top-right-radius: 14px;
+  transform: translateX(-106%);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: none;
+  z-index: 95;
+}
+.app-shell.sidebar-collapsed.sidebar-peek .sidebar {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  box-shadow: 16px 0 44px rgba(15, 19, 38, 0.14);
+}
+.tb-sidebar-toggle {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+.app-shell.sidebar-collapsed .tb-sidebar-toggle {
+  border-color: #FDA4AF;
+  background: #FFF1F2;
+  color: #F43F5E;
 }
 .sidebar::-webkit-scrollbar { width: 5px; }
 .sidebar::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.28); border-radius: 99px; }
@@ -3841,6 +3882,192 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   background: rgba(244, 63, 94, 0.45);
 }
 
+/* ==========================================================================
+   CUSTOM STYLED DRIBBBLE DROPDOWN SELECTS (PERFECT ALIGNMENT & ROUNDED MENU)
+   ========================================================================== */
+.mp-native-select-hidden {
+  position: absolute !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  pointer-events: none !important;
+}
+
+.mp-select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 34px;
+  padding: 0 10px 0 12px;
+  border: 1px solid #E2E6F0;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #111827;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+  box-shadow: 0 1px 2px rgba(15, 19, 38, 0.03);
+}
+.mp-select-trigger:hover {
+  border-color: #CBD5E1;
+  background: #FAFBFC;
+}
+.mp-select-trigger.is-open {
+  border-color: #FDA4AF;
+  box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.12);
+  background: #FFFFFF;
+}
+.mp-select-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  text-align: left;
+}
+.mp-select-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #8A94A6;
+  flex-shrink: 0;
+  transition: transform 0.16s ease, color 0.14s ease;
+}
+.mp-select-trigger.is-open .mp-select-caret {
+  transform: rotate(180deg);
+  color: #F43F5E;
+}
+
+/* Inline Select Variant (e.g., Group: Channel) */
+.inline-select {
+  height: 34px;
+  padding: 0 8px 0 11px;
+  border-radius: 10px;
+  border-color: #E2E6F0;
+}
+.mp-select-trigger.is-inline {
+  height: 26px;
+  border: none;
+  box-shadow: none;
+  background: transparent;
+  padding: 0 2px 0 4px;
+  font-weight: 600;
+  color: #111827;
+}
+.mp-select-trigger.is-inline:hover,
+.mp-select-trigger.is-inline.is-open {
+  background: transparent;
+  box-shadow: none;
+}
+
+/* Sidebar Team Switcher Variant */
+.mp-select-trigger.is-team {
+  width: 100%;
+  height: 34px;
+  background: #F7F8FA;
+  border-color: #E5E8F0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1E293B;
+}
+.mp-select-trigger.is-team:hover,
+.mp-select-trigger.is-team.is-open {
+  background: #FFFFFF;
+  border-color: #FDA4AF;
+}
+
+/* Status Pill Variant (Flowchart, Placements, Campaigns) */
+.mp-select-trigger.is-status-pill {
+  height: 26px;
+  padding: 0 8px 0 10px;
+  border-radius: 99px;
+  font-size: 11.5px;
+  font-weight: 700;
+  gap: 5px;
+  max-width: 146px;
+  box-shadow: none;
+}
+.mp-select-trigger.is-status-pill .mp-select-caret {
+  color: currentColor;
+  opacity: 0.72;
+}
+
+/* Floating Rounded White Popover Menu */
+.mp-select-popover {
+  position: fixed;
+  z-index: 320;
+  background: #FFFFFF;
+  border: 1px solid #ECEEF3;
+  border-radius: 14px;
+  box-shadow: 0 18px 44px rgba(15, 19, 38, 0.14), 0 2px 8px rgba(15, 19, 38, 0.04);
+  padding: 6px;
+  max-height: 300px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  scrollbar-width: thin;
+  animation: mpPopIn 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes mpPopIn {
+  from { opacity: 0; transform: translateY(-4px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.mp-select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 8px 11px;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #374151;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.mp-select-option:hover:not(:disabled) {
+  background: #F7F8FA;
+  color: #111827;
+}
+.mp-select-option.is-selected {
+  background: #FFF1F2;
+  color: #BE123C;
+  font-weight: 600;
+}
+.mp-select-option:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.mp-select-opt-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-select-check {
+  color: #F43F5E;
+  flex-shrink: 0;
+}
+
+/* Fix alignment for remaining standard modal <select> fields */
+.field select {
+  height: 36px;
+  padding: 0 10px;
+  line-height: 1.25;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -3921,7 +4148,11 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
     sparkles: '<path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/>',
     arrowRight: '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
     arrowLeft: '<line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/>',
-    plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>'
+    plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+    chevronDown: '<polyline points="6 9 12 15 18 9"/>',
+    panelLeft: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/>',
+    panelLeftClose: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="16 15 13 12 16 9"/>',
+    panelLeftOpen: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="14 9 17 12 14 15"/>'
   };
 
   function icon(name, size, extraClass) {
@@ -3992,7 +4223,162 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
     });
   }
 
-  global.MediaIcons = { icon, attachTableColumnResize };
+  /**
+   * Custom Styled Dribbble Dropdown Enhancer:
+   * Replaces ugly OS <select> menus with a crisp floating rounded white popover while keeping
+   * the native <select> in the DOM so all existing IDs, values, and `change` listeners work identically!
+   */
+  let activePopoverCleanup = null;
+
+  function closeSelectPopover() {
+    document.getElementById('mp-select-popover')?.remove();
+    document.querySelectorAll('.mp-select-trigger.is-open').forEach(el => el.classList.remove('is-open'));
+    if (activePopoverCleanup) {
+      activePopoverCleanup();
+      activePopoverCleanup = null;
+    }
+  }
+
+  function openSelectPopover(selectEl, triggerBtn) {
+    const wasOpen = triggerBtn.classList.contains('is-open');
+    closeSelectPopover();
+    if (wasOpen) return;
+
+    triggerBtn.classList.add('is-open');
+    const pop = document.createElement('div');
+    pop.id = 'mp-select-popover';
+    pop.className = 'mp-select-popover';
+    pop.setAttribute('role', 'listbox');
+
+    const opts = Array.from(selectEl.options || []);
+    opts.forEach((opt) => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = `mp-select-option${opt.selected ? ' is-selected' : ''}`;
+      if (opt.disabled) item.disabled = true;
+      item.innerHTML = `
+        <span class="mp-select-opt-label"></span>
+        ${opt.selected ? icon('check', 13, 'mp-select-check') : ''}
+      `;
+      item.querySelector('.mp-select-opt-label').textContent = opt.textContent || '';
+      item.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (selectEl.value !== opt.value) {
+          selectEl.value = opt.value;
+          selectEl.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        // Refresh trigger label immediately (even if listener doesn't trigger full re-render)
+        const lbl = triggerBtn.querySelector('.mp-select-label');
+        if (lbl) lbl.textContent = opt.textContent || '';
+        closeSelectPopover();
+      });
+      pop.appendChild(item);
+    });
+
+    document.body.appendChild(pop);
+
+    // Smart viewport positioning (align left edge, flip above if near bottom)
+    const rect = triggerBtn.getBoundingClientRect();
+    const popW = Math.max(rect.width, 172);
+    pop.style.minWidth = `${Math.round(popW)}px`;
+    pop.style.maxWidth = '320px';
+
+    const popRect = pop.getBoundingClientRect();
+    let top = rect.bottom + 6;
+    if (top + popRect.height > window.innerHeight - 12 && rect.top - popRect.height - 6 > 12) {
+      top = rect.top - popRect.height - 6;
+    }
+    let left = rect.left;
+    if (left + popRect.width > window.innerWidth - 12) {
+      left = Math.max(12, window.innerWidth - popRect.width - 12);
+    }
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.left = `${Math.round(left)}px`;
+
+    // Scroll selected item into view if list is tall
+    pop.querySelector('.mp-select-option.is-selected')?.scrollIntoView({ block: 'nearest' });
+
+    const onDocClick = (e) => {
+      if (!pop.contains(e.target) && !triggerBtn.contains(e.target)) closeSelectPopover();
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeSelectPopover();
+    };
+    const onScroll = (e) => {
+      if (pop.contains(e.target)) return;
+      closeSelectPopover();
+    };
+
+    setTimeout(() => {
+      document.addEventListener('click', onDocClick);
+      document.addEventListener('keydown', onKey);
+      window.addEventListener('scroll', onScroll, true);
+      window.addEventListener('resize', closeSelectPopover);
+    }, 0);
+
+    activePopoverCleanup = () => {
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKey);
+      window.removeEventListener('scroll', onScroll, true);
+      window.removeEventListener('resize', closeSelectPopover);
+    };
+  }
+
+  function enhanceSelects(root) {
+    const scope = root || document;
+    const selects = scope.querySelectorAll('select.input-sm, .inline-select select, select.sb-team-select, select.status-select-pill');
+    selects.forEach(sel => {
+      if (sel.dataset.mpEnhanced === '1') return;
+      sel.dataset.mpEnhanced = '1';
+
+      const isPill = sel.classList.contains('status-select-pill');
+      const isInline = Boolean(sel.closest('.inline-select'));
+      const isTeam = sel.classList.contains('sb-team-select');
+
+      const trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'mp-select-trigger'
+        + (isPill ? ' is-status-pill' : '')
+        + (isInline ? ' is-inline' : '')
+        + (isTeam ? ' is-team' : '');
+      if (sel.title) trigger.title = sel.title;
+      if (sel.disabled) trigger.disabled = true;
+
+      // Mirror status pill inline color/background/border cleanly
+      if (isPill) {
+        if (sel.style.color) trigger.style.color = sel.style.color;
+        if (sel.style.background) trigger.style.background = sel.style.background;
+        if (sel.style.borderColor) trigger.style.borderColor = sel.style.borderColor;
+      } else if (sel.style.width) {
+        trigger.style.width = sel.style.width;
+      } else if (sel.style.maxWidth) {
+        trigger.style.maxWidth = sel.style.maxWidth;
+      }
+
+      const selectedOpt = sel.options[sel.selectedIndex] || sel.options[0];
+      const labelSpan = document.createElement('span');
+      labelSpan.className = 'mp-select-label';
+      labelSpan.textContent = selectedOpt ? selectedOpt.textContent : '';
+      trigger.appendChild(labelSpan);
+
+      const caretWrap = document.createElement('span');
+      caretWrap.className = 'mp-select-caret';
+      caretWrap.innerHTML = icon('chevronDown', isPill ? 12 : 14);
+      trigger.appendChild(caretWrap);
+
+      sel.classList.add('mp-native-select-hidden');
+      sel.tabIndex = -1;
+      sel.parentNode.insertBefore(trigger, sel.nextSibling);
+
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        openSelectPopover(sel, trigger);
+      });
+    });
+  }
+
+  global.MediaIcons = { icon, attachTableColumnResize, enhanceSelects, closeSelectPopover };
 })(window);
 
   </script>
@@ -15751,10 +16137,21 @@ window.MEDIAPULSE_CONFIG = {
 
   class MediaPulseApp {
     constructor() {
+      let savedPinned = true;
+      try {
+        const rawPin = localStorage.getItem('mp_sidebar_pinned');
+        if (rawPin === 'false') savedPinned = false;
+      } catch (_e) {}
+
+      this._peekTimer = null;
+      this._collapseGuardUntil = 0;
+
       this.state = {
         view: 'today', // 'today' | 'dashboard' | 'campaigns' | 'flowchart' | 'placements' | 'tasks' | 'team'
         activeCampaignId: 'ALL',
         campaignSearch: '',
+        sidebarPinned: savedPinned,
+        sidebarPeek: false,
         openMenu: null, // null | 'tools' | 'profile'
         campaignFilters: {
           status: 'ALL',
@@ -15824,6 +16221,56 @@ window.MEDIAPULSE_CONFIG = {
           this.renderTopbar();
         }
       });
+
+      const sbEl = document.getElementById('sidebar');
+      if (sbEl) {
+        sbEl.addEventListener('mouseenter', () => {
+          if (!this.state.sidebarPinned) this.openSidebarPeek();
+        });
+        sbEl.addEventListener('mouseleave', () => {
+          if (!this.state.sidebarPinned) this.scheduleCloseSidebarPeek();
+        });
+      }
+    }
+
+    syncSidebarShellClasses() {
+      const shell = document.querySelector('.app-shell');
+      if (!shell) return;
+      shell.classList.toggle('sidebar-collapsed', !this.state.sidebarPinned);
+      shell.classList.toggle('sidebar-peek', !this.state.sidebarPinned && this.state.sidebarPeek);
+    }
+
+    openSidebarPeek() {
+      if (this._peekTimer) { clearTimeout(this._peekTimer); this._peekTimer = null; }
+      if (!this.state.sidebarPeek) {
+        this.state.sidebarPeek = true;
+        this.syncSidebarShellClasses();
+      }
+    }
+
+    scheduleCloseSidebarPeek() {
+      if (this._peekTimer) clearTimeout(this._peekTimer);
+      this._peekTimer = setTimeout(() => {
+        // Keep floating sidebar open while a dropdown popover is open inside it
+        if (document.getElementById('mp-select-popover')) return;
+        const sb = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('tb-sidebar-toggle');
+        if ((sb && sb.matches(':hover')) || (toggleBtn && toggleBtn.matches(':hover'))) return;
+        this.state.sidebarPeek = false;
+        this.syncSidebarShellClasses();
+      }, 220);
+    }
+
+    toggleSidebarPinned() {
+      if (this._peekTimer) { clearTimeout(this._peekTimer); this._peekTimer = null; }
+      this.state.sidebarPinned = !this.state.sidebarPinned;
+      this.state.sidebarPeek = false;
+      if (!this.state.sidebarPinned) {
+        this._collapseGuardUntil = Date.now() + 260;
+      }
+      try { localStorage.setItem('mp_sidebar_pinned', String(this.state.sidebarPinned)); } catch (_e) {}
+      this.syncSidebarShellClasses();
+      this.renderTopbar();
     }
 
     setView(view) {
@@ -16173,6 +16620,9 @@ window.MEDIAPULSE_CONFIG = {
         this.state.openMenu = this.state.openMenu === 'tools' ? null : 'tools';
         this.renderTopbar();
       });
+      if (global.MediaIcons && global.MediaIcons.enhanceSelects) {
+        global.MediaIcons.enhanceSelects(sidebarEl);
+      }
     }
 
     renderTopbar() {
@@ -16208,6 +16658,13 @@ window.MEDIAPULSE_CONFIG = {
 
       topbarEl.innerHTML = `
         <div class="tb-left">
+          <button type="button"
+                  class="tb-icon-btn tb-sidebar-toggle ${this.state.sidebarPinned ? 'is-pinned' : ''}"
+                  id="tb-sidebar-toggle"
+                  title="${this.state.sidebarPinned ? 'Hide sidebar to expand workspace' : 'Hover to peek · Click to pin sidebar'}"
+                  aria-label="Toggle sidebar">
+            ${global.MediaIcons ? global.MediaIcons.icon(this.state.sidebarPinned ? 'panelLeftClose' : 'panelLeftOpen', 17) : ''}
+          </button>
           <div class="tb-breadcrumb">
             <span class="tb-team-chip">${esc(activeTeam?.name || 'Core Team')}</span>
             <span class="tb-sep">/</span>
@@ -16288,6 +16745,25 @@ window.MEDIAPULSE_CONFIG = {
         </div>
       `;
 
+      const sbToggleBtn = topbarEl.querySelector('#tb-sidebar-toggle');
+      if (sbToggleBtn) {
+        sbToggleBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.toggleSidebarPinned();
+        });
+        sbToggleBtn.addEventListener('mouseenter', () => {
+          if (!this.state.sidebarPinned && Date.now() > (this._collapseGuardUntil || 0)) {
+            this.openSidebarPeek();
+          }
+        });
+        sbToggleBtn.addEventListener('mouseleave', () => {
+          this._collapseGuardUntil = 0;
+          if (!this.state.sidebarPinned) {
+            this.scheduleCloseSidebarPeek();
+          }
+        });
+      }
+
       topbarEl.querySelector('#tb-clear-scope')?.addEventListener('click', () => this.setActiveCampaign('ALL'));
       topbarEl.querySelector('#tb-upload-btn')?.addEventListener('click', () => this.openUploadModal());
       topbarEl.querySelector('#tb-alerts-btn')?.addEventListener('click', () => this.setView('today'));
@@ -16353,6 +16829,10 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     render() {
+      if (global.MediaIcons && global.MediaIcons.closeSelectPopover) {
+        global.MediaIcons.closeSelectPopover();
+      }
+      this.syncSidebarShellClasses();
       this.renderWorkspaceRail();
       this.renderSidebar();
       this.renderTopbar();
@@ -16365,6 +16845,9 @@ window.MEDIAPULSE_CONFIG = {
       else if (this.state.view === 'placements') global.MediaViews.renderPlacements(main, this);
       else if (this.state.view === 'tasks') global.MediaViews.renderTasks(main, this);
       else if (this.state.view === 'team') global.MediaViews.renderTeam(main, this);
+      if (global.MediaIcons && global.MediaIcons.enhanceSelects) {
+        global.MediaIcons.enhanceSelects(main);
+      }
     }
   }
 
