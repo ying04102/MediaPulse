@@ -5558,7 +5558,7 @@ window.MEDIAPULSE_CONFIG = {
     if (!fullText) return 'Digital';
 
     // 1. 3PP Social (3rd party social, KOL, KOC, Influencer, Content Partnership, Publisher Social Posts)
-    const RX_3PP_EXPLICIT = /\b(3pp|3p\s*social|3rd[\s-]*party\s*social|third[\s-]*party\s*social|kols?|kocs?|influencers?|creators?|seeding|content\s*partnership|branded\s*content|advertorial\s*post|sponsored\s*post|publisher\s*social)\b/i;
+    const RX_3PP_EXPLICIT = /\b(3pp|3p\s*social|3rd[\s_-]*pp|third[\s_-]*pp|3rd[\s-]*party\s*social|third[\s-]*party\s*social|kols?|kocs?|influencers?|creators?|seeding|content\s*partnership|branded\s*content|advertorial\s*post|sponsored\s*post|publisher\s*social)\b/i;
     const RX_HK_3PP_PUBS = /(presslogic|holidaysmart|girlsstyle|girlstyle|businessfocus|urbanlife|u\s*lifestyle|u\s*food|u\s*beauty|u\s*travel|weekend\s*weekly|新假期|new\s*monday|東方新地|sundaykiss|oh!\s*爸媽|ohpama|popdaily|she\.com|beautyexchange|gotrip|topick|esdlife|jetso|more\s*hk|cosmopolitan|elle\s*hk|marie\s*claire|harpers?\s*bazaar|hk01|ulifestyle|nmplus|menclub|tagsis|timable|openrice)/i;
     const RX_SOCIAL_ACTIVITY = /\b(social|fb|ig|facebook|instagram|reel|reels|story|stories|feed\s*post|post\s*boost|boosting|tiktok|xhs|xiaohongshu|threads|kol|video\s*post|carousel|ig\s*post|fb\s*post)\b/i;
     if (RX_3PP_EXPLICIT.test(fullText)) return '3PP Social';
@@ -5880,10 +5880,74 @@ window.MEDIAPULSE_CONFIG = {
     return sign + sym + abs.toLocaleString('en-US', { minimumFractionDigits: hasCents ? 2 : 0, maximumFractionDigits: hasCents ? 2 : 0 });
   }
 
+  function parseCompactQuantity(str) {
+    const m = String(str || '').trim().match(/^(\d+(?:\.\d+)?)\s*([KMB])?\s+(.+)$/i);
+    if (!m) return null;
+    let val = Number(m[1]);
+    if (!isFinite(val)) return null;
+    const suf = (m[2] || '').toUpperCase();
+    if (suf === 'K') val *= 1000;
+    else if (suf === 'M') val *= 1000000;
+    else if (suf === 'B') val *= 1000000000;
+    return { qty: val, unit: m[3].trim() };
+  }
+
+  function aggregateEntitlements(entries) {
+    const order = [];
+    const buckets = new Map();
+    const addMetric = (qty, unit) => {
+      const n = Number(qty) || 0;
+      const u = String(unit || '').trim();
+      if (n <= 0) return;
+      const key = u.toLowerCase();
+      if (!buckets.has(key)) {
+        const b = { label: u, sum: 0 };
+        buckets.set(key, b);
+        order.push(b);
+      }
+      buckets.get(key).sum += n;
+    };
+
+    (Array.isArray(entries) ? entries : []).forEach(e => {
+      const rawQty = Number(e?.qty ?? e?.entitlementRaw ?? e?.impressions) || 0;
+      const rawUnit = String(e?.unit ?? e?.entitlementUnit ?? '').trim();
+      if (!rawUnit) {
+        addMetric(rawQty, '');
+        return;
+      }
+      const parts = rawUnit.split(/\s*\+\s*/).map(s => s.trim()).filter(Boolean);
+      addMetric(rawQty, parts[0] || '');
+      for (let i = 1; i < parts.length; i++) {
+        const parsed = parseCompactQuantity(parts[i]);
+        if (parsed) addMetric(parsed.qty, parsed.unit);
+        else {
+          const k = 'extra_' + parts[i].toLowerCase();
+          if (!buckets.has(k)) {
+            const b = { label: parts[i], rawText: parts[i] };
+            buckets.set(k, b);
+            order.push(b);
+          }
+        }
+      }
+    });
+
+    if (order.length === 0) return '—';
+    return order.map(b => {
+      if (b.rawText) return b.rawText;
+      if (/sov/i.test(b.label) && b.sum <= 1) {
+        return (b.sum * 100).toFixed(2).replace(/\.00$/, '') + '% SOV';
+      }
+      return formatCompact(b.sum) + (b.label ? ' ' + b.label : '');
+    }).join(' + ');
+  }
+
   function formatEntitlement(pl) {
     const raw = pl.entitlementRaw !== undefined ? Number(pl.entitlementRaw) : Number(pl.impressions || 0);
-    const unit = pl.entitlementUnit || '';
-    if (!raw) return '—';
+    const unit = String(pl.entitlementUnit || '').trim();
+    if (!raw && !unit.includes('+')) return '—';
+    if (unit.includes('+')) {
+      return aggregateEntitlements([{ qty: raw, unit }]);
+    }
     if (/sov/i.test(unit) && raw <= 1) return (raw * 100).toFixed(2).replace(/\.00$/, '') + '% SOV';
     return formatCompact(raw) + (unit ? ' ' + unit : '');
   }
@@ -5936,21 +6000,11 @@ window.MEDIAPULSE_CONFIG = {
       const sharedStatus = statuses.size === 1 ? first.status : 'MIXED';
       const liveCount = c.items.filter(p => p.status === 'Launched' || p.status === 'Completed').length;
 
-      // Aggregate entitlement if all non-zero items share the same unit
-      const nonZeroEnt = c.items.filter(p => Number(p.entitlementRaw ?? p.impressions) > 0);
-      const units = new Set(nonZeroEnt.map(p => (p.entitlementUnit || '').trim().toLowerCase()));
-      let entitlementSummary = '—';
-      if (nonZeroEnt.length > 0 && units.size === 1) {
-        const unitLabel = nonZeroEnt[0].entitlementUnit || '';
-        const sumRaw = nonZeroEnt.reduce((s, p) => s + Number(p.entitlementRaw ?? p.impressions), 0);
-        if (/sov/i.test(unitLabel) && sumRaw <= 1) {
-          entitlementSummary = (sumRaw * 100).toFixed(2).replace(/\.00$/, '') + '% SOV';
-        } else {
-          entitlementSummary = formatCompact(sumRaw) + (unitLabel ? ' ' + unitLabel : '');
-        }
-      } else if (nonZeroEnt.length > 0) {
-        entitlementSummary = `${nonZeroEnt.length} metrics`;
-      }
+      // Aggregate entitlements cleanly across all children (supports dual/multi-KPI metrics like "2.1M Impressions + 24.5K Thruplays")
+      const entitlementSummary = aggregateEntitlements(c.items.map(p => ({
+        qty: Number(p.entitlementRaw ?? p.impressions) || 0,
+        unit: p.entitlementUnit || ''
+      })));
 
       // Compute union flight spans across all children
       const allIntervals = [];
@@ -8433,6 +8487,7 @@ window.MEDIAPULSE_CONFIG = {
     formatCompact,
     formatShortDate,
     formatEntitlement,
+    aggregateEntitlements,
     formatKPI,
     getPlacementCost,
     groupPlacementVersions,
@@ -9942,12 +9997,16 @@ window.MEDIAPULSE_CONFIG = {
     if (!val) return 0;
     const str = String(val).trim();
     if (!str || str === '-' || str === '—') return 0;
-    const cleaned = str.replace(/[$€£¥,\s]/g, '').replace(/^(HK|S|US|AU|CA|NT|MY|CN)\$?/i, '');
+    const cleaned = str.replace(/^(HK|S|US|AU|CA|NT|MY|CN)\$?\s*/i, '').replace(/[$€£¥,\s]/g, '');
     let mult = 1;
     let numPart = cleaned;
-    if (/k$/i.test(cleaned)) { mult = 1000; numPart = cleaned.slice(0, -1); }
-    else if (/m$/i.test(cleaned)) { mult = 1000000; numPart = cleaned.slice(0, -1); }
-    const n = parseFloat(numPart);
+    if (/%$/.test(numPart)) { numPart = numPart.slice(0, -1); }
+    else if (/k$/i.test(numPart)) { mult = 1000; numPart = numPart.slice(0, -1); }
+    else if (/m$/i.test(numPart)) { mult = 1000000; numPart = numPart.slice(0, -1); }
+    else if (/b$/i.test(numPart)) { mult = 1000000000; numPart = numPart.slice(0, -1); }
+    // Strict full-string numeric validation: never extract "90" from prose like "90s Skippable Video"!
+    if (!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(numPart)) return 0;
+    const n = Number(numPart);
     return isFinite(n) ? n * mult : 0;
   }
 
@@ -10836,7 +10895,7 @@ window.MEDIAPULSE_CONFIG = {
 
     // Content-Intelligence Self-Correction: inspect actual data values to verify/discover KPI & Entitlement columns
     // even when headers are non-standard or missing!
-    const ENT_UNIT_RX = /^(impressions?|imps?|views?|clicks?|reach|sov|panels?|spots?|tvrs?|tarps?|grps?|trps?|insertions?|packages?|engagements?|leads?|conversions?)$/i;
+    const ENT_UNIT_RX = /^(impressions?|imps?|views?|thruplays?|clicks?|reach|sov|panels?|spots?|tvrs?|tarps?|grps?|trps?|insertions?|packages?|engagements?|leads?|conversions?)$/i;
     const maxMetaCol = dateColumns.length > 0 ? dateColumns[0].colIndex : headerRow.length;
 
     if (mapping.buyingModel === -1) {
@@ -11047,9 +11106,12 @@ window.MEDIAPULSE_CONFIG = {
           byValue = true;
         } else if (t !== '0' && t !== '$0' && t !== '-' && t !== '—' && lower !== 'n/a' && lower !== 'false' && lower !== 'no') {
           const num = parseNumeric(t);
-          if (num > 0 || t.length <= 6) {
+          if (num > 0) {
             byValue = true;
             numericVal = num;
+            label = t;
+          } else if (t.length <= 4 && !/^\d+s$/i.test(t)) {
+            byValue = true;
             label = t;
           }
         }
@@ -11108,10 +11170,11 @@ window.MEDIAPULSE_CONFIG = {
     if (!s) return false;
     // Numbered bullet / list items: "(1) Interest Targeting...", "(2) Custom Targeting...", "- 3x versions", "• ..."
     if (/^\(\d+\)\s*/.test(s) || /^[-•*]\s*/.test(s) || /^\d+\.\s+/.test(s)) return true;
-    // Standalone demographic / target audience line (e.g. "F25-54", "F35-54", "P18+", "M25-44", "Adults 25-54", "TA: F25-54")
+    // Standalone demographic / target audience line (e.g. "F25-54", "F35-54", "P18+", "M25-44", "Adults 25-54", "TA: F25-54", "TA Personas:")
     if (/^(?:(?:ta|target\s*audience|demo|audience|geo|location)\s*[:\-]\s*)?(?:[fmpa]|adults?|females?|males?|all|women|men)\s*\d{2}\s*(?:[-–~]\s*\d{2}|\+)$/i.test(s)) return true;
-    if (/^(?:ta|target\s*audience|demo|geo|location)\s*[:\-]/i.test(s)) return true;
-    // Explicit targeting / spec / remark lead-in phrases
+    if (/^(?:ta(\s*personas?)?|target\s*audience|demo|geo|location|targeting)\s*[:\-]?/i.test(s) && (s.length > 10 || /[:\-]/.test(s) || /^ta\s*personas?/i.test(s))) return true;
+    // Explicit targeting / objective / spec / remark lead-in phrases
+    if (/^(objective|campaign\s*objective|goal|kpi\s*split|split|ctr|vtr|rotational\b|official\s*account\b|app\s*interests?\s*:)/i.test(s)) return true;
     if (/^(interest|audience|custom|contextual|behavioral|geo|demo|demographic|retargeting|lookalike)\s*(tar|aud|:)/i.test(s)) return true;
     if (/^(whitelisting|blacklisting|frequency\s*cap|creative\s*version|remark|note|subject\s*to|need\s*to\s*futher|need\s*to\s*further|pns\s*audience|retarget\b)/i.test(s)) return true;
     if (/^\d+x\s*tvs/i.test(s)) return true;
@@ -11195,14 +11258,17 @@ window.MEDIAPULSE_CONFIG = {
     if (/\b(?:[fmpa]|adults?|females?|males?|women|men|parents?)\s*\d{2}\s*(?:[-–~]\s*\d{2}|\+)\b/i.test(s)) {
       targetScore += 3;
     }
-    if (/^(?:ta|target\s*audience|demo|audience|geo|location)\s*[:\-]/i.test(s)) {
+    if (/^(?:ta(\s*personas?)?|target\s*audience|demo|audience|geo|location|targeting)\s*[:\-]?/i.test(s)) {
       targetScore += 3;
     }
-    if (/\b(shoppers?|lovers?|parents?|household|white\s*collars?|coffeeholics?|pet\s*(food|toys|insurance|medications|supplies|owners?)|competitors?|cart\s*abandon|visitors?|mass\b|broad\b|hk\s*(and|&)\s*macau|gamers?|students?|executives?|mothers?|mums?|moms?|families|age\s*\d{2})\b/i.test(s)) {
+    if (/\b(gen\s*z|dink|silver\s*age|family-?focused|new\s*hkers?|app\s*interests?|shoppers?|lovers?|parents?|household|white\s*collars?|coffeeholics?|pet\s*(food|toys|insurance|medications|supplies|owners?)|competitors?|cart\s*abandon|visitors?|mass\b|broad\b|hk\s*(and|&)\s*macau|gamers?|students?|executives?|mothers?|mums?|moms?|families|age\s*\d{2})\b/i.test(s)) {
       targetScore += 2;
     }
 
     // 2. Strong Placement Details / Ad Specs / Execution Mechanics signals
+    if (/^(objective|campaign\s*objective|ctr|vtr|rotational\b|official\s*account\b|subject\s*to)/i.test(s)) {
+      detailScore += 5;
+    }
     if (/\b\d+\s*[x×]\s*\d+\s*(px|mm|cm|in)?\b/i.test(s)) {
       detailScore += 4;
     }
@@ -11388,20 +11454,73 @@ window.MEDIAPULSE_CONFIG = {
         && clientCost <= 1.01 && mediaCostNett <= 1.01;
       if (isStrayPercentRow) continue;
 
+      // 0b. Pure floating Gantt caption / spacer row (only calendar cells have text/fill, ALL metadata columns are completely empty!)
+      const hasAnyMetaData = Boolean(ownChannel || ownPublisher || rawPlacementText || version || buyingModel || impressions > 0 || buyingRate > 0 || mediaCostNett > 0 || clientCost > 0 || hasOwnExplicitDates || dedicatedTargeting || dedicatedDetails);
+      if (!hasAnyMetaData) continue;
+
       // Check for loose remarks sitting in Version column with no dates/cost
       const versionIsLooseRemark = Boolean(version) && !hasOwnExplicitDates && mediaCostNett === 0 && clientCost === 0 && !buyingModel && looksLikeTargetingOrRemarkText(version);
       const hasGenuineOwnVersion = Boolean(version) && !versionIsLooseRemark;
 
-      const hasOwnCost = mediaCostNett > 1.01 || clientCost > 1.01 || matrixSum > 10;
+      const sheetHasExplicitScheduleCols = mapping.startDate >= 0 && (mapping.clientCost >= 0 || mapping.budget >= 0);
+      const hasOwnCost = mediaCostNett > 1.01 || clientCost > 1.01 || (matrixSum > 10 && !sheetHasExplicitScheduleCols);
       const hasOwnFlights = matrixFlights.length > 0 || hasOwnExplicitDates;
       const hasOwnVersionData = hasOwnExplicitDates || hasOwnCost || hasGenuineOwnVersion || Boolean(buyingModel && (impressions > 0 || buyingRate > 0));
-      const sheetHasExplicitScheduleCols = mapping.startDate >= 0 && (mapping.clientCost >= 0 || mapping.budget >= 0);
 
       // 1. Section Header Row (e.g. "Print", "Display", "Own Social", "OOH", "Digital", "Meta")
       if (ownChannel && !ownPublisher && !rawPlacementText && !hasOwnVersionData && (!hasOwnFlights || sheetHasExplicitScheduleCols)) {
         currentChannel = ownChannel;
         sectionDividerChannel = ownChannel;
         activeBlock = null;
+        continue;
+      }
+
+      // 1b. Secondary KPI & Entitlement Sub-Row belonging to the active Placement / Version
+      // (e.g. Row 1: "Social Post Boosting | $50 CPM | 210,000 Impressions | $36,750"
+      //       Row 2: "Objective: 70% Thruplay, 30% Reach | $1 CPV | 24,500 Thruplays | (no dates / no budget)")
+      // Intelligently merge its KPI & Entitlement into the active row instead of creating a phantom $0 row!
+      const isSecondaryKpiRow = Boolean(activeBlock && activeBlock.versions.length > 0)
+        && !ownPublisher
+        && !hasOwnExplicitDates
+        && !hasOwnCost
+        && !hasGenuineOwnVersion
+        && matrixFlights.length === 0
+        && (Boolean(buyingModel) || impressions > 0 || buyingRate > 0)
+        && (!rawPlacementText || looksLikeTargetingOrRemarkText(rawPlacementText));
+
+      if (isSecondaryKpiRow) {
+        const targetVer = activeBlock.versions[activeBlock.versions.length - 1];
+        const secUnit = entitlementUnit || (/^cpv$/i.test(buyingModel) ? 'Views' : (/^cpc$/i.test(buyingModel) ? 'Clicks' : ''));
+        if (buyingModel) {
+          const curModels = String(targetVer.buyingModel || '').split(/\s*\/\s*/).filter(Boolean);
+          if (!curModels.some(m => m.toLowerCase() === buyingModel.toLowerCase())) {
+            curModels.push(buyingModel);
+            targetVer.buyingModel = curModels.join(' / ');
+          }
+        }
+        if (impressions > 0) {
+          const fmtCompact = (global.MediaStore && global.MediaStore.formatCompact)
+            ? global.MediaStore.formatCompact
+            : (n => String(n));
+          const secStr = fmtCompact(impressions) + (secUnit ? ' ' + secUnit : '');
+          if (targetVer.entitlementQty > 0) {
+            const curUnit = String(targetVer.entitlementUnit || '').trim();
+            if (!curUnit.toLowerCase().includes(secStr.toLowerCase())) {
+              targetVer.entitlementUnit = curUnit ? `${curUnit} + ${secStr}` : secStr;
+            }
+          } else {
+            targetVer.entitlementQty = impressions;
+            targetVer.entitlementUnit = secUnit;
+          }
+        }
+        if (rawPlacementText) appendSmartDetail(activeBlock, rawPlacementText, 'details_col');
+        if (buyingModel || impressions > 0) {
+          const fmtCompact = (global.MediaStore && global.MediaStore.formatCompact) ? global.MediaStore.formatCompact : (n => String(n));
+          const kpiNote = `Secondary KPI: ${buyingModel || 'Metric'}${buyingRate > 0 ? ' @ ' + buyingRate : ''}${impressions > 0 ? ' · ' + fmtCompact(impressions) + (secUnit ? ' ' + secUnit : '') : ''}`;
+          appendSmartDetail(activeBlock, kpiNote, 'details_col');
+        }
+        if (dedicatedTargeting) appendSmartDetail(activeBlock, dedicatedTargeting, 'targeting_col');
+        if (dedicatedDetails) appendSmartDetail(activeBlock, dedicatedDetails, 'details_col');
         continue;
       }
 
@@ -11436,24 +11555,28 @@ window.MEDIAPULSE_CONFIG = {
       // above Vlookup Media Type codes (e.g. "Press", "Display & Video (Biddable)"), keep the clean Section Divider,
       // then run the intelligent agency channel classifier so every channel maps to the consolidated taxonomy
       // (Digital | Social | 3PP Social | OOH | Print | TV | Radio | Cinema | Others).
-      // Do NOT default to 'Digital' before classifyChannel — leave blank so TV / Search / OOH / Print
-      // rows in single-channel schedules without a Channel column are classified accurately from Publisher/Placement/Format!
-      const rawResolvedChannel = sectionDividerChannel || ownChannel || (carryDownChannel ? (getMergedVal(mapping.channel) || currentChannel) : '') || '';
+      // Keep explicit row-level channel overrides (like "Third_PP", "TV", "Search") intact even under a broader Section Divider!
+      const rawResolvedChannel = ownChannel || sectionDividerChannel || (carryDownChannel ? (getMergedVal(mapping.channel) || currentChannel) : '') || '';
       if (ownChannel && !sectionDividerChannel) currentChannel = ownChannel;
 
       const resolvedPublisher = ownPublisher || getMergedVal(mapping.publisher).replace(/\s*\r?\n\s*/g, ' ').trim();
-      const mediaChannelHint = getOwnVal(mediaChannelCol) || getMergedVal(mediaChannelCol);
+      const effectivePubForClassify = resolvedPublisher || (activeBlock && semanticPlacementTitle && semanticPlacementTitle === activeBlock.placementName ? activeBlock.publisher : '');
+      const mediaChannelHint = getOwnVal(mediaChannelCol) || getMergedVal(mediaChannelCol) || (ownChannel && sectionDividerChannel ? sectionDividerChannel : '');
       const classifyFn = global.MediaStore && global.MediaStore.classifyChannel;
-      const resolvedChannel = classifyFn
+      let resolvedChannel = classifyFn
         ? classifyFn({
             rawChannel: rawResolvedChannel,
             mediaChannel: mediaChannelHint,
-            publisher: resolvedPublisher,
+            publisher: effectivePubForClassify,
             placement: semanticPlacementTitle || rawPlacementText,
             format,
             position
           })
         : rawResolvedChannel;
+      // If a continuation version row (same Placement Title, blank Channel & blank Publisher) follows a block (e.g. XHS row 2), inherit its parent channel cleanly!
+      if (!ownChannel && !resolvedPublisher && activeBlock && semanticPlacementTitle && semanticPlacementTitle === activeBlock.placementName) {
+        resolvedChannel = activeBlock.channel;
+      }
 
       // Decide: Does this row START a NEW Placement Block, or is it ANOTHER VERSION of `activeBlock`?
       const introducesNewPublisher = Boolean(ownPublisher) && (!activeBlock || ownPublisher !== activeBlock.publisher);
@@ -11586,10 +11709,12 @@ window.MEDIAPULSE_CONFIG = {
       const sumFee = Math.round(b.versions.reduce((s, v) => s + (Number(v.agencyFee) || 0), 0) * 100) / 100;
       const sumClient = Math.round(b.versions.reduce((s, v) => s + (Number(v.clientCost) || 0), 0) * 100) / 100;
 
-      // Aggregate entitlement across versions if they share the same unit
-      const units = Array.from(new Set(b.versions.map(v => v.entitlementUnit).filter(Boolean)));
-      const primaryUnit = units[0] || b.entitlementUnit || '';
-      const sumEnt = units.length <= 1
+      // Aggregate entitlement across versions cleanly
+      const baseUnits = Array.from(new Set(b.versions.map(v => String(v.entitlementUnit || '').split(/\s*\+\s*/)[0].trim().toLowerCase()).filter(Boolean)));
+      const primaryUnit = b.versions.length === 1
+        ? (b.versions[0].entitlementUnit || b.entitlementUnit || '')
+        : (baseUnits.length <= 1 ? (String(b.versions[0]?.entitlementUnit || b.entitlementUnit || '').split(/\s*\+\s*/)[0].trim()) : (b.versions[0]?.entitlementUnit || b.entitlementUnit || ''));
+      const sumEnt = baseUnits.length <= 1
         ? b.versions.reduce((s, v) => s + (Number(v.entitlementQty) || 0), 0)
         : (b.versions[0]?.entitlementQty || 0);
 
@@ -16585,7 +16710,7 @@ window.MEDIAPULSE_CONFIG = {
                                   ${p.targeting ? `<div class="preview-targeting-chip" title="Targeting:\n${esc(p.targeting)}">${global.MediaIcons ? global.MediaIcons.icon('target', 12) : ''} ${esc(p.targeting.replace(/\n/g, ' · ').slice(0, 110))}${p.targeting.length > 110 ? '…' : ''}</div>` : ''}
                                 </td>
                                 <td class="tabular" style="font-size:11.5px;white-space:nowrap">${esc(global.MediaStore.formatKPI(p, cur))}</td>
-                                <td class="tabular" style="font-size:11.5px;white-space:nowrap">${esc(global.MediaStore.formatEntitlement(p))}</td>
+                                <td class="tabular" style="font-size:11.5px;white-space:nowrap">${esc(isMulti && global.MediaStore.aggregateEntitlements ? global.MediaStore.aggregateEntitlements(vers.map(v => ({ qty: v.entitlementQty, unit: v.entitlementUnit }))) : global.MediaStore.formatEntitlement(p))}</td>
                                 <td class="num tabular">${formatCurrency(p.mediaCostNett ?? p.budget, cur)}</td>
                                 <td class="num tabular"><strong>${formatCurrency(p.clientCost ?? p.budget, cur)}</strong></td>
                                 <td class="tabular" style="font-size:11.5px;white-space:nowrap">
