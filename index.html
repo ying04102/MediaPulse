@@ -3117,6 +3117,10 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
 
 /* Sidebar Bottom Anchor (Dribbble Help/Tools Style) */
 .sidebar-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   padding: 12px 14px 16px;
   border-top: 1px solid #F1F3F8;
   background: #FFFFFF;
@@ -4469,6 +4473,457 @@ tbody .camp-client-group-row:first-child td {
 }
 .camp-client-child-row:hover td:first-child::before {
   background: #FDA4AF;
+}
+
+/* =========================================================================
+   TOP BAR CLIENT + CAMPAIGN MULTI-SELECTOR POPOVER
+   ========================================================================= */
+.tb-scope-wrap {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+.tb-scope-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 34px;
+  max-width: min(320px, 32vw);
+  min-width: 0;
+  padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid #E5E8F0;
+  background: #FFFFFF;
+  color: #111827;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+@media (max-width: 1240px) {
+  .tb-collab-wrap { display: none; }
+}
+.tb-scope-picker-btn:hover,
+.tb-scope-picker-btn.is-open {
+  border-color: #FDA4AF;
+  background: #FFF9FA;
+  box-shadow: 0 2px 10px rgba(244, 63, 94, 0.08);
+}
+.tb-scope-picker-btn.has-selection {
+  border-color: #FECDD3;
+  background: #FFF1F2;
+  color: #9F1239;
+}
+.tb-scope-ico {
+  display: inline-flex;
+  color: #F43F5E;
+  flex-shrink: 0;
+}
+.tb-scope-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tb-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #F43F5E;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+.tb-scope-caret {
+  display: inline-flex;
+  color: #9CA3AF;
+  flex-shrink: 0;
+  transition: transform 0.14s ease;
+}
+.tb-scope-picker-btn.is-open .tb-scope-caret {
+  transform: rotate(180deg);
+  color: #F43F5E;
+}
+
+.tb-scope-popover {
+  left: 0;
+  right: auto;
+  top: calc(100% + 8px);
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  padding: 12px;
+  z-index: 340;
+}
+.tb-sp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.tb-sp-title {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+.tb-sp-sub {
+  font-size: 11px;
+  color: #64748B;
+  margin-top: 2px;
+}
+.tb-sp-search-row {
+  display: flex;
+  margin-bottom: 8px;
+}
+.tb-sp-quick-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #F1F3F8;
+}
+.tb-sp-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 1px solid #E5E8F0;
+  background: #F8FAFC;
+  color: #334155;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.tb-sp-all-btn:hover,
+.tb-sp-all-btn.is-active {
+  border-color: #FDA4AF;
+  background: #FFF1F2;
+  color: #BE123C;
+}
+.tb-sp-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #9CA3AF;
+}
+.tb-sp-list {
+  max-height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-right: 2px;
+  scrollbar-width: thin;
+}
+.tb-sp-group {
+  border: 1px solid #EEF1F6;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.tb-sp-client-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #F7F9FC;
+  border-bottom: 1px solid #EEF1F6;
+}
+.tb-sp-chev {
+  border: none;
+  background: transparent;
+  color: #64748B;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.tb-sp-chev:hover { background: #E2E8F0; color: #0F172A; }
+.tb-sp-client-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.tb-sp-cl-chk,
+.tb-sp-camp-chk {
+  accent-color: #F43F5E;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.tb-sp-cl-av {
+  width: 21px;
+  height: 21px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+.tb-sp-cl-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-sp-cl-cnt {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+.tb-sp-camps {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 2px;
+}
+.tb-sp-camp-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 7px;
+  transition: background 0.12s ease;
+}
+.tb-sp-camp-row:hover { background: #F8FAFC; }
+.tb-sp-camp-row.is-checked { background: #FFF5F6; }
+.tb-sp-camp-label {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  cursor: pointer;
+}
+.tb-sp-camp-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.tb-sp-camp-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tb-sp-camp-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #1E293B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tb-sp-camp-meta {
+  font-size: 10.5px;
+  color: #94A3B8;
+}
+.tb-sp-only-btn {
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #64748B;
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: all 0.12s ease;
+  flex-shrink: 0;
+}
+.tb-sp-camp-row:hover .tb-sp-only-btn,
+.tb-sp-only-btn:focus {
+  opacity: 1;
+}
+.tb-sp-only-btn:hover {
+  border-color: #FDA4AF;
+  background: #FFF1F2;
+  color: #BE123C;
+}
+.tb-sp-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #F1F3F8;
+}
+.tb-sp-foot-info {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+/* =========================================================================
+   MEDIA FLOWCHART — SEPARATE CAMPAIGN TABS BAR
+   ========================================================================= */
+.fc-camp-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 6px 8px;
+  background: #F4F6FA;
+  border: 1px solid #E7EBF3;
+  border-radius: 13px;
+}
+.fc-camp-tabs-scroll {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-bottom: 1px;
+}
+.fc-camp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 290px;
+  height: 33px;
+  padding: 0 9px 0 11px;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #475569;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+.fc-camp-tab:hover {
+  background: rgba(255, 255, 255, 0.72);
+  color: #0F172A;
+}
+.fc-camp-tab.active {
+  background: #FFFFFF;
+  border-color: #E2E8F0;
+  color: #0F172A;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.fc-camp-tab-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.fc-camp-tab-client {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  max-width: 82px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fc-camp-tab-sep {
+  color: #CBD5E1;
+  font-size: 11px;
+}
+.fc-camp-tab-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
+}
+.fc-camp-tab-cnt {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
+  background: #EEF2F7;
+  padding: 1px 6px;
+  border-radius: 99px;
+  flex-shrink: 0;
+}
+.fc-camp-tab.active .fc-camp-tab-cnt {
+  background: #FFF1F2;
+  color: #E11D48;
+}
+.fc-camp-tab-close {
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.12s ease;
+}
+.fc-camp-tab-close:hover {
+  background: #FEE2E2;
+  color: #DC2626;
+}
+.fc-camp-tab-combined {
+  border-style: dashed;
+  border-color: #D5DCE8;
+  padding: 0 11px;
+}
+.fc-camp-tab-combined.active {
+  border-style: solid;
+  border-color: #FDA4AF;
+  background: #FFF1F2;
+  color: #BE123C;
+}
+.fc-camp-tab-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 31px;
+  padding: 0 11px;
+  border-radius: 9px;
+  border: 1px dashed #CBD5E1;
+  background: #FFFFFF;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+.fc-camp-tab-add:hover {
+  border-color: #F43F5E;
+  color: #BE123C;
+  background: #FFF1F2;
 }
 
 @media (max-width: 900px) {
@@ -6785,8 +7240,57 @@ window.MEDIAPULSE_CONFIG = {
       return typeof scope === 'string' && scope.startsWith('CLIENT::');
     }
 
+    isMultiScope(scope) {
+      return typeof scope === 'string' && scope.startsWith('MULTI::');
+    }
+
     getClientFromScope(scope) {
       return this.isClientScope(scope) ? scope.slice('CLIENT::'.length) : '';
+    }
+
+    getMultiIdsFromScope(scope) {
+      return this.isMultiScope(scope)
+        ? scope.slice('MULTI::'.length).split(',').map(s => s.trim()).filter(Boolean)
+        : [];
+    }
+
+    buildScopeFromIds(ids) {
+      const teamIds = new Set(this.getCampaigns().map(c => c.id));
+      const clean = [];
+      const seen = new Set();
+      (Array.isArray(ids) ? ids : []).forEach(id => {
+        if (id && teamIds.has(id) && !seen.has(id)) {
+          seen.add(id);
+          clean.push(id);
+        }
+      });
+      if (clean.length === 0) return 'ALL';
+      if (clean.length === 1) return clean[0];
+      return 'MULTI::' + clean.join(',');
+    }
+
+    getScopeDisplayLabel(scope) {
+      const teamCamps = this.getCampaigns();
+      if (!scope || scope === 'ALL') {
+        return `All Clients · All Campaigns (${teamCamps.length})`;
+      }
+      if (this.isClientScope(scope)) {
+        const cl = this.getClientFromScope(scope);
+        const cnt = this.getCampaignsForScope(scope).length;
+        return `${cl} (${cnt} campaign${cnt === 1 ? '' : 's'})`;
+      }
+      if (this.isMultiScope(scope)) {
+        const camps = this.getCampaignsForScope(scope);
+        if (camps.length === 0) return `All Clients · All Campaigns (${teamCamps.length})`;
+        if (camps.length === 1) return `${camps[0].client} — ${camps[0].name}`;
+        const clientSet = Array.from(new Set(camps.map(c => (c.client || 'Unassigned Client').trim())));
+        if (clientSet.length === 1) {
+          return `${clientSet[0]} · ${camps.length} Campaigns`;
+        }
+        return `${camps.length} Campaigns (${clientSet.length} Clients)`;
+      }
+      const single = this.getCampaign(scope);
+      return single ? `${single.client} — ${single.name}` : `All Clients · All Campaigns (${teamCamps.length})`;
     }
 
     getCampaignsForScope(scope) {
@@ -6795,6 +7299,11 @@ window.MEDIAPULSE_CONFIG = {
       if (this.isClientScope(scope)) {
         const target = this.getClientFromScope(scope).trim().toLowerCase();
         return teamCamps.filter(c => (c.client || 'Unassigned Client').trim().toLowerCase() === target);
+      }
+      if (this.isMultiScope(scope)) {
+        const ids = this.getMultiIdsFromScope(scope);
+        const map = new Map(teamCamps.map(c => [c.id, c]));
+        return ids.map(id => map.get(id)).filter(Boolean);
       }
       const single = this.getCampaign(scope);
       return single ? [single] : [];
@@ -6897,7 +7406,7 @@ window.MEDIAPULSE_CONFIG = {
       const tid = this.getActiveTeamId();
       const teamPls = this.state.placements.filter(p => p.teamId === tid);
       if (!campaignId || campaignId === 'ALL') return teamPls;
-      if (this.isClientScope(campaignId)) {
+      if (this.isClientScope(campaignId) || this.isMultiScope(campaignId)) {
         const campIds = new Set(this.getCampaignsForScope(campaignId).map(c => c.id));
         return teamPls.filter(p => campIds.has(p.campaignId));
       }
@@ -7694,6 +8203,10 @@ window.MEDIAPULSE_CONFIG = {
           (t.campaignId && campIds.has(t.campaignId))
           || ((t.clientName || '').trim().toLowerCase() === targetClient)
         );
+      }
+      if (this.isMultiScope(campaignId)) {
+        const campIds = new Set(this.getCampaignsForScope(campaignId).map(c => c.id));
+        return visible.filter(t => t.campaignId && campIds.has(t.campaignId));
       }
       return visible.filter(t => t.campaignId === campaignId);
     }
@@ -11526,8 +12039,9 @@ window.MEDIAPULSE_CONFIG = {
 
     const activeCampId = app.state.activeCampaignId;
     const isClientScope = store.isClientScope(activeCampId);
+    const isMultiScope = store.isMultiScope(activeCampId);
     const activeClientName = store.getClientFromScope(activeCampId);
-    const activeCamp = (!isClientScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
+    const activeCamp = (!isClientScope && !isMultiScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
 
     const opts = app.state.today || {
       lookahead: '3w',
@@ -11582,9 +12096,9 @@ window.MEDIAPULSE_CONFIG = {
       ending: allUnfiltered.filter(i => i.type === 'ending').length
     };
 
-    const scopeLabel = activeCamp
-      ? `${activeCamp.client} — ${activeCamp.name}`
-      : (isClientScope ? `${activeClientName} (All Campaigns)` : 'All Clients & Campaigns');
+    const scopeLabel = store.getScopeDisplayLabel ? store.getScopeDisplayLabel(activeCampId) : (
+      activeCamp ? `${activeCamp.client} — ${activeCamp.name}` : (isClientScope ? `${activeClientName} (All Campaigns)` : 'All Clients & Campaigns')
+    );
 
     function renderAlertRow(item, bucket) {
       const p = item.placement;
@@ -11900,9 +12414,10 @@ window.MEDIAPULSE_CONFIG = {
 
     const activeCampId = app.state.activeCampaignId;
     const isClientScope = store.isClientScope(activeCampId);
+    const isMultiScope = store.isMultiScope(activeCampId);
     const activeClientName = store.getClientFromScope(activeCampId);
-    const campaigns = isClientScope ? store.getCampaignsForScope(activeCampId) : store.getCampaigns();
-    const activeCamp = (!isClientScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
+    const campaigns = (isClientScope || isMultiScope) ? store.getCampaignsForScope(activeCampId) : store.getCampaigns();
+    const activeCamp = (!isClientScope && !isMultiScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
     const placements = store.getPlacements(activeCampId);
     const tasks = store.getTasks(activeCampId);
     const currency = store.getScopeCurrency(activeCampId);
@@ -11961,7 +12476,7 @@ window.MEDIAPULSE_CONFIG = {
     container.innerHTML = `
       <div class="view-header">
         <div>
-          <h1 class="view-title">${activeCamp ? esc(activeCamp.client + ' — ' + activeCamp.name) : (isClientScope ? esc(activeClientName) + ' — Client Portfolio' : 'Agency Portfolio Overview')}</h1>
+          <h1 class="view-title">${activeCamp ? esc(activeCamp.client + ' — ' + activeCamp.name) : (isClientScope ? esc(activeClientName) + ' — Client Portfolio' : (isMultiScope ? esc(store.getScopeDisplayLabel(activeCampId)) : 'Agency Portfolio Overview'))}</h1>
           <p class="view-subtitle">
             ${activeCamp
               ? `${activeCamp.msNumber ? esc(activeCamp.msNumber) + (activeCamp.planVersion ? ' (' + esc(activeCamp.planVersion) + ') · ' : ' · ') : ''}${activeCamp.brand ? esc(activeCamp.brand) + ' · ' : ''}${formatShortDate(activeCamp.startDate)} – ${formatShortDate(activeCamp.endDate)} · Lead: ${esc(activeCamp.owner)}`
@@ -13023,10 +13538,34 @@ window.MEDIAPULSE_CONFIG = {
     const selectedSet = app.state.selectedPlacementIds;
     const activeCampId = app.state.activeCampaignId;
     const isClientScope = store.isClientScope(activeCampId);
+    const isMultiScope = store.isMultiScope(activeCampId);
     const activeClientName = store.getClientFromScope(activeCampId);
-    const activeCamp = (!isClientScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
-    const currency = store.getScopeCurrency(activeCampId);
-    const allPlacements = store.getPlacements(activeCampId);
+    const scopeCampaigns = store.getCampaignsForScope(activeCampId);
+    const uiColors = global.MediaUIColors || { colorForString: () => '#6366F1', initialsFor: (s) => String(s || 'CL').slice(0, 2).toUpperCase() };
+
+    // Resolve separate Campaign Tab when 2+ campaigns are selected
+    const showCampaignTabs = scopeCampaigns.length >= 2;
+    let activeTabId = opts.activeTabId || null;
+    if (showCampaignTabs) {
+      const validTabIds = new Set(scopeCampaigns.map(c => c.id));
+      if (activeTabId !== 'COMBINED' && (!activeTabId || !validTabIds.has(activeTabId))) {
+        // Explicit multi-selection or client selection opens the first campaign's dedicated tab;
+        // 'ALL' opens Combined by default while keeping every campaign 1 click away as a separate tab.
+        activeTabId = (isMultiScope || isClientScope) ? scopeCampaigns[0].id : 'COMBINED';
+        opts.activeTabId = activeTabId;
+      }
+    } else {
+      activeTabId = scopeCampaigns[0]?.id || null;
+    }
+
+    const effectiveScopeId = (showCampaignTabs && activeTabId && activeTabId !== 'COMBINED')
+      ? activeTabId
+      : activeCampId;
+    const activeCamp = (effectiveScopeId && effectiveScopeId !== 'ALL' && !store.isClientScope(effectiveScopeId) && !store.isMultiScope(effectiveScopeId))
+      ? store.getCampaign(effectiveScopeId)
+      : null;
+    const currency = store.getScopeCurrency(effectiveScopeId);
+    const allPlacements = store.getPlacements(effectiveScopeId);
 
     const channels = Array.from(new Set(allPlacements.map(p => p.channel).filter(Boolean))).sort();
 
@@ -13145,7 +13684,9 @@ window.MEDIAPULSE_CONFIG = {
         <div>
           <h1 class="view-title">Media Flowchart</h1>
           <p class="view-subtitle">
-            ${activeCamp ? esc(activeCamp.client + ' — ' + activeCamp.name) : (isClientScope ? esc(activeClientName) + ' (All Campaigns)' : 'All Campaigns')}
+            ${activeCamp
+              ? esc(activeCamp.client + ' — ' + activeCamp.name)
+              : esc(store.getScopeDisplayLabel ? store.getScopeDisplayLabel(effectiveScopeId) : (isClientScope ? activeClientName + ' (All Campaigns)' : 'All Campaigns'))}
             ${activeCamp && activeCamp.msNumber ? ` · <span class="pill-soft">${esc(activeCamp.msNumber)}${activeCamp.planVersion ? ' · ' + esc(activeCamp.planVersion) : ''}</span>` : ''}
             · ${uniquePlacementCount} placement${uniquePlacementCount === 1 ? '' : 's'}${filtered.length > uniquePlacementCount ? ` (${filtered.length} versions)` : ''} ·
             <strong class="tabular">${formatCurrency(totalBudget, currency)}</strong> ${costBasis === 'nett' ? 'Nett' : 'Client Cost (CTC)'}
@@ -13153,11 +13694,42 @@ window.MEDIAPULSE_CONFIG = {
           </p>
         </div>
         <div class="view-actions">
+          ${!showCampaignTabs ? `<button class="btn btn-secondary btn-sm" id="fc-add-tab-btn" title="Select multiple campaigns to view in separate tabs">${ico('layers', 14)} Open Tabs</button>` : ''}
           <button class="btn btn-secondary btn-sm" data-action="print-fc" title="Print or Save as PDF">${ico('print', 14)} Print / PDF</button>
           <button class="btn btn-secondary btn-sm" data-action="export-excel">${ico('download', 14)} Export .xlsx</button>
           <button class="btn btn-primary btn-sm" data-action="add-placement">${ico('plus', 14)} Placement</button>
         </div>
       </div>
+
+      ${showCampaignTabs ? `
+        <div class="fc-camp-tabs-bar" role="tablist" aria-label="Selected Campaign Flowcharts">
+          <div class="fc-camp-tabs-scroll">
+            ${scopeCampaigns.map(c => {
+              const isTabActive = activeTabId === c.id;
+              const plCnt = store.getPlacements(c.id).length;
+              const clColor = uiColors.colorForString(c.client || 'CL');
+              return `
+                <div class="fc-camp-tab ${isTabActive ? 'active' : ''}" role="tab" aria-selected="${isTabActive ? 'true' : 'false'}" data-fc-tab="${esc(c.id)}" title="${esc((c.client || '') + ' — ' + c.name)}${c.msNumber ? ' (' + esc(c.msNumber) + ')' : ''}">
+                  <span class="fc-camp-tab-dot" style="background:${clColor}"></span>
+                  <span class="fc-camp-tab-client">${esc(c.client || 'Client')}</span>
+                  <span class="fc-camp-tab-sep">·</span>
+                  <span class="fc-camp-tab-name">${esc(c.name)}</span>
+                  <span class="fc-camp-tab-cnt">${plCnt}</span>
+                  <button type="button" class="fc-camp-tab-close" data-fc-close-tab="${esc(c.id)}" title="Close this campaign tab">✕</button>
+                </div>
+              `;
+            }).join('')}
+            <button type="button" class="fc-camp-tab fc-camp-tab-combined ${activeTabId === 'COMBINED' ? 'active' : ''}" role="tab" aria-selected="${activeTabId === 'COMBINED' ? 'true' : 'false'}" data-fc-tab="COMBINED" title="View all ${scopeCampaigns.length} selected campaigns combined in one timeline">
+              ${ico('layers', 13)}
+              <span>Combined</span>
+              <span class="fc-camp-tab-cnt">${scopeCampaigns.length}</span>
+            </button>
+          </div>
+          <button type="button" class="fc-camp-tab-add" id="fc-add-tab-btn" title="Select or add campaigns to open as tabs">
+            ${ico('plus', 13)} <span>Select Campaigns</span>
+          </button>
+        </div>
+      ` : ''}
 
       <!-- Compact Single-Row Flowchart Controls Toolbar -->
       ${(() => {
@@ -13675,6 +14247,28 @@ window.MEDIAPULSE_CONFIG = {
     `;
 
     // Bind events
+    container.querySelectorAll('[data-fc-tab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        app.state.flowchart.activeTabId = tab.dataset.fcTab;
+        app.render();
+      });
+    });
+    container.querySelectorAll('[data-fc-close-tab]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const removeId = btn.dataset.fcCloseTab;
+        const remainingIds = scopeCampaigns.map(c => c.id).filter(id => id !== removeId);
+        if (app.state.flowchart.activeTabId === removeId) {
+          app.state.flowchart.activeTabId = remainingIds[0] || null;
+        }
+        app.setSelectedCampaignIds(remainingIds);
+      });
+    });
+    container.querySelector('#fc-add-tab-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      app.openScopePicker();
+    });
+
     container.querySelectorAll('[data-zoom]').forEach(btn => {
       btn.addEventListener('click', () => {
         app.state.flowchart.zoom = btn.dataset.zoom;
@@ -13958,7 +14552,7 @@ window.MEDIAPULSE_CONFIG = {
 
     container.querySelectorAll('[data-action="open-upload"]').forEach(b => b.addEventListener('click', () => app.openUploadModal()));
     container.querySelectorAll('[data-action="add-placement"]').forEach(b => b.addEventListener('click', () => app.openPlacementModal(null)));
-    container.querySelector('[data-action="export-excel"]')?.addEventListener('click', () => global.MediaExcelExporter.exportCampaignWorkbook(activeCampId));
+    container.querySelector('[data-action="export-excel"]')?.addEventListener('click', () => global.MediaExcelExporter.exportCampaignWorkbook(effectiveScopeId));
     container.querySelector('[data-action="print-fc"]')?.addEventListener('click', () => window.print());
   }
 
@@ -17531,9 +18125,12 @@ window.MEDIAPULSE_CONFIG = {
         view: initialRoute.view, // 'today' | 'dashboard' | 'campaigns' | 'flowchart' | 'placements' | 'tasks' | 'team'
         activeCampaignId: initialRoute.campaignId,
         campaignSearch: '',
+        scopePickerSearch: '',
+        scopeDraftIds: null,
+        scopeCollapsedClients: new Set(),
         sidebarPinned: savedPinned,
         sidebarPeek: false,
-        openMenu: null, // null | 'tools' | 'profile'
+        openMenu: null, // null | 'scope' | 'tools' | 'profile'
         campaignFilters: {
           status: 'ALL',
           client: 'ALL',
@@ -17552,6 +18149,7 @@ window.MEDIAPULSE_CONFIG = {
           costBasis: 'ctc',
           groupVersions: true,
           showFilterPanel: false,
+          activeTabId: null,
           collapsedMothers: new Set(),
           channel: 'ALL',
           status: 'ALL',
@@ -17700,8 +18298,38 @@ window.MEDIAPULSE_CONFIG = {
       this.state.activeCampaignId = campaignId || 'ALL';
       this.state.selectedPlacementIds.clear();
       this.state.tasks.placementId = 'ALL';
+      this.state.openMenu = null;
       this.syncUrl(false);
       this.render();
+    }
+
+    setSelectedCampaignIds(ids) {
+      const { store } = global.MediaStore;
+      const nextScope = store.buildScopeFromIds(ids);
+      // If active flowchart tab is no longer in the selected set, reset it so Flowchart picks the right default tab
+      const validIds = new Set(store.getCampaignsForScope(nextScope).map(c => c.id));
+      if (this.state.flowchart.activeTabId && this.state.flowchart.activeTabId !== 'COMBINED' && !validIds.has(this.state.flowchart.activeTabId)) {
+        this.state.flowchart.activeTabId = null;
+      }
+      if (store.isMultiScope(nextScope) && this.state.flowchart.activeTabId === 'COMBINED') {
+        this.state.flowchart.activeTabId = null;
+      }
+      this.setActiveCampaign(nextScope);
+    }
+
+    openScopePicker() {
+      const { store } = global.MediaStore;
+      const cur = this.state.activeCampaignId;
+      if (!cur || cur === 'ALL') {
+        this.state.scopeDraftIds = new Set();
+      } else {
+        this.state.scopeDraftIds = new Set(store.getCampaignsForScope(cur).map(c => c.id));
+      }
+      this.state.scopePickerSearch = '';
+      this.state.openMenu = 'scope';
+      this.renderTopbar();
+      const searchEl = document.getElementById('tb-sp-search');
+      if (searchEl) searchEl.focus();
     }
 
     openUploadModal() { global.MediaModals.openUploadModal(this); }
@@ -17903,86 +18531,12 @@ window.MEDIAPULSE_CONFIG = {
           </button>
         </nav>
 
-        <!-- Clients & Campaigns Tree + Live Search -->
-        <div class="sidebar-section">
-          <div class="sidebar-section-head">
-            <span>Clients &amp; Campaigns</span>
-            <button class="icon-btn" id="sb-new-camp" title="New Campaign / Client">${global.MediaIcons ? global.MediaIcons.icon('plus', 13) : '+'}</button>
-          </div>
-          <div class="sb-camp-search-wrap">
-            ${global.MediaIcons ? global.MediaIcons.icon('search', 13) : ''}
-            <input type="search" id="sb-camp-search" class="sb-camp-search" placeholder="Search campaigns..." value="${esc(this.state.campaignSearch || '')}" />
-          </div>
-          <div class="camp-nav-list">
-            <button class="camp-nav-item ${activeId === 'ALL' ? 'active' : ''}" data-camp="ALL">
-              <span class="camp-dot" style="background:${activeId === 'ALL' ? '#F43F5E' : '#94A3B8'}"></span>
-              <div class="camp-nav-text">
-                <div class="camp-nav-name">All Campaigns</div>
-                <div class="camp-nav-sub">${campaigns.length} total · ${store.getPlacements('ALL').length} items</div>
-              </div>
-            </button>
-            ${(() => {
-              const campQ = (this.state.campaignSearch || '').trim().toLowerCase();
-              const filteredCamps = campQ
-                ? campaigns.filter(c => `${c.client || ''} ${c.name || ''} ${c.brand || ''} ${c.msNumber || ''} ${c.planVersion || ''} ${c.status || ''}`.toLowerCase().includes(campQ))
-                : campaigns;
-
-              if (campQ && filteredCamps.length === 0) {
-                return `<div class="tiny-muted" style="padding:10px 8px;text-align:center">No campaigns match "${esc(this.state.campaignSearch)}"</div>`;
-              }
-
-              const clientGroups = [];
-              const clientMap = new Map();
-              filteredCamps.forEach(c => {
-                const rawName = (c.client || 'Unassigned Client').trim();
-                const key = rawName.toLowerCase();
-                if (!clientMap.has(key)) {
-                  const grp = { key, name: rawName, campaigns: [] };
-                  clientMap.set(key, grp);
-                  clientGroups.push(grp);
-                }
-                clientMap.get(key).campaigns.push(c);
-              });
-
-              return clientGroups.map(cg => {
-                const clientScopeId = 'CLIENT::' + cg.name;
-                const isClientActive = activeId === clientScopeId;
-                const isCollapsed = campQ ? false : this.state.collapsedClients.has(cg.key);
-                const clientPlacementsCount = cg.campaigns.reduce((s, c) => s + store.getPlacements(c.id).length, 0);
-
-                const campItemsHtml = isCollapsed ? '' : cg.campaigns.map(c => {
-                  const cnt = store.getPlacements(c.id).length;
-                  const cSt = global.MediaStore.getCampaignStatusMeta ? global.MediaStore.getCampaignStatusMeta(c.status || 'Active') : { color: '#059669', label: 'Active' };
-                  return `
-                    <div class="camp-nav-item camp-nav-child ${activeId === c.id ? 'active' : ''}" data-camp="${esc(c.id)}">
-                      <span class="camp-dot" style="background:${cSt.color}" title="Campaign Status: ${esc(cSt.label)}"></span>
-                      <div class="camp-nav-text">
-                        <div class="camp-nav-name" title="${esc(c.name)} (${esc(cSt.label)})">${esc(c.name)}</div>
-                        <div class="camp-nav-sub">${esc(cSt.label)} · ${c.planVersion ? esc(c.planVersion) + ' · ' : ''}${cnt} item${cnt === 1 ? '' : 's'}</div>
-                      </div>
-                      <button class="icon-btn camp-edit-btn" data-edit-camp="${esc(c.id)}" title="Edit Campaign">${global.MediaIcons ? global.MediaIcons.icon('edit', 12) : '✎'}</button>
-                    </div>
-                  `;
-                }).join('');
-
-                return `
-                  <div class="client-group-block">
-                    <div class="client-group-head ${isClientActive ? 'active' : ''}" data-camp="${esc(clientScopeId)}">
-                      <button class="client-chev-btn" data-toggle-client="${esc(cg.key)}" title="${isCollapsed ? 'Expand client' : 'Collapse client'}">${isCollapsed ? '▸' : '▾'}</button>
-                      <div class="client-group-title" title="${esc(cg.name)} (${cg.campaigns.length} campaigns · ${clientPlacementsCount} items)">${esc(cg.name)}</div>
-                      <span class="client-group-count">${cg.campaigns.length}</span>
-                      <button class="icon-btn client-add-btn" data-add-camp-client="${esc(cg.name)}" title="Add campaign under ${esc(cg.name)}">${global.MediaIcons ? global.MediaIcons.icon('plus', 11) : '+'}</button>
-                    </div>
-                    ${campItemsHtml}
-                  </div>
-                `;
-              }).join('');
-            })()}
-          </div>
-        </div>
-
         <!-- Clean Dribbble-style Bottom Utility Anchor -->
         <div class="sidebar-footer">
+          <button type="button" class="sb-help-btn" id="sb-new-camp-btn">
+            ${global.MediaIcons ? global.MediaIcons.icon('plus', 15) : '+'}
+            <span>New Campaign</span>
+          </button>
           <button type="button" class="sb-help-btn" id="sb-open-tools-btn">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
             <span>Data &amp; Backup Tools</span>
@@ -17993,45 +18547,13 @@ window.MEDIAPULSE_CONFIG = {
       sidebarEl.querySelector('#sb-team-switcher')?.addEventListener('change', (e) => {
         store.setActiveTeam(e.target.value);
         this.state.activeCampaignId = 'ALL';
+        this.state.flowchart.activeTabId = null;
         this.state.selectedPlacementIds.clear();
         this.toast(`Switched to ${store.getActiveTeam().name}`);
       });
-      sidebarEl.querySelector('#sb-new-camp')?.addEventListener('click', () => this.openCampaignModal(null));
-      const campSearchInput = sidebarEl.querySelector('#sb-camp-search');
-      if (campSearchInput) {
-        campSearchInput.addEventListener('input', (e) => {
-          this.state.campaignSearch = e.target.value;
-          this.renderSidebar();
-          const el = document.getElementById('sb-camp-search');
-          if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
-        });
-      }
+      sidebarEl.querySelector('#sb-new-camp-btn')?.addEventListener('click', () => this.openCampaignModal(null));
       sidebarEl.querySelectorAll('[data-nav]').forEach(btn => {
         btn.addEventListener('click', () => this.setView(btn.dataset.nav));
-      });
-      sidebarEl.querySelectorAll('[data-camp]').forEach(el => {
-        el.addEventListener('click', () => this.setActiveCampaign(el.dataset.camp));
-      });
-      sidebarEl.querySelectorAll('[data-toggle-client]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          const k = btn.dataset.toggleClient;
-          if (this.state.collapsedClients.has(k)) this.state.collapsedClients.delete(k);
-          else this.state.collapsedClients.add(k);
-          this.renderSidebar();
-        });
-      });
-      sidebarEl.querySelectorAll('[data-add-camp-client]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          this.openCampaignModal(null, btn.dataset.addCampClient);
-        });
-      });
-      sidebarEl.querySelectorAll('[data-edit-camp]').forEach(btn => {
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          this.openCampaignModal(btn.dataset.editCamp);
-        });
       });
       sidebarEl.querySelector('#sb-open-tools-btn')?.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -18051,10 +18573,16 @@ window.MEDIAPULSE_CONFIG = {
       const activeTeam = store.getActiveTeam();
       const activeCampId = this.state.activeCampaignId;
       const isClientScope = store.isClientScope(activeCampId);
-      const activeCamp = (!isClientScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
-      const scopeLabel = activeCamp
-        ? `${activeCamp.client} — ${activeCamp.name}`
-        : (isClientScope ? `${store.getClientFromScope(activeCampId)} (All Campaigns)` : 'All Campaigns');
+      const isMultiScope = store.isMultiScope(activeCampId);
+      const selectedCamps = store.getCampaignsForScope(activeCampId);
+      const allTeamCampaigns = store.getCampaigns();
+      const scopeLabel = store.getScopeDisplayLabel
+        ? store.getScopeDisplayLabel(activeCampId)
+        : 'All Campaigns';
+      const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+      const scopeIconName = isMultiScope ? 'layers' : (isClientScope || activeCampId === 'ALL' ? 'building' : 'briefcase');
+      const isScopeOpen = this.state.openMenu === 'scope';
+      const showScopeSelector = this.state.view !== 'campaigns' && this.state.view !== 'team';
 
       const dailySummary = store.computeDailyAlerts(activeCampId, this.state.today?.lookahead || '3w');
       const urgentCount = dailySummary.counts.urgent;
@@ -18086,8 +18614,57 @@ window.MEDIAPULSE_CONFIG = {
           <div class="tb-breadcrumb">
             <span class="tb-team-chip">${esc(activeTeam?.name || 'Core Team')}</span>
             <span class="tb-sep">/</span>
-            <span class="tb-scope-name" title="${esc(scopeLabel)}">${esc(scopeLabel)}</span>
-            ${activeCampId !== 'ALL' ? `<button type="button" class="tb-clear-scope" id="tb-clear-scope" title="View All Campaigns">✕</button>` : ''}
+            ${showScopeSelector ? `
+              <div class="tb-menu-wrap tb-scope-wrap">
+                <button type="button"
+                        class="tb-scope-picker-btn ${activeCampId !== 'ALL' ? 'has-selection' : ''} ${isScopeOpen ? 'is-open' : ''}"
+                        id="tb-scope-btn"
+                        title="${esc(scopeLabel)} — Click to select 1 or multiple clients & campaigns">
+                  <span class="tb-scope-ico">${ico(scopeIconName, 14)}</span>
+                  <span class="tb-scope-label">${esc(scopeLabel)}</span>
+                  ${(isMultiScope || isClientScope) && selectedCamps.length > 1 ? `<span class="tb-scope-badge">${selectedCamps.length}</span>` : ''}
+                  <span class="tb-scope-caret">${ico('chevronDown', 13)}</span>
+                </button>
+                ${isScopeOpen ? `
+                  <div class="tb-dropdown tb-scope-popover" id="tb-scope-popover">
+                    <div class="tb-sp-head">
+                      <div>
+                        <div class="tb-sp-title">Client &amp; Campaign Selector</div>
+                        <div class="tb-sp-sub">Pick 1 campaign, a whole client, or multiple campaigns (separate tabs on Flowchart)</div>
+                      </div>
+                      <button type="button" class="mp-cp-close" id="tb-sp-close" title="Close">✕</button>
+                    </div>
+                    <div class="tb-sp-search-row">
+                      <div class="mp-cp-search-wrap" style="flex:1">
+                        ${ico('search', 13)}
+                        <input type="text" class="mp-cp-search" id="tb-sp-search" placeholder="Search client, campaign, brand, MS#..." value="${esc(this.state.scopePickerSearch || '')}" />
+                      </div>
+                    </div>
+                    <div class="tb-sp-quick-row">
+                      <button type="button" class="tb-sp-all-btn ${activeCampId === 'ALL' ? 'is-active' : ''}" id="tb-sp-all">
+                        ${ico('building', 12)} All Campaigns (${allTeamCampaigns.length})
+                      </button>
+                      <div class="tb-sp-links">
+                        <button type="button" class="mp-cp-link" id="tb-sp-select-all">Select all</button>
+                        <span>·</span>
+                        <button type="button" class="mp-cp-link" id="tb-sp-clear">Clear</button>
+                      </div>
+                    </div>
+                    <div class="tb-sp-list" id="tb-sp-list"></div>
+                    <div class="tb-sp-foot">
+                      <span class="tb-sp-foot-info" id="tb-sp-foot-info"></span>
+                      <div style="display:flex;gap:6px">
+                        <button type="button" class="btn btn-xs btn-secondary" id="tb-sp-cancel">Cancel</button>
+                        <button type="button" class="btn btn-xs btn-primary" id="tb-sp-apply">Apply</button>
+                      </div>
+                    </div>
+                  </div>
+                ` : ''}
+              </div>
+              ${activeCampId !== 'ALL' ? `<button type="button" class="tb-clear-scope" id="tb-clear-scope" title="Reset to All Campaigns">✕</button>` : ''}
+            ` : `
+              <span class="tb-scope-name">${this.state.view === 'campaigns' ? 'All Clients & Campaigns' : 'Workspace, Teams & Seats'}</span>
+            `}
           </div>
           ${teamMembers.length > 0 ? `
             <div class="tb-collab-wrap" title="Active members in ${esc(activeTeam?.name || 'team')}">
@@ -18182,7 +18759,183 @@ window.MEDIAPULSE_CONFIG = {
         });
       }
 
-      topbarEl.querySelector('#tb-clear-scope')?.addEventListener('click', () => this.setActiveCampaign('ALL'));
+      topbarEl.querySelector('#tb-clear-scope')?.addEventListener('click', () => {
+        this.state.flowchart.activeTabId = null;
+        this.setActiveCampaign('ALL');
+      });
+      topbarEl.querySelector('#tb-scope-btn')?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (this.state.openMenu === 'scope') {
+          this.state.openMenu = null;
+          this.renderTopbar();
+        } else {
+          this.openScopePicker();
+        }
+      });
+
+      const scopePop = topbarEl.querySelector('#tb-scope-popover');
+      if (scopePop) {
+        scopePop.addEventListener('click', (e) => e.stopPropagation());
+        if (!(this.state.scopeDraftIds instanceof Set)) {
+          this.state.scopeDraftIds = (!activeCampId || activeCampId === 'ALL')
+            ? new Set()
+            : new Set(selectedCamps.map(c => c.id));
+        }
+        const draftSet = this.state.scopeDraftIds;
+        const listEl = scopePop.querySelector('#tb-sp-list');
+        const infoEl = scopePop.querySelector('#tb-sp-foot-info');
+        const applyBtn = scopePop.querySelector('#tb-sp-apply');
+        const spSearch = scopePop.querySelector('#tb-sp-search');
+
+        const renderScopeList = () => {
+          const q = (this.state.scopePickerSearch || '').trim().toLowerCase();
+          const matching = q
+            ? allTeamCampaigns.filter(c => `${c.client || ''} ${c.name || ''} ${c.brand || ''} ${c.msNumber || ''} ${c.planVersion || ''}`.toLowerCase().includes(q))
+            : allTeamCampaigns;
+
+          const groups = [];
+          const gMap = new Map();
+          matching.forEach(c => {
+            const clName = (c.client || 'Unassigned Client').trim();
+            const k = clName.toLowerCase();
+            if (!gMap.has(k)) {
+              const g = { key: k, name: clName, campaigns: [] };
+              gMap.set(k, g);
+              groups.push(g);
+            }
+            gMap.get(k).campaigns.push(c);
+          });
+          groups.sort((a, b) => a.name.localeCompare(b.name));
+
+          if (groups.length === 0) {
+            listEl.innerHTML = `<div class="tiny-muted" style="padding:18px 8px;text-align:center">No clients or campaigns match "${esc(this.state.scopePickerSearch)}"</div>`;
+          } else {
+            listEl.innerHTML = groups.map(g => {
+              const allIds = g.campaigns.map(c => c.id);
+              const checkedCount = allIds.filter(id => draftSet.has(id)).length;
+              const isAllChecked = allIds.length > 0 && checkedCount === allIds.length;
+              const isCollapsed = !q && this.state.scopeCollapsedClients.has(g.key);
+              const avBg = colorForString(g.name);
+              const avIn = initialsFor(g.name);
+
+              return `
+                <div class="tb-sp-group">
+                  <div class="tb-sp-client-row">
+                    <button type="button" class="tb-sp-chev" data-sp-toggle-cl="${esc(g.key)}" title="${isCollapsed ? 'Expand' : 'Collapse'}">
+                      ${ico(isCollapsed ? 'chevronRight' : 'chevronDown', 12)}
+                    </button>
+                    <label class="tb-sp-client-label">
+                      <input type="checkbox" class="tb-sp-cl-chk" data-sp-cl-ids="${esc(allIds.join(','))}" ${isAllChecked ? 'checked' : ''} />
+                      <span class="tb-sp-cl-av" style="background:${avBg}">${esc(avIn)}</span>
+                      <span class="tb-sp-cl-name" title="${esc(g.name)}">${esc(g.name)}</span>
+                      <span class="tb-sp-cl-cnt">${checkedCount > 0 ? `${checkedCount}/${g.campaigns.length}` : g.campaigns.length}</span>
+                    </label>
+                  </div>
+                  ${isCollapsed ? '' : `
+                    <div class="tb-sp-camps">
+                      ${g.campaigns.map(c => {
+                        const isChecked = draftSet.has(c.id);
+                        const plCount = store.getPlacements(c.id).length;
+                        const cSt = global.MediaStore.getCampaignStatusMeta ? global.MediaStore.getCampaignStatusMeta(c.status || 'Active') : { color: '#059669', label: 'Active' };
+                        return `
+                          <div class="tb-sp-camp-row ${isChecked ? 'is-checked' : ''}">
+                            <label class="tb-sp-camp-label">
+                              <input type="checkbox" class="tb-sp-camp-chk" data-sp-camp="${esc(c.id)}" ${isChecked ? 'checked' : ''} />
+                              <span class="tb-sp-camp-dot" style="background:${cSt.color}"></span>
+                              <span class="tb-sp-camp-text">
+                                <span class="tb-sp-camp-name" title="${esc(c.name)}">${esc(c.name)}</span>
+                                <span class="tb-sp-camp-meta">${c.planVersion ? esc(c.planVersion) + ' · ' : ''}${plCount} item${plCount === 1 ? '' : 's'}</span>
+                              </span>
+                            </label>
+                            <button type="button" class="tb-sp-only-btn" data-sp-only="${esc(c.id)}" title="Show only this campaign">Only</button>
+                          </div>
+                        `;
+                      }).join('')}
+                    </div>
+                  `}
+                </div>
+              `;
+            }).join('');
+
+            // Set indeterminate states on partially checked client rows
+            listEl.querySelectorAll('.tb-sp-cl-chk').forEach(chk => {
+              const ids = (chk.dataset.spClIds || '').split(',').filter(Boolean);
+              const cnt = ids.filter(id => draftSet.has(id)).length;
+              chk.indeterminate = cnt > 0 && cnt < ids.length;
+              chk.addEventListener('change', () => {
+                if (chk.checked) ids.forEach(id => draftSet.add(id));
+                else ids.forEach(id => draftSet.delete(id));
+                renderScopeList();
+              });
+            });
+
+            listEl.querySelectorAll('[data-sp-toggle-cl]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                const k = btn.dataset.spToggleCl;
+                if (this.state.scopeCollapsedClients.has(k)) this.state.scopeCollapsedClients.delete(k);
+                else this.state.scopeCollapsedClients.add(k);
+                renderScopeList();
+              });
+            });
+
+            listEl.querySelectorAll('[data-sp-camp]').forEach(chk => {
+              chk.addEventListener('change', () => {
+                const id = chk.dataset.spCamp;
+                if (chk.checked) draftSet.add(id);
+                else draftSet.delete(id);
+                renderScopeList();
+              });
+            });
+
+            listEl.querySelectorAll('[data-sp-only]').forEach(btn => {
+              btn.addEventListener('click', () => {
+                this.setSelectedCampaignIds([btn.dataset.spOnly]);
+              });
+            });
+          }
+
+          const n = draftSet.size;
+          if (infoEl) {
+            infoEl.textContent = n === 0
+              ? 'All campaigns'
+              : (n === 1 ? '1 campaign selected' : `${n} campaigns · separate tabs`);
+          }
+          if (applyBtn) {
+            applyBtn.textContent = n === 0 ? 'Show All' : `Apply (${n})`;
+          }
+        };
+
+        renderScopeList();
+
+        spSearch?.addEventListener('input', (e) => {
+          this.state.scopePickerSearch = e.target.value;
+          renderScopeList();
+        });
+        scopePop.querySelector('#tb-sp-close')?.addEventListener('click', () => {
+          this.state.openMenu = null;
+          this.renderTopbar();
+        });
+        scopePop.querySelector('#tb-sp-cancel')?.addEventListener('click', () => {
+          this.state.openMenu = null;
+          this.renderTopbar();
+        });
+        scopePop.querySelector('#tb-sp-all')?.addEventListener('click', () => {
+          this.state.flowchart.activeTabId = null;
+          this.setActiveCampaign('ALL');
+        });
+        scopePop.querySelector('#tb-sp-select-all')?.addEventListener('click', () => {
+          allTeamCampaigns.forEach(c => draftSet.add(c.id));
+          renderScopeList();
+        });
+        scopePop.querySelector('#tb-sp-clear')?.addEventListener('click', () => {
+          draftSet.clear();
+          renderScopeList();
+        });
+        applyBtn?.addEventListener('click', () => {
+          this.setSelectedCampaignIds(Array.from(draftSet));
+        });
+      }
+
       topbarEl.querySelector('#tb-upload-btn')?.addEventListener('click', () => this.openUploadModal());
       topbarEl.querySelector('#tb-alerts-btn')?.addEventListener('click', () => this.setView('today'));
 
