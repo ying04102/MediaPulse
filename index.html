@@ -4083,6 +4083,254 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   max-width: 100%;
 }
 
+/* ==========================================================================
+   COLUMN SORT & FILTER HEADERS + FLOATING FILTER POPOVER
+   ========================================================================== */
+.th-sort-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+}
+.th-sort-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  font: inherit;
+  color: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: color 0.14s ease;
+}
+.th-sort-btn:hover, .th-sort-btn.is-sorted {
+  color: #111827;
+}
+.th-sort-ico {
+  display: inline-flex;
+  color: #CBD5E1;
+  transition: color 0.14s ease;
+}
+.th-sort-btn:hover .th-sort-ico { color: #64748B; }
+.th-sort-btn.is-sorted .th-sort-ico { color: #F43F5E; }
+
+.col-filter-btn {
+  border: none;
+  background: transparent;
+  color: #9CA3AF;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.14s ease;
+}
+.col-filter-btn:hover, .col-filter-btn.is-open {
+  background: #F1F4F9;
+  color: #111827;
+}
+.col-filter-btn.is-filtered {
+  background: #FFF1F2;
+  color: #F43F5E;
+}
+
+.active-filters-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.active-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #FFF1F2;
+  border: 1px solid #FECDD3;
+  color: #BE123C;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.active-filter-pill button {
+  border: none;
+  background: transparent;
+  color: #F43F5E;
+  cursor: pointer;
+  padding: 0 2px;
+  font-size: 11px;
+  line-height: 1;
+}
+.active-filter-pill button:hover { color: #9F1239; }
+
+.mp-col-popover {
+  position: fixed;
+  z-index: 330;
+  width: 268px;
+  background: #FFFFFF;
+  border: 1px solid #ECEEF3;
+  border-radius: 14px;
+  box-shadow: 0 20px 48px rgba(15, 19, 38, 0.16), 0 2px 8px rgba(15, 19, 38, 0.05);
+  padding: 10px;
+  animation: mpPopIn 0.12s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.mp-cp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+.mp-cp-title {
+  font-family: var(--font-display);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #111827;
+}
+.mp-cp-close {
+  border: none;
+  background: transparent;
+  color: #9CA3AF;
+  cursor: pointer;
+  font-size: 12px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+}
+.mp-cp-close:hover { background: #F1F4F9; color: #111827; }
+
+.mp-cp-sort-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.mp-cp-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  border: 1px solid #E5E8F0;
+  background: #FFFFFF;
+  color: #4B5563;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.mp-cp-sort-btn:hover { background: #F7F8FA; color: #111827; border-color: #CBD5E1; }
+.mp-cp-sort-btn.active {
+  background: #FFF1F2;
+  border-color: #FDA4AF;
+  color: #BE123C;
+}
+
+.mp-cp-divider {
+  height: 1px;
+  background: #F1F3F8;
+  margin: 10px 0 8px;
+}
+.mp-cp-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.mp-cp-search-wrap .mp-ico {
+  position: absolute;
+  left: 9px;
+  color: #9CA3AF;
+  pointer-events: none;
+}
+.mp-cp-search {
+  width: 100%;
+  height: 30px;
+  padding: 0 8px 0 26px;
+  border-radius: 8px;
+  border: 1px solid #E5E8F0;
+  background: #F7F8FA;
+  font-size: 12px;
+  color: #111827;
+  outline: none;
+}
+.mp-cp-search:focus { border-color: #FDA4AF; background: #FFFFFF; }
+.mp-cp-quick-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 6px 2px 4px;
+  font-size: 11px;
+  color: #9CA3AF;
+}
+.mp-cp-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: #F43F5E;
+  cursor: pointer;
+}
+.mp-cp-link:hover { text-decoration: underline; }
+
+.mp-cp-list {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 2px 0;
+  scrollbar-width: thin;
+}
+.mp-cp-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 7px;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #374151;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.mp-cp-item:hover { background: #F7F8FA; }
+.mp-cp-item input[type="checkbox"] {
+  accent-color: #F43F5E;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.mp-cp-item-lbl {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mp-cp-item-cnt {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #9CA3AF;
+  background: #F1F4F9;
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+.mp-cp-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #F1F3F8;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -4167,7 +4415,10 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
     chevronDown: '<polyline points="6 9 12 15 18 9"/>',
     panelLeft: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/>',
     panelLeftClose: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="16 15 13 12 16 9"/>',
-    panelLeftOpen: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="14 9 17 12 14 15"/>'
+    panelLeftOpen: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="14 9 17 12 14 15"/>',
+    arrowUp: '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>',
+    arrowDown: '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>',
+    sortNeutral: '<polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/>'
   };
 
   function icon(name, size, extraClass) {
@@ -4393,7 +4644,211 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
     });
   }
 
-  global.MediaIcons = { icon, attachTableColumnResize, enhanceSelects, closeSelectPopover };
+  /**
+   * Reusable Excel/Airtable-Style Column Sort & Multi-Select Filter Popover
+   * options: {
+   *   anchorEl, title, isNumeric,
+   *   sortDir: '' | 'asc' | 'desc',
+   *   values: [{ value, label, count }],
+   *   selectedValues: Set<string> | null (null/empty = all selected),
+   *   onSort(dir), // 'asc' | 'desc' | ''
+   *   onFilterChange(nextArrayOrNull)
+   * }
+   */
+  let activeColPopCleanup = null;
+
+  function closeColumnFilterPopover() {
+    document.getElementById('mp-col-popover')?.remove();
+    document.querySelectorAll('.col-filter-btn.is-open').forEach(b => b.classList.remove('is-open'));
+    if (activeColPopCleanup) {
+      activeColPopCleanup();
+      activeColPopCleanup = null;
+    }
+  }
+
+  function openColumnFilterPopover(opts) {
+    const anchor = opts.anchorEl;
+    if (!anchor) return;
+    const wasOpen = anchor.classList.contains('is-open');
+    closeSelectPopover();
+    closeColumnFilterPopover();
+    if (wasOpen) return;
+
+    anchor.classList.add('is-open');
+    const pop = document.createElement('div');
+    pop.id = 'mp-col-popover';
+    pop.className = 'mp-col-popover';
+    // Prevent clicks inside popover (including Clear / Select All re-renders) from bubbling to document close handler!
+    pop.addEventListener('click', (e) => e.stopPropagation());
+
+    const allVals = (opts.values || []);
+    let selectedSet = opts.selectedValues && opts.selectedValues.length
+      ? new Set(opts.selectedValues)
+      : new Set(allVals.map(v => v.value));
+    let searchText = '';
+
+    const ascLabel = opts.isNumeric ? 'Low to High' : 'Sort A to Z';
+    const descLabel = opts.isNumeric ? 'High to Low' : 'Sort Z to A';
+
+    const renderPop = () => {
+      const q = searchText.trim().toLowerCase();
+      const visibleVals = q
+        ? allVals.filter(v => String(v.label || v.value).toLowerCase().includes(q))
+        : allVals;
+      const isFiltered = selectedSet.size < allVals.length;
+
+      pop.innerHTML = `
+        <div class="mp-cp-head">
+          <span class="mp-cp-title">${opts.title || 'Column'}</span>
+          <button type="button" class="mp-cp-close" id="cp-close">✕</button>
+        </div>
+        <div class="mp-cp-sort-row">
+          <button type="button" class="mp-cp-sort-btn ${opts.sortDir === 'asc' ? 'active' : ''}" data-cp-sort="asc">
+            ${icon('arrowUp', 12)} <span>${ascLabel}</span>
+          </button>
+          <button type="button" class="mp-cp-sort-btn ${opts.sortDir === 'desc' ? 'active' : ''}" data-cp-sort="desc">
+            ${icon('arrowDown', 12)} <span>${descLabel}</span>
+          </button>
+        </div>
+        ${allVals.length > 0 ? `
+          <div class="mp-cp-divider"></div>
+          <div class="mp-cp-filter-bar">
+            <div class="mp-cp-search-wrap">
+              ${icon('search', 12)}
+              <input type="search" id="cp-search" class="mp-cp-search" placeholder="Search values..." value="${searchText.replace(/"/g, '&quot;')}" />
+            </div>
+            <div class="mp-cp-quick-links">
+              <button type="button" class="mp-cp-link" id="cp-select-all">Select all</button>
+              <span>·</span>
+              <button type="button" class="mp-cp-link" id="cp-clear-all">Clear</button>
+            </div>
+          </div>
+          <div class="mp-cp-list">
+            ${visibleVals.length === 0 ? `<div class="tiny-muted" style="padding:12px;text-align:center">No matching values</div>` : visibleVals.map(v => {
+              const checked = selectedSet.has(v.value);
+              const safeVal = String(v.value).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+              const safeLbl = String(v.label || v.value || '(Blank)').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+              return `
+                <label class="mp-cp-item ${checked ? 'is-checked' : ''}">
+                  <input type="checkbox" data-cp-val="${safeVal}" ${checked ? 'checked' : ''} />
+                  <span class="mp-cp-item-lbl" title="${safeLbl}">${safeLbl}</span>
+                  ${v.count !== undefined ? `<span class="mp-cp-item-cnt">${v.count}</span>` : ''}
+                </label>
+              `;
+            }).join('')}
+          </div>
+          <div class="mp-cp-foot">
+            <button type="button" class="btn btn-xs btn-secondary" id="cp-reset" ${!isFiltered && !opts.sortDir ? 'disabled' : ''}>Reset</button>
+            <button type="button" class="btn btn-xs btn-primary" id="cp-apply">Apply Filter</button>
+          </div>
+        ` : `
+          ${opts.sortDir ? `
+            <div class="mp-cp-foot">
+              <button type="button" class="btn btn-xs btn-secondary" id="cp-reset">Clear Sort</button>
+              <button type="button" class="btn btn-xs btn-primary" id="cp-done">Done</button>
+            </div>
+          ` : ''}
+        `}
+      `;
+
+      pop.querySelector('#cp-close')?.addEventListener('click', closeColumnFilterPopover);
+      pop.querySelector('#cp-done')?.addEventListener('click', closeColumnFilterPopover);
+
+      pop.querySelectorAll('[data-cp-sort]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dir = btn.dataset.cpSort;
+          const nextDir = opts.sortDir === dir ? '' : dir;
+          closeColumnFilterPopover();
+          if (opts.onSort) opts.onSort(nextDir);
+        });
+      });
+
+      const sInput = pop.querySelector('#cp-search');
+      if (sInput) {
+        sInput.addEventListener('input', (e) => {
+          searchText = e.target.value;
+          renderPop();
+          const rf = pop.querySelector('#cp-search');
+          if (rf) { rf.focus(); rf.setSelectionRange(rf.value.length, rf.value.length); }
+        });
+      }
+
+      pop.querySelector('#cp-select-all')?.addEventListener('click', () => {
+        visibleVals.forEach(v => selectedSet.add(v.value));
+        renderPop();
+      });
+      pop.querySelector('#cp-clear-all')?.addEventListener('click', () => {
+        visibleVals.forEach(v => selectedSet.delete(v.value));
+        renderPop();
+      });
+
+      pop.querySelectorAll('[data-cp-val]').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const val = chk.dataset.cpVal;
+          if (chk.checked) selectedSet.add(val);
+          else selectedSet.delete(val);
+          chk.closest('.mp-cp-item')?.classList.toggle('is-checked', chk.checked);
+        });
+      });
+
+      pop.querySelector('#cp-reset')?.addEventListener('click', () => {
+        closeColumnFilterPopover();
+        if (opts.onFilterChange) opts.onFilterChange(null);
+        if (opts.onSort && opts.sortDir) opts.onSort('');
+      });
+
+      pop.querySelector('#cp-apply')?.addEventListener('click', () => {
+        const nextArr = selectedSet.size >= allVals.length ? null : Array.from(selectedSet);
+        closeColumnFilterPopover();
+        if (opts.onFilterChange) opts.onFilterChange(nextArr);
+      });
+    };
+
+    document.body.appendChild(pop);
+    renderPop();
+
+    // Smart viewport positioning (clamped so Apply Filter button is ALWAYS visible & clickable)
+    const rect = anchor.getBoundingClientRect();
+    const popRect = pop.getBoundingClientRect();
+    let top = rect.bottom + 6;
+    if (top + popRect.height > window.innerHeight - 12) {
+      if (rect.top - popRect.height - 6 >= 12) top = rect.top - popRect.height - 6;
+      else top = Math.max(12, window.innerHeight - popRect.height - 12);
+    }
+    let left = rect.left - 140;
+    if (left < 12) left = Math.max(12, rect.left);
+    if (left + popRect.width > window.innerWidth - 12) {
+      left = Math.max(12, window.innerWidth - popRect.width - 12);
+    }
+    pop.style.top = `${Math.round(top)}px`;
+    pop.style.left = `${Math.round(left)}px`;
+
+    const onDocClick = (e) => {
+      if (!pop.contains(e.target) && !anchor.contains(e.target)) closeColumnFilterPopover();
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') closeColumnFilterPopover();
+    };
+
+    setTimeout(() => {
+      document.addEventListener('click', onDocClick);
+      document.addEventListener('keydown', onKey);
+    }, 0);
+
+    activeColPopCleanup = () => {
+      document.removeEventListener('click', onDocClick);
+      document.removeEventListener('keydown', onKey);
+    };
+  }
+
+  global.MediaIcons = {
+    icon,
+    attachTableColumnResize,
+    enhanceSelects,
+    closeSelectPopover,
+    openColumnFilterPopover,
+    closeColumnFilterPopover
+  };
 })(window);
 
   </script>
@@ -11680,12 +12135,58 @@ window.MEDIAPULSE_CONFIG = {
     } = global.MediaStore;
     const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
 
-    const opts = app.state.campaignFilters || { status: 'ALL', client: 'ALL', search: '' };
+    const opts = app.state.campaignFilters || { status: 'ALL', client: 'ALL', search: '', sortBy: '', sortDir: '', colFilters: {} };
+    if (!opts.colFilters) opts.colFilters = {};
+    if (opts.sortBy === undefined) opts.sortBy = '';
+    if (opts.sortDir === undefined) opts.sortDir = '';
     app.state.campaignFilters = opts;
 
     const allCampaigns = store.getCampaigns();
     const isManager = store.isCurrentManager();
     const clients = Array.from(new Set(allCampaigns.map(c => (c.client || 'Unassigned Client').trim()))).sort();
+
+    const getCampStats = (c) => {
+      const pls = store.getPlacements(c.id);
+      const liveCount = pls.filter(p => p.status === 'Launched' || p.status === 'Completed').length;
+      const pct = pls.length ? Math.round((liveCount / pls.length) * 100) : 0;
+      const totalCtc = pls.reduce((s, p) => s + (Number(p.clientCost ?? p.budget) || 0), 0) || Number(c.totalBudget || 0);
+      const totalNett = pls.reduce((s, p) => s + (Number(p.mediaCostNett ?? p.budget) || 0), 0);
+      const openTasks = store.getTasks(c.id).filter(t => t.status !== 'Done').length;
+      return { pls, liveCount, pct, totalCtc, totalNett, openTasks };
+    };
+
+    const getCampColVal = (c, key) => {
+      switch (key) {
+        case 'client': return (c.client || 'Unassigned Client').trim();
+        case 'status': return c.status || 'Active';
+        case 'flight': {
+          if (!c.startDate) return '(No Date)';
+          const d = global.MediaStore.parseISODate(c.startDate);
+          return d ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '(No Date)';
+        }
+        case 'progress': {
+          const st = getCampStats(c);
+          return st.pct === 100 ? '100% Live' : (st.pct > 0 ? 'Partially Live' : 'Not Launched Yet');
+        }
+        case 'cost': {
+          const st = getCampStats(c);
+          return st.totalCtc > 0 ? 'Has Budget (> $0)' : '$0 / Unset';
+        }
+        case 'tasks': return getCampStats(c).openTasks > 0 ? 'Has Open Tasks' : '0 Open Tasks';
+        case 'owner': return c.owner || 'Unassigned';
+        default: return '';
+      }
+    };
+
+    const CAMP_COLS = [
+      { key: 'client',   label: 'Client & Campaign', isNumeric: false },
+      { key: 'status',   label: 'Campaign Status',   isNumeric: false },
+      { key: 'flight',   label: 'Flight Period',     isNumeric: false },
+      { key: 'progress', label: 'Placements Live',   isNumeric: true  },
+      { key: 'cost',     label: 'Total Cost (CTC)',  isNumeric: true  },
+      { key: 'tasks',    label: 'Open Tasks',        isNumeric: true  },
+      { key: 'owner',    label: 'Lead',              isNumeric: false }
+    ];
 
     // Status counts across team
     const statusCounts = { ALL: allCampaigns.length };
@@ -11696,6 +12197,7 @@ window.MEDIAPULSE_CONFIG = {
     });
 
     const q = (opts.search || '').trim().toLowerCase();
+    const activeColKeys = Object.keys(opts.colFilters).filter(k => Array.isArray(opts.colFilters[k]));
     const filtered = allCampaigns.filter(c => {
       const st = c.status || 'Active';
       if (opts.status !== 'ALL' && st !== opts.status) return false;
@@ -11704,8 +12206,53 @@ window.MEDIAPULSE_CONFIG = {
         const hay = `${c.client} ${c.name} ${c.brand} ${c.msNumber} ${c.planVersion} ${c.owner} ${st}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
+      for (const ck of activeColKeys) {
+        if (!opts.colFilters[ck].includes(getCampColVal(c, ck))) return false;
+      }
       return true;
     });
+
+    if (opts.sortBy && opts.sortDir) {
+      const dir = opts.sortDir === 'desc' ? -1 : 1;
+      const getSortVal = (c) => {
+        switch (opts.sortBy) {
+          case 'client': return `${c.client || ''} ${c.name || ''}`.toLowerCase();
+          case 'status': return (c.status || 'Active').toLowerCase();
+          case 'flight': return c.startDate || '9999-99-99';
+          case 'progress': return getCampStats(c).pct;
+          case 'cost': return getCampStats(c).totalCtc;
+          case 'tasks': return getCampStats(c).openTasks;
+          case 'owner': return (c.owner || '').toLowerCase();
+          default: return '';
+        }
+      };
+      filtered.sort((a, b) => {
+        const va = getSortVal(a);
+        const vb = getSortVal(b);
+        if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
+        return String(va).localeCompare(String(vb)) * dir;
+      });
+    }
+
+    const hasAnyFilter = opts.status !== 'ALL' || opts.client !== 'ALL' || Boolean(opts.search) || activeColKeys.length > 0 || Boolean(opts.sortBy);
+    const renderCampTh = (key, label, extraCls) => {
+      const isSorted = opts.sortBy === key && opts.sortDir;
+      const isFiltered = Array.isArray(opts.colFilters[key]);
+      const sortIconName = isSorted ? (opts.sortDir === 'asc' ? 'arrowUp' : 'arrowDown') : 'sortNeutral';
+      return `
+        <th data-col-key="${key}" class="${extraCls || ''}">
+          <div class="th-sort-wrap">
+            <button type="button" class="th-sort-btn ${isSorted ? 'is-sorted' : ''}" data-camp-sort="${key}" title="Click to sort by ${esc(label)}">
+              <span>${esc(label)}</span>
+              <span class="th-sort-ico">${ico(sortIconName, 12)}</span>
+            </button>
+            <button type="button" class="col-filter-btn ${isFiltered ? 'is-filtered' : ''}" data-camp-colfilter="${key}" title="Sort & Filter ${esc(label)}">
+              ${ico('filter', 11)}
+            </button>
+          </div>
+        </th>
+      `;
+    };
 
     container.innerHTML = `
       <div class="view-header">
@@ -11748,14 +12295,29 @@ window.MEDIAPULSE_CONFIG = {
             <option value="ALL">All Clients</option>
             ${clients.map(cl => `<option value="${esc(cl)}" ${opts.client === cl ? 'selected' : ''}>${esc(cl)}</option>`).join('')}
           </select>
-          ${(opts.status !== 'ALL' || opts.client !== 'ALL' || opts.search) ? `
-            <button type="button" class="btn-link" id="camp-clear-filters">Reset filters</button>
+          ${hasAnyFilter ? `
+            <button type="button" class="btn-link" id="camp-clear-filters">Reset all</button>
           ` : ''}
         </div>
         <div class="toolbar-right">
-          <span class="tiny-muted">Tip: Drag column borders to resize width</span>
+          <span class="tiny-muted">Tip: Click column headers to sort/filter, drag borders to resize</span>
         </div>
       </div>
+
+      ${(activeColKeys.length > 0 || opts.sortBy) ? `
+        <div class="active-filters-bar">
+          ${opts.sortBy ? (() => {
+            const cd = CAMP_COLS.find(x => x.key === opts.sortBy);
+            return `<span class="active-filter-pill">Sort: ${esc(cd?.label || opts.sortBy)} (${opts.sortDir === 'desc' ? 'Desc' : 'Asc'}) <button type="button" id="camp-clear-sort">✕</button></span>`;
+          })() : ''}
+          ${activeColKeys.map(ck => {
+            const cd = CAMP_COLS.find(x => x.key === ck);
+            const vals = opts.colFilters[ck] || [];
+            const preview = vals.length <= 2 ? vals.join(', ') : `${vals.slice(0, 2).join(', ')} +${vals.length - 2}`;
+            return `<span class="active-filter-pill">${esc(cd?.label || ck)}: ${esc(preview || 'None')} <button type="button" data-camp-clear-cf="${esc(ck)}">✕</button></span>`;
+          }).join('')}
+        </div>
+      ` : ''}
 
       ${filtered.length === 0 ? `
         <div class="panel empty-state">
@@ -11772,13 +12334,13 @@ window.MEDIAPULSE_CONFIG = {
             <table class="data-table" id="campaigns-data-table">
               <thead>
                 <tr>
-                  <th data-col-key="client">Client &amp; Campaign</th>
-                  <th data-col-key="status">Campaign Status</th>
-                  <th data-col-key="flight">Flight Period</th>
-                  <th data-col-key="progress">Placements Live</th>
-                  <th data-col-key="cost" class="num">Total Cost (CTC)</th>
-                  <th data-col-key="tasks">Open Tasks</th>
-                  <th data-col-key="owner">Lead</th>
+                  ${renderCampTh('client', 'Client & Campaign')}
+                  ${renderCampTh('status', 'Campaign Status')}
+                  ${renderCampTh('flight', 'Flight Period')}
+                  ${renderCampTh('progress', 'Placements Live')}
+                  ${renderCampTh('cost', 'Total Cost (CTC)', 'num')}
+                  ${renderCampTh('tasks', 'Open Tasks')}
+                  ${renderCampTh('owner', 'Lead')}
                   <th class="no-resize" style="width:110px"></th>
                 </tr>
               </thead>
@@ -11878,7 +12440,59 @@ window.MEDIAPULSE_CONFIG = {
       opts.status = 'ALL';
       opts.client = 'ALL';
       opts.search = '';
+      opts.colFilters = {};
+      opts.sortBy = '';
+      opts.sortDir = '';
       app.render();
+    });
+    container.querySelector('#camp-clear-sort')?.addEventListener('click', () => {
+      opts.sortBy = '';
+      opts.sortDir = '';
+      app.render();
+    });
+    container.querySelectorAll('[data-camp-clear-cf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        delete opts.colFilters[btn.dataset.campClearCf];
+        app.render();
+      });
+    });
+    container.querySelectorAll('[data-camp-sort]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.campSort;
+        if (opts.sortBy !== key) { opts.sortBy = key; opts.sortDir = 'asc'; }
+        else if (opts.sortDir === 'asc') { opts.sortDir = 'desc'; }
+        else { opts.sortBy = ''; opts.sortDir = ''; }
+        app.render();
+      });
+    });
+    container.querySelectorAll('[data-camp-colfilter]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.campColfilter;
+        const cd = CAMP_COLS.find(x => x.key === key) || { label: key, isNumeric: false };
+        const countMap = new Map();
+        allCampaigns.forEach(c => {
+          const v = getCampColVal(c, key);
+          countMap.set(v, (countMap.get(v) || 0) + 1);
+        });
+        const values = Array.from(countMap.entries())
+          .map(([value, count]) => ({ value, label: value, count }))
+          .sort((a, b) => a.label.localeCompare(b.label));
+        global.MediaIcons.openColumnFilterPopover({
+          anchorEl: btn,
+          title: cd.label,
+          isNumeric: cd.isNumeric,
+          sortDir: opts.sortBy === key ? opts.sortDir : '',
+          values,
+          selectedValues: opts.colFilters[key] || null,
+          onSort: (dir) => { opts.sortBy = dir ? key : ''; opts.sortDir = dir; app.render(); },
+          onFilterChange: (nextArr) => {
+            if (nextArr === null) delete opts.colFilters[key];
+            else opts.colFilters[key] = nextArr;
+            app.render();
+          }
+        });
+      });
     });
 
     container.querySelectorAll('[data-camp-status-sel]').forEach(sel => {
@@ -12109,14 +12723,43 @@ window.MEDIAPULSE_CONFIG = {
 
     const channels = Array.from(new Set(allPlacements.map(p => p.channel).filter(Boolean))).sort();
 
+    if (!opts.colFilters) opts.colFilters = {};
+    if (opts.sortBy === undefined) opts.sortBy = '';
+    if (opts.sortDir === undefined) opts.sortDir = '';
+
+    const getFcColVal = (p, key) => {
+      switch (key) {
+        case 'name': return p.publisher || '(Blank)';
+        case 'ver': return p.version || '(Blank)';
+        case 'kpi': return p.buyingModel || '(Blank)';
+        case 'budget': {
+          const c = getPlacementCost(p, costBasis);
+          return c > 0 ? 'Paid (> $0)' : (p.sharedBudget ? 'Shared Budget' : 'FOC ($0)');
+        }
+        case 'status': return p.status || 'Planned';
+        default: return '';
+      }
+    };
+    const FC_COLS = [
+      { key: 'name',   label: 'Media / Placement', isNumeric: false },
+      { key: 'ver',    label: 'Creative Version',  isNumeric: false },
+      { key: 'kpi',    label: 'KPI',               isNumeric: false },
+      { key: 'budget', label: 'Cost & Entitlement',isNumeric: true  },
+      { key: 'status', label: 'Status',            isNumeric: false }
+    ];
+    const activeFcColKeys = Object.keys(opts.colFilters).filter(k => Array.isArray(opts.colFilters[k]));
+
     // Filter placements
     const q = (opts.search || '').trim().toLowerCase();
     const filtered = allPlacements.filter(p => {
       if (opts.channel !== 'ALL' && p.channel !== opts.channel) return false;
       if (opts.status !== 'ALL' && p.status !== opts.status) return false;
       if (q) {
-        const hay = `${p.channel} ${p.publisher} ${p.placementName} ${p.version || ''} ${p.format} ${p.ioNumber} ${p.notes || ''}`.toLowerCase();
+        const hay = `${p.channel} ${p.publisher} ${p.placementName} ${p.version || ''} ${p.format} ${p.ioNumber} ${p.placementDetails || ''} ${p.targeting || ''} ${p.notes || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
+      }
+      for (const ck of activeFcColKeys) {
+        if (!opts.colFilters[ck].includes(getFcColVal(p, ck))) return false;
       }
       return true;
     });
@@ -12315,6 +12958,21 @@ window.MEDIAPULSE_CONFIG = {
         </div>
       ` : ''}
 
+      ${(activeFcColKeys.length > 0 || opts.sortBy) ? `
+        <div class="active-filters-bar">
+          ${opts.sortBy ? (() => {
+            const cd = FC_COLS.find(x => x.key === opts.sortBy);
+            return `<span class="active-filter-pill">Sort: ${esc(cd?.label || opts.sortBy)} (${opts.sortDir === 'desc' ? 'Desc' : 'Asc'}) <button type="button" id="fc-clear-sort">✕</button></span>`;
+          })() : ''}
+          ${activeFcColKeys.map(ck => {
+            const cd = FC_COLS.find(x => x.key === ck);
+            const vals = opts.colFilters[ck] || [];
+            const preview = vals.length <= 2 ? vals.join(', ') : `${vals.slice(0, 2).join(', ')} +${vals.length - 2}`;
+            return `<span class="active-filter-pill">${esc(cd?.label || ck)}: ${esc(preview || 'None')} <button type="button" data-fc-clear-cf="${esc(ck)}">✕</button></span>`;
+          }).join('')}
+        </div>
+      ` : ''}
+
       <!-- Flowchart Canvas -->
       ${filtered.length === 0 ? `
         <div class="panel empty-state">
@@ -12331,15 +12989,29 @@ window.MEDIAPULSE_CONFIG = {
           <div class="fc-scroll">
             <div class="fc-table" id="fc-table-root" style="min-width:${stickyTotal + timeline.totalWidth}px;${fcCssVars}">
 
-              <!-- Sticky Header Row (with Draggable Column Resize Handles) -->
+              <!-- Sticky Header Row (with Sort, Filter & Draggable Column Resize Handles) -->
               <div class="fc-head-row">
                 <div class="fc-sticky-cols fc-head-sticky">
                   <div class="fc-col-chk"><input type="checkbox" id="fc-select-all" ${allVisibleSelected ? 'checked' : ''} title="Select all visible items" /></div>
-                  <div class="fc-col-name fc-resizable-hd">Media / Placement<span class="col-resize-handle" data-fc-resize="name" title="Drag to resize column (double-click to reset)"></span></div>
-                  <div class="fc-col-ver fc-resizable-hd">Creative Version<span class="col-resize-handle" data-fc-resize="ver" title="Drag to resize column (double-click to reset)"></span></div>
-                  <div class="fc-col-kpi fc-resizable-hd">KPI<span class="col-resize-handle" data-fc-resize="kpi" title="Drag to resize column (double-click to reset)"></span></div>
-                  <div class="fc-col-budget fc-resizable-hd">Cost &amp; Entitlement<span class="col-resize-handle" data-fc-resize="budget" title="Drag to resize column (double-click to reset)"></span></div>
-                  <div class="fc-col-status fc-resizable-hd">Status<span class="col-resize-handle" data-fc-resize="status" title="Drag to resize column (double-click to reset)"></span></div>
+                  ${FC_COLS.map(col => {
+                    const isSorted = opts.sortBy === col.key && opts.sortDir;
+                    const isFiltered = Array.isArray(opts.colFilters[col.key]);
+                    const sIco = isSorted ? (opts.sortDir === 'asc' ? 'arrowUp' : 'arrowDown') : 'sortNeutral';
+                    return `
+                      <div class="fc-col-${col.key} fc-resizable-hd">
+                        <div class="th-sort-wrap">
+                          <button type="button" class="th-sort-btn ${isSorted ? 'is-sorted' : ''}" data-fc-sort="${col.key}" title="Sort by ${esc(col.label)}">
+                            <span>${esc(col.label)}</span>
+                            <span class="th-sort-ico">${ico(sIco, 11)}</span>
+                          </button>
+                          <button type="button" class="col-filter-btn ${isFiltered ? 'is-filtered' : ''}" data-fc-colfilter="${col.key}" title="Sort & Filter ${esc(col.label)}">
+                            ${ico('filter', 10)}
+                          </button>
+                        </div>
+                        <span class="col-resize-handle" data-fc-resize="${col.key}" title="Drag to resize column (double-click to reset)"></span>
+                      </div>
+                    `;
+                  }).join('')}
                   <div class="fc-col-act"></div>
                 </div>
                 <div class="fc-timeline-head" style="width:${timeline.totalWidth}px">
@@ -12549,6 +13221,26 @@ window.MEDIAPULSE_CONFIG = {
                   };
 
                   const clusters = groupVersions ? groupPlacementVersions(g.items) : g.items.map(p => ({ isMother: false, item: p, items: [p] }));
+                  if (opts.sortBy && opts.sortDir) {
+                    const dir = opts.sortDir === 'desc' ? -1 : 1;
+                    const getFcSortVal = (cl) => {
+                      const p = cl.isMother ? cl.items[0] : cl.item;
+                      switch (opts.sortBy) {
+                        case 'name': return `${p.publisher || ''} ${cl.isMother ? cl.placementName : p.placementName || ''}`.toLowerCase();
+                        case 'ver': return (cl.isMother ? String(cl.items.length).padStart(4, '0') : (p.version || '')).toLowerCase();
+                        case 'kpi': return (cl.isMother ? cl.sharedBuyingModel : p.buyingModel || '').toLowerCase();
+                        case 'budget': return cl.isMother ? (costBasis === 'nett' ? cl.totalNett : cl.totalClientCost) : getPlacementCost(p, costBasis);
+                        case 'status': return getStatusMeta(cl.isMother && cl.sharedStatus !== 'MIXED' ? cl.sharedStatus : p.status).step || 0;
+                        default: return '';
+                      }
+                    };
+                    clusters.sort((a, b) => {
+                      const va = getFcSortVal(a);
+                      const vb = getFcSortVal(b);
+                      if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
+                      return String(va).localeCompare(String(vb)) * dir;
+                    });
+                  }
 
                   const rowsHtml = clusters.map(cl => {
                     if (!cl.isMother) return renderPlacementRow(cl.item, false, '');
@@ -12727,7 +13419,61 @@ window.MEDIAPULSE_CONFIG = {
       app.state.flowchart.status = 'ALL';
       app.state.flowchart.colorBy = 'status';
       app.state.flowchart.search = '';
+      app.state.flowchart.colFilters = {};
+      app.state.flowchart.sortBy = '';
+      app.state.flowchart.sortDir = '';
       app.render();
+    });
+    container.querySelector('#fc-clear-sort')?.addEventListener('click', () => {
+      opts.sortBy = '';
+      opts.sortDir = '';
+      app.render();
+    });
+    container.querySelectorAll('[data-fc-clear-cf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        delete opts.colFilters[btn.dataset.fcClearCf];
+        app.render();
+      });
+    });
+    container.querySelectorAll('[data-fc-sort]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.fcSort;
+        if (opts.sortBy !== key) { opts.sortBy = key; opts.sortDir = 'asc'; }
+        else if (opts.sortDir === 'asc') { opts.sortDir = 'desc'; }
+        else { opts.sortBy = ''; opts.sortDir = ''; }
+        app.render();
+      });
+    });
+    container.querySelectorAll('[data-fc-colfilter]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.fcColfilter;
+        const cd = FC_COLS.find(x => x.key === key) || { label: key, isNumeric: false };
+        const countMap = new Map();
+        allPlacements.forEach(p => {
+          if (opts.channel !== 'ALL' && p.channel !== opts.channel) return;
+          if (opts.status !== 'ALL' && p.status !== opts.status) return;
+          const v = getFcColVal(p, key);
+          countMap.set(v, (countMap.get(v) || 0) + 1);
+        });
+        const values = Array.from(countMap.entries())
+          .map(([value, count]) => ({ value, label: value, count }))
+          .sort((a, b) => a.label.localeCompare(b.label));
+        global.MediaIcons.openColumnFilterPopover({
+          anchorEl: btn,
+          title: cd.label,
+          isNumeric: cd.isNumeric,
+          sortDir: opts.sortBy === key ? opts.sortDir : '',
+          values,
+          selectedValues: opts.colFilters[key] || null,
+          onSort: (dir) => { opts.sortBy = dir ? key : ''; opts.sortDir = dir; app.render(); },
+          onFilterChange: (nextArr) => {
+            if (nextArr === null) delete opts.colFilters[key];
+            else opts.colFilters[key] = nextArr;
+            app.render();
+          }
+        });
+      });
     });
 
     // Smooth 60fps Draggable Flowchart Column Resize Handles
@@ -12937,11 +13683,55 @@ window.MEDIAPULSE_CONFIG = {
     const currency = store.getScopeCurrency(activeCampId);
     const allPlacements = store.getPlacements(activeCampId);
     const filters = app.state.placementFilters;
+    if (!filters.colFilters) filters.colFilters = {};
+    if (filters.sortBy === undefined) filters.sortBy = '';
+    if (filters.sortDir === undefined) filters.sortDir = '';
     const selectedSet = app.state.selectedPlacementIds;
     const groupVersions = filters.groupVersions !== false;
     const collapsedMothers = filters.collapsedMothers || (filters.collapsedMothers = new Set());
+    const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
 
     const channels = Array.from(new Set(allPlacements.map(p => p.channel).filter(Boolean))).sort();
+
+    // Helper: extract column filter value for a placement
+    const getColFilterVal = (p, colKey) => {
+      switch (colKey) {
+        case 'media': return p.publisher || '(Blank)';
+        case 'placement': return p.placementName || '(Blank)';
+        case 'version': return p.version || '(Blank)';
+        case 'kpi': return p.buyingModel || '(Blank)';
+        case 'entitlement': return p.entitlementUnit || '(Blank)';
+        case 'flight': {
+          if (!p.startDate) return '(No Date)';
+          const d = global.MediaStore.parseISODate(p.startDate);
+          return d ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '(No Date)';
+        }
+        case 'cost': {
+          const c = Number(p.clientCost ?? p.budget) || 0;
+          return c > 0 ? 'Paid (> $0)' : (p.sharedBudget ? 'Shared Budget' : 'FOC ($0)');
+        }
+        case 'status': return p.status || 'Planned';
+        case 'owner': return p.owner || 'Unassigned';
+        case 'tasks': {
+          const cnt = store.getTasksForPlacement(p.id).filter(t => t.status !== 'Done').length;
+          return cnt > 0 ? 'Has Open Tasks' : 'No Open Tasks';
+        }
+        default: return '';
+      }
+    };
+
+    const COL_DEFS = [
+      { key: 'media',       label: 'Channel & Media', isNumeric: false },
+      { key: 'placement',   label: 'Placement',       isNumeric: false },
+      { key: 'version',     label: 'Creative Version',isNumeric: false },
+      { key: 'kpi',         label: 'KPI / Rate',      isNumeric: false },
+      { key: 'entitlement', label: 'Entitlement',     isNumeric: true  },
+      { key: 'flight',      label: 'Flight Window',   isNumeric: false },
+      { key: 'cost',        label: 'Client Cost (CTC)', isNumeric: true },
+      { key: 'status',      label: 'Status',          isNumeric: false },
+      { key: 'owner',       label: 'IO # / Owner',    isNumeric: false },
+      { key: 'tasks',       label: 'Tasks',           isNumeric: true  }
+    ];
 
     // Count per status
     const statusCounts = { ALL: allPlacements.length };
@@ -12949,12 +13739,18 @@ window.MEDIAPULSE_CONFIG = {
     allPlacements.forEach(p => { statusCounts[p.status] = (statusCounts[p.status] || 0) + 1; });
 
     const q = (filters.search || '').trim().toLowerCase();
+    const activeColFilterKeys = Object.keys(filters.colFilters).filter(k => Array.isArray(filters.colFilters[k]));
+
     const filtered = allPlacements.filter(p => {
       if (filters.status !== 'ALL' && p.status !== filters.status) return false;
       if (filters.channel !== 'ALL' && p.channel !== filters.channel) return false;
       if (q) {
-        const hay = `${p.channel} ${p.publisher} ${p.placementName} ${p.format} ${p.ioNumber} ${p.owner}`.toLowerCase();
+        const hay = `${p.channel} ${p.publisher} ${p.placementName} ${p.version || ''} ${p.format} ${p.ioNumber} ${p.owner} ${p.placementDetails || ''} ${p.targeting || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
+      }
+      for (const ck of activeColFilterKeys) {
+        const allowed = filters.colFilters[ck];
+        if (!allowed.includes(getColFilterVal(p, ck))) return false;
       }
       return true;
     });
@@ -12965,8 +13761,56 @@ window.MEDIAPULSE_CONFIG = {
     const allVisibleSelected = filtered.length > 0 && visibleSelected.length === filtered.length;
 
     const clusters = groupVersions ? groupPlacementVersions(filtered) : filtered.map(p => ({ isMother: false, item: p, items: [p] }));
+
+    // Apply column sorting (works cleanly on BOTH Mother Row clusters and flat rows!)
+    if (filters.sortBy && filters.sortDir) {
+      const dir = filters.sortDir === 'desc' ? -1 : 1;
+      const getClusterSortVal = (cl) => {
+        const p = cl.isMother ? cl.items[0] : cl.item;
+        switch (filters.sortBy) {
+          case 'media': return `${p.publisher || ''} ${p.channel || ''}`.toLowerCase();
+          case 'placement': return (cl.isMother ? cl.placementName : p.placementName || '').toLowerCase();
+          case 'version': return (cl.isMother ? `${String(cl.items.length).padStart(4, '0')}` : (p.version || '')).toLowerCase();
+          case 'kpi': return `${(cl.isMother ? cl.sharedBuyingModel : p.buyingModel) || ''}`.toLowerCase();
+          case 'entitlement': return cl.isMother ? cl.items.reduce((s, x) => s + (Number(x.impressions) || 0), 0) : (Number(p.impressions) || 0);
+          case 'flight': return (cl.isMother ? cl.startDate : p.startDate) || '9999-99-99';
+          case 'cost': return cl.isMother ? (Number(cl.totalClientCost) || 0) : (Number(p.clientCost ?? p.budget) || 0);
+          case 'status': return getStatusMeta(cl.isMother && cl.sharedStatus !== 'MIXED' ? cl.sharedStatus : p.status).step || 0;
+          case 'owner': return `${p.owner || ''} ${p.ioNumber || ''}`.toLowerCase();
+          case 'tasks': return cl.items.reduce((s, x) => s + store.getTasksForPlacement(x.id).filter(t => t.status !== 'Done').length, 0);
+          default: return '';
+        }
+      };
+      clusters.sort((a, b) => {
+        const va = getClusterSortVal(a);
+        const vb = getClusterSortVal(b);
+        if (typeof va === 'number' && typeof vb === 'number') return (va - vb) * dir;
+        return String(va).localeCompare(String(vb)) * dir;
+      });
+    }
+
     const motherKeys = clusters.filter(cl => cl.isMother).map(cl => cl.key);
     const allMothersCollapsed = motherKeys.length > 0 && motherKeys.every(k => collapsedMothers.has(k));
+    const hasAnyFilterOrSort = filters.status !== 'ALL' || filters.channel !== 'ALL' || Boolean(filters.search) || activeColFilterKeys.length > 0 || Boolean(filters.sortBy);
+
+    const renderTh = (key, label, extraCls) => {
+      const isSorted = filters.sortBy === key && filters.sortDir;
+      const isFiltered = Array.isArray(filters.colFilters[key]);
+      const sortIconName = isSorted ? (filters.sortDir === 'asc' ? 'arrowUp' : 'arrowDown') : 'sortNeutral';
+      return `
+        <th data-col-key="${key}" class="${extraCls || ''}">
+          <div class="th-sort-wrap">
+            <button type="button" class="th-sort-btn ${isSorted ? 'is-sorted' : ''}" data-pl-sort="${key}" title="Click to sort by ${esc(label)}">
+              <span>${esc(label)}</span>
+              <span class="th-sort-ico">${ico(sortIconName, 12)}</span>
+            </button>
+            <button type="button" class="col-filter-btn ${isFiltered ? 'is-filtered' : ''}" data-pl-colfilter="${key}" title="Sort & Filter ${esc(label)}">
+              ${ico('filter', 11)}
+            </button>
+          </div>
+        </th>
+      `;
+    };
 
     container.innerHTML = `
       <div class="view-header">
@@ -13013,8 +13857,8 @@ window.MEDIAPULSE_CONFIG = {
               ${allMothersCollapsed ? '▸ Expand All' : '▾ Collapse All'}
             </button>
           ` : ''}
-          ${(filters.status !== 'ALL' || filters.channel !== 'ALL' || filters.search) ? `
-            <button class="btn-link" id="pl-clear-filters">Reset filters</button>
+          ${hasAnyFilterOrSort ? `
+            <button class="btn-link" id="pl-clear-filters">Reset all</button>
           ` : ''}
         </div>
 
@@ -13033,6 +13877,21 @@ window.MEDIAPULSE_CONFIG = {
         ` : ''}
       </div>
 
+      ${(activeColFilterKeys.length > 0 || filters.sortBy) ? `
+        <div class="active-filters-bar">
+          ${filters.sortBy ? (() => {
+            const cd = COL_DEFS.find(x => x.key === filters.sortBy);
+            return `<span class="active-filter-pill">Sort: ${esc(cd?.label || filters.sortBy)} (${filters.sortDir === 'desc' ? 'Desc' : 'Asc'}) <button type="button" id="pl-clear-sort" title="Clear sort">✕</button></span>`;
+          })() : ''}
+          ${activeColFilterKeys.map(ck => {
+            const cd = COL_DEFS.find(x => x.key === ck);
+            const vals = filters.colFilters[ck] || [];
+            const preview = vals.length <= 2 ? vals.join(', ') : `${vals.slice(0, 2).join(', ')} +${vals.length - 2}`;
+            return `<span class="active-filter-pill">${esc(cd?.label || ck)}: ${esc(preview || 'None')} <button type="button" data-pl-clear-cf="${esc(ck)}" title="Clear column filter">✕</button></span>`;
+          }).join('')}
+        </div>
+      ` : ''}
+
       <!-- Placements Table -->
       <div class="panel table-panel">
         ${filtered.length === 0 ? `
@@ -13047,16 +13906,16 @@ window.MEDIAPULSE_CONFIG = {
               <thead>
                 <tr>
                   <th class="no-resize" style="width:36px"><input type="checkbox" id="pl-select-all" ${allVisibleSelected ? 'checked' : ''} /></th>
-                  <th data-col-key="media">Channel &amp; Media</th>
-                  <th data-col-key="placement">Placement</th>
-                  <th data-col-key="version">Creative Version</th>
-                  <th data-col-key="kpi">KPI / Rate</th>
-                  <th data-col-key="entitlement" class="num">Entitlement</th>
-                  <th data-col-key="flight">Flight Window</th>
-                  <th data-col-key="cost" class="num">Client Cost (CTC)</th>
-                  <th data-col-key="status">Status</th>
-                  <th data-col-key="owner">IO # / Owner</th>
-                  <th data-col-key="tasks">Tasks</th>
+                  ${renderTh('media', 'Channel & Media')}
+                  ${renderTh('placement', 'Placement')}
+                  ${renderTh('version', 'Creative Version')}
+                  ${renderTh('kpi', 'KPI / Rate')}
+                  ${renderTh('entitlement', 'Entitlement', 'num')}
+                  ${renderTh('flight', 'Flight Window')}
+                  ${renderTh('cost', 'Client Cost (CTC)', 'num')}
+                  ${renderTh('status', 'Status')}
+                  ${renderTh('owner', 'IO # / Owner')}
+                  ${renderTh('tasks', 'Tasks')}
                   <th class="no-resize" style="width:88px"></th>
                 </tr>
               </thead>
@@ -13285,7 +14144,77 @@ window.MEDIAPULSE_CONFIG = {
       filters.status = 'ALL';
       filters.channel = 'ALL';
       filters.search = '';
+      filters.colFilters = {};
+      filters.sortBy = '';
+      filters.sortDir = '';
       app.render();
+    });
+    container.querySelector('#pl-clear-sort')?.addEventListener('click', () => {
+      filters.sortBy = '';
+      filters.sortDir = '';
+      app.render();
+    });
+    container.querySelectorAll('[data-pl-clear-cf]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        delete filters.colFilters[btn.dataset.plClearCf];
+        app.render();
+      });
+    });
+
+    // Clickable Column Sort headers
+    container.querySelectorAll('[data-pl-sort]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.plSort;
+        if (filters.sortBy !== key) {
+          filters.sortBy = key;
+          filters.sortDir = 'asc';
+        } else if (filters.sortDir === 'asc') {
+          filters.sortDir = 'desc';
+        } else {
+          filters.sortBy = '';
+          filters.sortDir = '';
+        }
+        app.render();
+      });
+    });
+
+    // Per-Column Sort & Multi-Select Filter Popover
+    container.querySelectorAll('[data-pl-colfilter]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const key = btn.dataset.plColfilter;
+        const cd = COL_DEFS.find(x => x.key === key) || { label: key, isNumeric: false };
+        // Compute distinct value counts from all placements passing global filters (excluding this column's own filter)
+        const countMap = new Map();
+        allPlacements.forEach(p => {
+          if (filters.status !== 'ALL' && p.status !== filters.status) return;
+          if (filters.channel !== 'ALL' && p.channel !== filters.channel) return;
+          const v = getColFilterVal(p, key);
+          countMap.set(v, (countMap.get(v) || 0) + 1);
+        });
+        const values = Array.from(countMap.entries())
+          .map(([value, count]) => ({ value, label: value, count }))
+          .sort((a, b) => a.label.localeCompare(b.label));
+
+        global.MediaIcons.openColumnFilterPopover({
+          anchorEl: btn,
+          title: cd.label,
+          isNumeric: cd.isNumeric,
+          sortDir: filters.sortBy === key ? filters.sortDir : '',
+          values,
+          selectedValues: filters.colFilters[key] || null,
+          onSort: (dir) => {
+            filters.sortBy = dir ? key : '';
+            filters.sortDir = dir;
+            app.render();
+          },
+          onFilterChange: (nextArr) => {
+            if (nextArr === null) delete filters.colFilters[key];
+            else filters.colFilters[key] = nextArr;
+            app.render();
+          }
+        });
+      });
     });
 
     container.querySelector('#pl-select-all')?.addEventListener('change', (e) => {
@@ -17011,8 +17940,9 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     render() {
-      if (global.MediaIcons && global.MediaIcons.closeSelectPopover) {
-        global.MediaIcons.closeSelectPopover();
+      if (global.MediaIcons) {
+        if (global.MediaIcons.closeSelectPopover) global.MediaIcons.closeSelectPopover();
+        if (global.MediaIcons.closeColumnFilterPopover) global.MediaIcons.closeColumnFilterPopover();
       }
       this.syncSidebarShellClasses();
       this.renderWorkspaceRail();
