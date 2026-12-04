@@ -1,10 +1,13 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    {
-      "source": "/(today|dashboard|campaigns|flowchart|placements|tasks|team)(/.*)?",
-      "destination": "/index.html"
-    }
+    { "source": "/today", "destination": "/index.html" },
+    { "source": "/dashboard", "destination": "/index.html" },
+    { "source": "/campaigns", "destination": "/index.html" },
+    { "source": "/flowchart", "destination": "/index.html" },
+    { "source": "/placements", "destination": "/index.html" },
+    { "source": "/tasks", "destination": "/index.html" },
+    { "source": "/team", "destination": "/index.html" }
   ],
   "headers": [
     {
