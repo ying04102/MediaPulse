@@ -2096,6 +2096,62 @@ html, body {
   gap: 8px;
   align-items: center;
 }
+/* =========================================================================
+   WORKSPACE ICON UPLOAD MODAL PREVIEW
+   ========================================================================= */
+.ws-icon-modal-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 18px 16px;
+  background: #F8FAFC;
+  border: 1px solid #EDF0F6;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.ws-icon-prev-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ws-icon-prev-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 6px 18px rgba(15, 19, 38, 0.07);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ws-icon-prev-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ws-icon-prev-rail-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: #0F1326;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(15, 19, 38, 0.16);
+}
+.ws-icon-upload-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 900px) {
   .invite-form-row { grid-template-columns: 1fr; }
 }
@@ -2833,6 +2889,7 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   width: 38px;
   height: 38px;
   border-radius: 50%;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2842,6 +2899,12 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   letter-spacing: -0.02em;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
   transition: transform 0.16s ease, border-radius 0.16s ease, box-shadow 0.16s ease;
+}
+.ws-rail-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 .ws-rail-item:hover .ws-rail-pill {
   transform: scale(1.07);
@@ -2943,16 +3006,53 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   flex-shrink: 0;
 }
 .sb-ws-emblem {
+  position: relative;
   width: 58px;
   height: 58px;
+  padding: 0;
   border-radius: 50%;
   background: #F4F6FA;
   border: 1px solid #ECEEF3;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 10px;
   box-shadow: 0 4px 12px rgba(15, 19, 38, 0.04);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.sb-ws-emblem.is-editable {
+  cursor: pointer;
+}
+.sb-ws-emblem.is-editable:hover,
+.sb-ws-emblem.is-editable:focus-visible {
+  border-color: #FDA4AF;
+  box-shadow: 0 6px 16px rgba(244, 63, 94, 0.16);
+  transform: translateY(-1px);
+  outline: none;
+}
+.sb-ws-icon-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+.sb-ws-icon-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 19, 38, 0.48);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  pointer-events: none;
+}
+.sb-ws-emblem.is-editable:hover .sb-ws-icon-overlay,
+.sb-ws-emblem.is-editable:focus-visible .sb-ws-icon-overlay {
+  opacity: 1;
 }
 .sb-ws-title {
   font-size: 15px;
@@ -3742,6 +3842,62 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   .tb-collab-wrap { display: none; }
   .sidebar { width: 220px; }
 }
+/* =========================================================================
+   WORKSPACE ICON UPLOAD MODAL PREVIEW
+   ========================================================================= */
+.ws-icon-modal-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 18px 16px;
+  background: #F8FAFC;
+  border: 1px solid #EDF0F6;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.ws-icon-prev-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ws-icon-prev-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 6px 18px rgba(15, 19, 38, 0.07);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ws-icon-prev-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ws-icon-prev-rail-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: #0F1326;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(15, 19, 38, 0.16);
+}
+.ws-icon-upload-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 900px) {
   .kanban-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -4987,6 +5143,62 @@ tbody .camp-client-group-row:first-child td {
   background: #FFF1F2;
 }
 
+/* =========================================================================
+   WORKSPACE ICON UPLOAD MODAL PREVIEW
+   ========================================================================= */
+.ws-icon-modal-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 18px 16px;
+  background: #F8FAFC;
+  border: 1px solid #EDF0F6;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+.ws-icon-prev-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.ws-icon-prev-circle {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 6px 18px rgba(15, 19, 38, 0.07);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ws-icon-prev-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ws-icon-prev-rail-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: #0F1326;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(15, 19, 38, 0.16);
+}
+.ws-icon-upload-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -5075,7 +5287,8 @@ tbody .camp-client-group-row:first-child td {
     panelLeftOpen: '<rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/><polyline points="14 9 17 12 14 15"/>',
     arrowUp: '<line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/>',
     arrowDown: '<line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/>',
-    sortNeutral: '<polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/>'
+    sortNeutral: '<polyline points="7 15 12 20 17 15"/><polyline points="7 9 12 4 17 9"/>',
+    camera: '<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>'
   };
 
   function icon(name, size, extraClass) {
@@ -7114,6 +7327,17 @@ window.MEDIAPULSE_CONFIG = {
       if (!clean) throw new Error('Workspace name cannot be empty.');
       ws.name = clean;
       this.logActivity('workspace_renamed', 'workspace', wsId, `Renamed workspace to "${clean}"`);
+      this.save({ type: 'workspace_update', workspace: ws });
+      return ws;
+    }
+
+    updateWorkspaceIcon(workspaceId, iconUrl) {
+      const wsId = workspaceId || this.getActiveWorkspaceId();
+      if (!this.isWorkspaceSuperAdmin(wsId)) throw new Error('Only Workspace Super Admins can change the workspace icon.');
+      const ws = this.state.workspaces.find(w => w.id === wsId);
+      if (!ws) return null;
+      ws.iconUrl = String(iconUrl || '').trim();
+      this.logActivity('workspace_icon_updated', 'workspace', wsId, ws.iconUrl ? `Updated workspace icon for "${ws.name}"` : `Reset workspace icon for "${ws.name}"`);
       this.save({ type: 'workspace_update', workspace: ws });
       return ws;
     }
@@ -9188,7 +9412,7 @@ window.MEDIAPULSE_CONFIG = {
       const prevTeamId = global.MediaStore.store.state?.activeTeamId;
       global.MediaStore.store.hydrateFromCloud({
         users: (profRes.data || []).map(p => ({ id: p.id, email: p.email, name: p.full_name || p.email })),
-        workspaces: (wsRes.data || []).map(w => ({ id: w.id, name: w.name, createdBy: w.created_by, createdAt: w.created_at })),
+        workspaces: (wsRes.data || []).map(w => ({ id: w.id, name: w.name, iconUrl: w.icon_url || '', createdBy: w.created_by, createdAt: w.created_at })),
         workspaceMemberships: (wsmRes.data || []).map(wm => ({ id: wm.id, workspaceId: wm.workspace_id, userId: wm.user_id, role: wm.role })),
         teams: (teamsRes.data || []).map(t => ({ id: t.id, workspaceId: t.workspace_id, name: t.name, seatLimit: t.seat_limit, createdAt: t.created_at })),
         memberships: (memRes.data || []).map(m => ({ id: m.id, teamId: m.team_id, userId: m.user_id, role: m.role })),
@@ -9259,7 +9483,7 @@ window.MEDIAPULSE_CONFIG = {
           break;
         }
         case 'workspace_update':
-          await db.from('workspaces').update({ name: op.workspace.name }).eq('id', op.workspace.id);
+          await db.from('workspaces').update({ name: op.workspace.name, icon_url: op.workspace.iconUrl || null }).eq('id', op.workspace.id);
           break;
         case 'workspace_membership_upsert':
           await db.from('workspace_memberships').upsert(
@@ -18583,6 +18807,149 @@ window.MEDIAPULSE_CONFIG = {
     openTaskModal(id, defaults) { global.MediaModals.openTaskModal(this, id, defaults); }
     openCampaignModal(id, presetClient) { global.MediaModals.openCampaignModal(this, id, presetClient); }
 
+    openWorkspaceIconModal() {
+      const { store } = global.MediaStore;
+      const activeWs = store.getActiveWorkspace();
+      if (!activeWs) return;
+      if (!store.isWorkspaceSuperAdmin(activeWs.id)) {
+        this.toast('Only Workspace Super Admins can change the workspace icon');
+        return;
+      }
+
+      const root = document.getElementById('modal-root');
+      if (!root) return;
+      const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+      let draftIconUrl = activeWs.iconUrl || '';
+      const closeIconModal = () => {
+        if (global.MediaModals && global.MediaModals.closeModal) global.MediaModals.closeModal();
+        else root.innerHTML = '';
+      };
+
+      const resizeImageToDataUrl = (file, size = 160) => new Promise((resolve, reject) => {
+        if (!file) return reject(new Error('No file selected.'));
+        if (!file.type.startsWith('image/')) return reject(new Error('Please select a PNG, JPG, WebP, GIF, or SVG image.'));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read the selected image.'));
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          if (file.type === 'image/svg+xml' && dataUrl.length < 32000) {
+            return resolve(dataUrl);
+          }
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid or unsupported image format.'));
+          img.onload = () => {
+            const w = img.naturalWidth || img.width;
+            const h = img.naturalHeight || img.height;
+            if (!w || !h) return reject(new Error('Image has zero dimensions.'));
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            // Center-crop to square
+            const side = Math.min(w, h);
+            const sx = Math.round((w - side) / 2);
+            const sy = Math.round((h - side) / 2);
+            ctx.clearRect(0, 0, size, size);
+            ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+            let out = '';
+            try { out = canvas.toDataURL('image/webp', 0.88); } catch (_e) {}
+            if (!out || !out.startsWith('data:image/webp')) {
+              out = canvas.toDataURL('image/png');
+            }
+            resolve(out);
+          };
+          img.src = dataUrl;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      const renderIconModal = () => {
+        const hasCustom = Boolean(draftIconUrl);
+        root.innerHTML = `
+          <div class="modal-backdrop" id="ws-icon-backdrop">
+            <div class="modal modal-sm" onclick="event.stopPropagation()">
+              <div class="modal-head">
+                <div>
+                  <h2 class="modal-title">Workspace Icon</h2>
+                  <p class="modal-sub">Customize the emblem for ${esc(activeWs.name)}</p>
+                </div>
+                <button type="button" class="modal-close" id="ws-icon-close">✕</button>
+              </div>
+              <div class="modal-body">
+                <div class="ws-icon-modal-preview">
+                  <div class="ws-icon-prev-col">
+                    <div class="ws-icon-prev-circle ${hasCustom ? 'has-custom-icon' : ''}" id="ws-icon-prev-circle">
+                      ${hasCustom ? `<img src="${esc(draftIconUrl)}" alt="${esc(activeWs.name)}" />` : brandCubeSVG(34)}
+                    </div>
+                    <span class="tiny-muted">Sidebar Emblem</span>
+                  </div>
+                  <div class="ws-icon-prev-col">
+                    <div class="ws-icon-prev-rail-wrap">
+                      <div class="ws-rail-pill ${hasCustom ? 'has-custom-icon' : ''}" style="${hasCustom ? 'background:#FFFFFF' : 'background:#FFFFFF;color:#F43F5E'};border-radius:13px">
+                        ${hasCustom ? `<img class="ws-rail-img" src="${esc(draftIconUrl)}" alt="${esc(activeWs.name)}" />` : brandCubeSVG(21)}
+                      </div>
+                    </div>
+                    <span class="tiny-muted">Left Rail Badge</span>
+                  </div>
+                </div>
+
+                <input type="file" id="ws-icon-file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden />
+                <div class="ws-icon-upload-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="ws-icon-upload-btn">
+                    ${ico('upload', 14)} <span>Upload Image</span>
+                  </button>
+                  ${hasCustom ? `
+                    <button type="button" class="btn btn-xs btn-danger-ghost" id="ws-icon-reset-btn">
+                      Reset to Default
+                    </button>
+                  ` : ''}
+                </div>
+                <p class="tiny-muted" style="text-align:center;margin:10px 0 0">
+                  PNG, JPG, WebP, GIF or SVG · Automatically cropped &amp; resized to 160×160
+                </p>
+              </div>
+              <div class="modal-foot">
+                <button type="button" class="btn btn-secondary" id="ws-icon-cancel">Cancel</button>
+                <button type="button" class="btn btn-primary" id="ws-icon-save">Save Icon</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        root.querySelector('#ws-icon-backdrop')?.addEventListener('click', closeIconModal);
+        root.querySelector('#ws-icon-close')?.addEventListener('click', closeIconModal);
+        root.querySelector('#ws-icon-cancel')?.addEventListener('click', closeIconModal);
+        root.querySelector('#ws-icon-upload-btn')?.addEventListener('click', () => {
+          root.querySelector('#ws-icon-file')?.click();
+        });
+        root.querySelector('#ws-icon-file')?.addEventListener('change', async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          try {
+            draftIconUrl = await resizeImageToDataUrl(f, 160);
+            renderIconModal();
+          } catch (err) {
+            alert(err.message);
+          }
+        });
+        root.querySelector('#ws-icon-reset-btn')?.addEventListener('click', () => {
+          draftIconUrl = '';
+          renderIconModal();
+        });
+        root.querySelector('#ws-icon-save')?.addEventListener('click', () => {
+          try {
+            store.updateWorkspaceIcon(activeWs.id, draftIconUrl);
+            this.toast(draftIconUrl ? 'Workspace icon updated' : 'Workspace icon reset to default');
+            closeIconModal();
+          } catch (err) {
+            alert(err.message);
+          }
+        });
+      };
+
+      renderIconModal();
+    }
+
     toast(message) {
       let wrap = document.getElementById('toast-wrap');
       if (!wrap) {
@@ -18658,8 +19025,8 @@ window.MEDIAPULSE_CONFIG = {
                       class="ws-rail-item ${isActive ? 'active' : ''}"
                       data-rail-ws="${esc(w.id)}"
                       title="${esc(w.name)}${isActive ? ' (Active Workspace)' : ' — Click to switch'}">
-                <span class="ws-rail-pill" style="${isActive ? 'background:#FFFFFF;color:#F43F5E' : `background:${bg};color:#FFFFFF`}">
-                  ${isActive ? brandCubeSVG(21) : esc(monogram)}
+                <span class="ws-rail-pill ${w.iconUrl ? 'has-custom-icon' : ''}" style="${w.iconUrl ? 'background:#FFFFFF' : (isActive ? 'background:#FFFFFF;color:#F43F5E' : `background:${bg};color:#FFFFFF`)}">
+                  ${w.iconUrl ? `<img class="ws-rail-img" src="${esc(w.iconUrl)}" alt="${esc(w.name)}" />` : (isActive ? brandCubeSVG(21) : esc(monogram))}
                 </span>
               </button>
             `;
@@ -18707,10 +19074,21 @@ window.MEDIAPULSE_CONFIG = {
       const sidebarEl = document.getElementById('sidebar');
       if (!sidebarEl) return;
 
+      const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+
       sidebarEl.innerHTML = `
         <!-- Dribbble-style Clean Centered Workspace Emblem Header -->
         <div class="sb-ws-hero">
-          <div class="sb-ws-emblem">${brandCubeSVG(28)}</div>
+          <button type="button"
+                  class="sb-ws-emblem ${isSuper ? 'is-editable' : ''} ${activeWs?.iconUrl ? 'has-custom-icon' : ''}"
+                  id="sb-ws-icon-btn"
+                  title="${isSuper ? 'Click to upload or change workspace icon' : esc(activeWs?.name || 'Workspace')}"
+                  ${isSuper ? '' : 'disabled'}>
+            ${activeWs?.iconUrl
+              ? `<img class="sb-ws-icon-img" src="${esc(activeWs.iconUrl)}" alt="${esc(activeWs?.name || 'Workspace')}" />`
+              : brandCubeSVG(28)}
+            ${isSuper ? `<span class="sb-ws-icon-overlay" aria-hidden="true">${ico('camera', 16)}</span>` : ''}
+          </button>
           <div class="sb-ws-title" title="${esc(activeWs?.name || 'MediaPulse')}">${esc(activeWs?.name || 'MediaPulse')}</div>
           <div class="sb-ws-sub">${isCloud ? esc(curUser?.email || 'Cloud Workspace') : 'Interactive Demo Mode'}</div>
           <div class="sb-ws-handle">${esc(roleHandle)}</div>
@@ -18788,6 +19166,9 @@ window.MEDIAPULSE_CONFIG = {
         </div>
       `;
 
+      sidebarEl.querySelector('#sb-ws-icon-btn')?.addEventListener('click', () => {
+        if (isSuper) this.openWorkspaceIconModal();
+      });
       sidebarEl.querySelector('#sb-team-switcher')?.addEventListener('change', (e) => {
         store.setActiveTeam(e.target.value);
         this.state.activeCampaignId = 'ALL';
