@@ -5693,6 +5693,173 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   font-size: 12px;
 }
 
+/* =========================================================================
+   CLIENT BRANDING (LOGO UPLOAD, BRAND COLOR PICKER, EDIT BUTTONS)
+   ========================================================================= */
+.has-client-logo {
+  background: #FFFFFF !important;
+  border: 1px solid #E2E8F0;
+  padding: 2px;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.has-client-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border-radius: inherit;
+}
+.fc-camp-tab-client {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.fc-camp-tab-logo {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  object-fit: contain;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+.camp-client-row-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+.camp-client-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 9px;
+  border-radius: 7px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+.camp-client-edit-btn:hover {
+  border-color: #6366F1;
+  color: #4F46E5;
+  background: #EEF2FF;
+}
+.tb-sp-edit-cl {
+  border: none;
+  background: transparent;
+  color: #94A3B8;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: all 0.12s ease;
+}
+.tb-sp-client-row:hover .tb-sp-edit-cl,
+.tb-sp-edit-cl:focus-visible {
+  opacity: 1;
+}
+.tb-sp-edit-cl:hover {
+  background: #EEF2FF;
+  color: #4F46E5;
+}
+.cl-edit-preview {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  margin-bottom: 14px;
+}
+.cl-edit-prev-av {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  flex-shrink: 0;
+}
+.cl-edit-prev-meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cl-edit-prev-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cl-edit-prev-bar {
+  height: 18px;
+  border-radius: 6px;
+  color: #FFFFFF;
+  font-size: 10.5px;
+  font-weight: 650;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 9px;
+  width: fit-content;
+}
+.cl-color-grid {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.cl-color-swatch {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+.cl-color-swatch:hover {
+  transform: scale(1.08);
+}
+.cl-color-swatch.active {
+  border-color: #0F172A;
+  box-shadow: 0 0 0 2px #FFFFFF inset, 0 2px 6px rgba(15, 23, 42, 0.22);
+}
+.cl-color-custom-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 8px 0 4px;
+  border-radius: 8px;
+  border: 1px solid #CBD5E1;
+  background: #FFFFFF;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+}
+.cl-color-custom-wrap input[type="color"] {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -7400,6 +7567,9 @@ window.MEDIAPULSE_CONFIG = {
     };
 
     const primaryWsId = state.workspaces[0].id;
+    state.workspaces.forEach(w => {
+      if (!w.clientProfiles || typeof w.clientProfiles !== 'object') w.clientProfiles = {};
+    });
     const primaryTeamId = state.teams[0].id;
     let migrated = !Array.isArray(rawState.teams) || rawState.teams.length === 0 || !Array.isArray(rawState.workspaces) || rawState.workspaces.length === 0;
 
@@ -7567,7 +7737,7 @@ window.MEDIAPULSE_CONFIG = {
 
       this.state = {
         users,
-        workspaces,
+        workspaces: workspaces.map(w => ({ ...w, clientProfiles: (w.clientProfiles && typeof w.clientProfiles === 'object') ? w.clientProfiles : {} })),
         workspaceMemberships,
         teams,
         memberships,
@@ -7834,6 +8004,65 @@ window.MEDIAPULSE_CONFIG = {
       this.logActivity('workspace_icon_updated', 'workspace', wsId, ws.iconUrl ? `Updated workspace icon for "${ws.name}"` : `Reset workspace icon for "${ws.name}"`);
       this.save({ type: 'workspace_update', workspace: ws });
       return ws;
+    }
+
+    getClientProfile(clientName) {
+      const ws = this.getActiveWorkspace();
+      const profiles = ws && ws.clientProfiles && typeof ws.clientProfiles === 'object' ? ws.clientProfiles : {};
+      const key = String(clientName || '').trim().toLowerCase();
+      const raw = key ? profiles[key] : null;
+      return {
+        color: raw && typeof raw.color === 'string' ? raw.color : '',
+        logoUrl: raw && typeof raw.logoUrl === 'string' ? raw.logoUrl : ''
+      };
+    }
+
+    updateClientBranding(oldClientName, { newName, color, logoUrl } = {}) {
+      const oldClean = String(oldClientName || '').trim();
+      const newClean = String(newName !== undefined ? newName : oldClean).trim();
+      if (!newClean) throw new Error('Client name cannot be empty.');
+
+      const ws = this.getActiveWorkspace();
+      const tid = this.getActiveTeamId();
+      const curUser = this.getCurrentUser();
+      const nowIso = new Date().toISOString();
+      const oldKey = oldClean.toLowerCase();
+      const newKey = newClean.toLowerCase();
+      const cleanColor = String(color || '').trim();
+      const cleanLogoUrl = String(logoUrl || '').trim();
+
+      const updatedRecords = [];
+      if (oldKey && oldKey !== newKey) {
+        this.state.campaigns.forEach(c => {
+          if (c.teamId === tid && String(c.client || 'Unassigned Client').trim().toLowerCase() === oldKey) {
+            c.client = newClean;
+            c.updatedByName = curUser.name;
+            c.updatedAt = nowIso;
+            updatedRecords.push(c);
+          }
+        });
+        if (updatedRecords.length) {
+          this.save({ type: 'campaigns_bulk_upsert', records: updatedRecords });
+        }
+      }
+
+      if (ws) {
+        const nextProfiles = { ...(ws.clientProfiles || {}) };
+        if (oldKey && oldKey !== newKey) delete nextProfiles[oldKey];
+        if (cleanColor || cleanLogoUrl) {
+          nextProfiles[newKey] = { color: cleanColor, logoUrl: cleanLogoUrl };
+        } else {
+          delete nextProfiles[newKey];
+        }
+        ws.clientProfiles = nextProfiles;
+        const summary = oldKey !== newKey
+          ? `Renamed client "${oldClean}" to "${newClean}" and updated branding (${updatedRecords.length} campaign${updatedRecords.length === 1 ? '' : 's'})`
+          : `Updated branding for client "${newClean}"`;
+        this.logActivity('client_updated', 'workspace', ws.id, summary);
+        this.save({ type: 'workspace_update', workspace: ws });
+      }
+
+      return { oldName: oldClean, newName: newClean, updatedCount: updatedRecords.length };
     }
 
     setWorkspaceAdminRole(workspaceId, userId, newRole) {
@@ -9911,7 +10140,7 @@ window.MEDIAPULSE_CONFIG = {
       const prevTeamId = global.MediaStore.store.state?.activeTeamId;
       global.MediaStore.store.hydrateFromCloud({
         users: (profRes.data || []).map(p => ({ id: p.id, email: p.email, name: p.full_name || p.email })),
-        workspaces: (wsRes.data || []).map(w => ({ id: w.id, name: w.name, iconUrl: w.icon_url || '', createdBy: w.created_by, createdAt: w.created_at })),
+        workspaces: (wsRes.data || []).map(w => ({ id: w.id, name: w.name, iconUrl: w.icon_url || '', clientProfiles: (w.client_profiles && typeof w.client_profiles === 'object') ? w.client_profiles : {}, createdBy: w.created_by, createdAt: w.created_at })),
         workspaceMemberships: (wsmRes.data || []).map(wm => ({ id: wm.id, workspaceId: wm.workspace_id, userId: wm.user_id, role: wm.role })),
         teams: (teamsRes.data || []).map(t => ({ id: t.id, workspaceId: t.workspace_id, name: t.name, seatLimit: t.seat_limit, createdAt: t.created_at })),
         memberships: (memRes.data || []).map(m => ({ id: m.id, teamId: m.team_id, userId: m.user_id, role: m.role })),
@@ -9982,7 +10211,7 @@ window.MEDIAPULSE_CONFIG = {
           break;
         }
         case 'workspace_update':
-          await db.from('workspaces').update({ name: op.workspace.name, icon_url: op.workspace.iconUrl || null }).eq('id', op.workspace.id);
+          await db.from('workspaces').update({ name: op.workspace.name, icon_url: op.workspace.iconUrl || null, client_profiles: op.workspace.clientProfiles || {} }).eq('id', op.workspace.id);
           break;
         case 'workspace_membership_upsert':
           await db.from('workspace_memberships').upsert(
@@ -9993,6 +10222,9 @@ window.MEDIAPULSE_CONFIG = {
           break;
         case 'campaign_upsert':
           await db.from('campaigns').upsert(this.mapCampaignToDb(op.record));
+          break;
+        case 'campaigns_bulk_upsert':
+          if (op.records?.length) await db.from('campaigns').upsert(op.records.map(r => this.mapCampaignToDb(r)));
           break;
         case 'campaign_delete':
           await db.from('campaigns').delete().eq('id', op.id);
@@ -14138,7 +14370,7 @@ window.MEDIAPULSE_CONFIG = {
       const cur = c.currency || 'HKD';
       const isArchived = (c.status || 'Active') === 'Archived';
       const clName = (c.client || 'Unassigned Client').trim();
-      const avColor = uiColors.colorForString(clName);
+      const avColor = uiColors.getClientColor ? uiColors.getClientColor(clName) : uiColors.colorForString(clName);
       const metaParts = [];
       if (!isChild) metaParts.push(`<strong>${esc(clName)}</strong>`);
       if (c.brand) metaParts.push(esc(c.brand));
@@ -14359,8 +14591,11 @@ window.MEDIAPULSE_CONFIG = {
               <tbody>
                 ${opts.groupByClient ? clientGroups.map(grp => {
                   const isCollapsed = opts.collapsedClients.has(grp.client);
-                  const avColor = uiColors.colorForString(grp.client);
+                  const avColor = uiColors.getClientColor ? uiColors.getClientColor(grp.client) : uiColors.colorForString(grp.client);
                   const avInit = uiColors.initialsFor(grp.client);
+                  const avHtml = uiColors.renderClientAvatar
+                    ? uiColors.renderClientAvatar(grp.client, 'camp-client-avatar')
+                    : `<span class="camp-client-avatar" style="background:${avColor}">${esc(avInit)}</span>`;
                   const statusBadges = Object.entries(grp.stMap).map(([stId, cnt]) => {
                     const sm = getCampaignStatusMeta(stId);
                     return `<span class="camp-client-st-pill" style="color:${sm.color};background:${sm.bg}"><span class="status-dot" style="background:${sm.color}"></span>${cnt} ${esc(sm.label)}</span>`;
@@ -14376,7 +14611,7 @@ window.MEDIAPULSE_CONFIG = {
                           <span class="camp-client-chevron" aria-label="${isCollapsed ? 'Expand client section' : 'Collapse client section'}">
                             ${ico(isCollapsed ? 'chevronRight' : 'chevronDown', 13)}
                           </span>
-                          <span class="camp-client-avatar" style="background:${avColor}">${esc(avInit)}</span>
+                          ${avHtml}
                           <span class="camp-client-name" title="${esc(grp.client)}">${esc(grp.client)}</span>
                           <span class="camp-client-count">${grp.campaigns.length} campaign${grp.campaigns.length === 1 ? '' : 's'}</span>
                         </div>
@@ -14418,9 +14653,14 @@ window.MEDIAPULSE_CONFIG = {
                         </span>
                       </td>
                       <td colspan="2" style="text-align:right">
-                        <button type="button" class="camp-client-add-btn" data-new-camp-for-client="${esc(grp.client)}" title="Create a new campaign for ${esc(grp.client)}">
-                          ${ico('plus', 12)} <span>Campaign</span>
-                        </button>
+                        <div class="camp-client-row-btns">
+                          <button type="button" class="camp-client-edit-btn" data-edit-client="${esc(grp.client)}" title="Edit client name, logo &amp; brand color">
+                            ${ico('edit', 12)} <span>Edit</span>
+                          </button>
+                          <button type="button" class="camp-client-add-btn" data-new-camp-for-client="${esc(grp.client)}" title="Create a new campaign for ${esc(grp.client)}">
+                            ${ico('plus', 12)} <span>Campaign</span>
+                          </button>
+                        </div>
                       </td>
                     </tr>
                     ${isCollapsed ? '' : grp.campaigns.map(c => renderCampaignRow(c, true)).join('')}
@@ -14481,6 +14721,13 @@ window.MEDIAPULSE_CONFIG = {
       btn.addEventListener('click', (e) => {
         e.stopPropagation();
         app.openCampaignModal(null, btn.dataset.newCampForClient);
+      });
+    });
+
+    container.querySelectorAll('[data-edit-client]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        app.openClientSettingsModal(btn.dataset.editClient);
       });
     });
 
@@ -14959,7 +15206,9 @@ window.MEDIAPULSE_CONFIG = {
             ${scopeCampaigns.map(c => {
               const isTabActive = activeTabId === c.id;
               const plCnt = store.getPlacements(c.id).length;
-              const clColor = uiColors.colorForString(c.client || 'CL');
+              const clName = c.client || 'CL';
+              const clColor = uiColors.getClientColor ? uiColors.getClientColor(clName) : uiColors.colorForString(clName);
+              const clLogo = uiColors.getClientLogo ? uiColors.getClientLogo(clName) : '';
               return `
                 <div class="fc-camp-tab ${isTabActive ? 'active' : ''}"
                      style="--tab-accent:${clColor};--tab-accent-soft:${clColor}1F"
@@ -14967,7 +15216,7 @@ window.MEDIAPULSE_CONFIG = {
                      aria-selected="${isTabActive ? 'true' : 'false'}"
                      data-fc-tab="${esc(c.id)}"
                      title="${esc((c.client || '') + ' — ' + c.name)}${c.msNumber ? ' (' + esc(c.msNumber) + ')' : ''}">
-                  <span class="fc-camp-tab-client">${esc(c.client || 'Client')}</span>
+                  <span class="fc-camp-tab-client">${clLogo ? `<img class="fc-camp-tab-logo" src="${esc(clLogo)}" alt="" />` : ''}${esc(c.client || 'Client')}</span>
                   <span class="fc-camp-tab-name">${esc(c.name)}</span>
                   <span class="fc-camp-tab-cnt">${plCnt}</span>
                   <button type="button" class="fc-camp-tab-close" data-fc-close-tab="${esc(c.id)}" title="Close this campaign tab">✕</button>
@@ -19576,6 +19825,67 @@ window.MEDIAPULSE_CONFIG = {
     return String(name || 'MP').slice(0, 2).toUpperCase();
   }
 
+  function getClientColor(clientName) {
+    const s = global.MediaStore && global.MediaStore.store;
+    const prof = s && s.getClientProfile ? s.getClientProfile(clientName) : null;
+    return (prof && prof.color) ? prof.color : colorForString(clientName || 'CL');
+  }
+
+  function getClientLogo(clientName) {
+    const s = global.MediaStore && global.MediaStore.store;
+    const prof = s && s.getClientProfile ? s.getClientProfile(clientName) : null;
+    return (prof && prof.logoUrl) ? prof.logoUrl : '';
+  }
+
+  function renderClientAvatar(clientName, cls) {
+    const nameStr = String(clientName || 'Unassigned Client').trim();
+    const logo = getClientLogo(nameStr);
+    const color = getClientColor(nameStr);
+    if (logo) {
+      return `<span class="${cls} has-client-logo" title="${esc(nameStr)}"><img src="${esc(logo)}" alt="${esc(nameStr)}" /></span>`;
+    }
+    return `<span class="${cls}" style="background:${color}">${esc(initialsFor(nameStr))}</span>`;
+  }
+
+  function resizeSquareImageToDataUrl(file, size = 160) {
+    return new Promise((resolve, reject) => {
+      if (!file) return reject(new Error('No file selected.'));
+      if (!file.type.startsWith('image/')) return reject(new Error('Please select a PNG, JPG, WebP, GIF, or SVG image.'));
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Could not read the selected image.'));
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        if (file.type === 'image/svg+xml' && dataUrl.length < 32000) {
+          return resolve(dataUrl);
+        }
+        const img = new Image();
+        img.onerror = () => reject(new Error('Invalid or unsupported image format.'));
+        img.onload = () => {
+          const w = img.naturalWidth || img.width;
+          const h = img.naturalHeight || img.height;
+          if (!w || !h) return reject(new Error('Image has zero dimensions.'));
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const side = Math.min(w, h);
+          const sx = Math.round((w - side) / 2);
+          const sy = Math.round((h - side) / 2);
+          ctx.clearRect(0, 0, size, size);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+          let out = '';
+          try { out = canvas.toDataURL('image/webp', 0.88); } catch (_e) {}
+          if (!out || !out.startsWith('data:image/webp')) {
+            out = canvas.toDataURL('image/png');
+          }
+          resolve(out);
+        };
+        img.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function brandCubeSVG(size) {
     const s = size || 22;
     return `
@@ -19852,44 +20162,6 @@ window.MEDIAPULSE_CONFIG = {
         else root.innerHTML = '';
       };
 
-      const resizeImageToDataUrl = (file, size = 160) => new Promise((resolve, reject) => {
-        if (!file) return reject(new Error('No file selected.'));
-        if (!file.type.startsWith('image/')) return reject(new Error('Please select a PNG, JPG, WebP, GIF, or SVG image.'));
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('Could not read the selected image.'));
-        reader.onload = () => {
-          const dataUrl = String(reader.result || '');
-          if (file.type === 'image/svg+xml' && dataUrl.length < 32000) {
-            return resolve(dataUrl);
-          }
-          const img = new Image();
-          img.onerror = () => reject(new Error('Invalid or unsupported image format.'));
-          img.onload = () => {
-            const w = img.naturalWidth || img.width;
-            const h = img.naturalHeight || img.height;
-            if (!w || !h) return reject(new Error('Image has zero dimensions.'));
-            const canvas = document.createElement('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-            // Center-crop to square
-            const side = Math.min(w, h);
-            const sx = Math.round((w - side) / 2);
-            const sy = Math.round((h - side) / 2);
-            ctx.clearRect(0, 0, size, size);
-            ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
-            let out = '';
-            try { out = canvas.toDataURL('image/webp', 0.88); } catch (_e) {}
-            if (!out || !out.startsWith('data:image/webp')) {
-              out = canvas.toDataURL('image/png');
-            }
-            resolve(out);
-          };
-          img.src = dataUrl;
-        };
-        reader.readAsDataURL(file);
-      });
-
       const renderIconModal = () => {
         const hasCustom = Boolean(draftIconUrl);
         root.innerHTML = `
@@ -19953,7 +20225,7 @@ window.MEDIAPULSE_CONFIG = {
           const f = e.target.files?.[0];
           if (!f) return;
           try {
-            draftIconUrl = await resizeImageToDataUrl(f, 160);
+            draftIconUrl = await resizeSquareImageToDataUrl(f, 160);
             renderIconModal();
           } catch (err) {
             alert(err.message);
@@ -19975,6 +20247,198 @@ window.MEDIAPULSE_CONFIG = {
       };
 
       renderIconModal();
+    }
+
+    openClientSettingsModal(clientName) {
+      const { store } = global.MediaStore;
+      const cleanOrig = String(clientName || '').trim();
+      if (!cleanOrig) return;
+
+      const root = document.getElementById('modal-root');
+      if (!root) return;
+      const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+      const closeModal = () => {
+        if (global.MediaModals && global.MediaModals.closeModal) global.MediaModals.closeModal();
+        else root.innerHTML = '';
+      };
+
+      const prof = store.getClientProfile(cleanOrig);
+      const autoColor = colorForString(cleanOrig);
+      const CURATED_COLORS = [
+        '#F43F5E', '#E11D48', '#EC4899', '#8B5CF6',
+        '#6366F1', '#3B82F6', '#0EA5E9', '#14B8A6',
+        '#10B981', '#F59E0B', '#F97316', '#334155'
+      ];
+
+      let draftName = cleanOrig;
+      let draftColor = prof.color || '';
+      let draftLogo = prof.logoUrl || '';
+
+      const origKey = cleanOrig.toLowerCase();
+      const matchingCampaignCount = store.getCampaigns().filter(
+        c => String(c.client || 'Unassigned Client').trim().toLowerCase() === origKey
+      ).length;
+
+      const renderClientModal = () => {
+        const effectiveColor = draftColor || autoColor;
+        const previewInit = initialsFor(draftName || cleanOrig);
+        root.innerHTML = `
+          <div class="modal-backdrop" id="cl-edit-backdrop">
+            <div class="modal modal-md" onclick="event.stopPropagation()">
+              <div class="modal-head">
+                <div>
+                  <h2 class="modal-title">Client Settings &amp; Branding</h2>
+                  <p class="modal-sub">Rename client across campaigns and customize its logo &amp; brand color</p>
+                </div>
+                <button type="button" class="modal-close" id="cl-edit-close">✕</button>
+              </div>
+              <div class="modal-body">
+                <div class="cl-edit-preview">
+                  ${draftLogo
+                    ? `<span class="camp-client-avatar has-client-logo cl-edit-prev-av"><img src="${esc(draftLogo)}" alt="${esc(draftName)}" /></span>`
+                    : `<span class="camp-client-avatar cl-edit-prev-av" style="background:${effectiveColor}">${esc(previewInit)}</span>`}
+                  <div class="cl-edit-prev-meta">
+                    <div class="cl-edit-prev-name">${esc(draftName || cleanOrig)}</div>
+                    <div class="cl-edit-prev-bar" style="background:${effectiveColor}">
+                      <span>Sample Flowchart Period</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <label class="field span-2">
+                    <span>Client Name * <span class="tiny-muted" style="font-weight:400">(updates ${matchingCampaignCount} campaign${matchingCampaignCount === 1 ? '' : 's'})</span></span>
+                    <input type="text" id="cl-edit-name" value="${esc(draftName)}" placeholder="Enter client name..." />
+                  </label>
+
+                  <div class="field span-2">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+                      <span>Brand Color</span>
+                      ${draftColor ? `<button type="button" class="btn-link" id="cl-edit-color-reset" style="font-size:11.5px">Reset to Auto</button>` : `<span class="tiny-muted">Auto color (${esc(autoColor)})</span>`}
+                    </div>
+                    <div class="cl-color-grid">
+                      ${CURATED_COLORS.map(hex => `
+                        <button type="button"
+                                class="cl-color-swatch ${effectiveColor.toLowerCase() === hex.toLowerCase() ? 'active' : ''}"
+                                data-cl-swatch="${hex}"
+                                style="background:${hex}"
+                                title="${hex}"
+                                aria-label="Brand color ${hex}"></button>
+                      `).join('')}
+                      <label class="cl-color-custom-wrap" title="Pick custom hex color">
+                        <input type="color" id="cl-edit-color-picker" value="${esc(effectiveColor)}" />
+                        <span>Custom</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="field span-2">
+                    <span>Client Logo</span>
+                    <input type="file" id="cl-edit-logo-file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" hidden />
+                    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:4px">
+                      <button type="button" class="btn btn-secondary btn-sm" id="cl-edit-logo-btn">
+                        ${ico('upload', 14)} <span>${draftLogo ? 'Replace Logo' : 'Upload Logo'}</span>
+                      </button>
+                      ${draftLogo ? `
+                        <button type="button" class="btn btn-xs btn-danger-ghost" id="cl-edit-logo-clear">Remove Logo</button>
+                      ` : ''}
+                      <span class="tiny-muted">PNG, JPG, WebP, GIF or SVG · auto-cropped to 160×160</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="modal-foot">
+                <button type="button" class="btn btn-secondary" id="cl-edit-cancel">Cancel</button>
+                <button type="button" class="btn btn-primary" id="cl-edit-save">Save Changes</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        root.querySelector('#cl-edit-backdrop')?.addEventListener('click', closeModal);
+        root.querySelector('#cl-edit-close')?.addEventListener('click', closeModal);
+        root.querySelector('#cl-edit-cancel')?.addEventListener('click', closeModal);
+
+        const nameInput = root.querySelector('#cl-edit-name');
+        nameInput?.addEventListener('input', (e) => {
+          draftName = e.target.value;
+          const prevNameEl = root.querySelector('.cl-edit-prev-name');
+          if (prevNameEl) prevNameEl.textContent = draftName.trim() || cleanOrig;
+          const prevAv = root.querySelector('.cl-edit-prev-av');
+          if (prevAv && !draftLogo) prevAv.textContent = initialsFor(draftName.trim() || cleanOrig);
+        });
+
+        root.querySelectorAll('[data-cl-swatch]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            draftColor = btn.dataset.clSwatch;
+            renderClientModal();
+          });
+        });
+
+        root.querySelector('#cl-edit-color-picker')?.addEventListener('input', (e) => {
+          draftColor = e.target.value;
+          renderClientModal();
+        });
+
+        root.querySelector('#cl-edit-color-reset')?.addEventListener('click', () => {
+          draftColor = '';
+          renderClientModal();
+        });
+
+        root.querySelector('#cl-edit-logo-btn')?.addEventListener('click', () => {
+          root.querySelector('#cl-edit-logo-file')?.click();
+        });
+
+        root.querySelector('#cl-edit-logo-file')?.addEventListener('change', async (e) => {
+          const f = e.target.files?.[0];
+          if (!f) return;
+          try {
+            draftLogo = await resizeSquareImageToDataUrl(f, 160);
+            renderClientModal();
+          } catch (err) {
+            alert(err.message);
+          }
+        });
+
+        root.querySelector('#cl-edit-logo-clear')?.addEventListener('click', () => {
+          draftLogo = '';
+          renderClientModal();
+        });
+
+        root.querySelector('#cl-edit-save')?.addEventListener('click', () => {
+          try {
+            const res = store.updateClientBranding(cleanOrig, {
+              newName: draftName,
+              color: draftColor,
+              logoUrl: draftLogo
+            });
+            if (res && res.oldName !== res.newName) {
+              const cf = this.state.campaignFilters;
+              if (cf) {
+                if (cf.client === res.oldName) cf.client = res.newName;
+                if (cf.collapsedClients instanceof Set && cf.collapsedClients.has(res.oldName)) {
+                  cf.collapsedClients.delete(res.oldName);
+                  cf.collapsedClients.add(res.newName);
+                }
+              }
+              if (this.state.scopeCollapsedClients instanceof Set && this.state.scopeCollapsedClients.has(origKey)) {
+                this.state.scopeCollapsedClients.delete(origKey);
+                this.state.scopeCollapsedClients.add(res.newName.toLowerCase());
+              }
+            }
+            this.toast(
+              res && res.oldName !== res.newName
+                ? `Updated client to "${res.newName}" (${res.updatedCount} campaign${res.updatedCount === 1 ? '' : 's'})`
+                : `Saved branding for ${res.newName}`
+            );
+            closeModal();
+          } catch (err) {
+            alert(err.message);
+          }
+        });
+      };
+
+      renderClientModal();
     }
 
     toast(message) {
@@ -20490,8 +20954,6 @@ window.MEDIAPULSE_CONFIG = {
               const checkedCount = allIds.filter(id => draftSet.has(id)).length;
               const isAllChecked = allIds.length > 0 && checkedCount === allIds.length;
               const isCollapsed = !q && this.state.scopeCollapsedClients.has(g.key);
-              const avBg = colorForString(g.name);
-              const avIn = initialsFor(g.name);
 
               return `
                 <div class="tb-sp-group">
@@ -20501,10 +20963,13 @@ window.MEDIAPULSE_CONFIG = {
                     </button>
                     <label class="tb-sp-client-label">
                       <input type="checkbox" class="tb-sp-cl-chk" data-sp-cl-ids="${esc(allIds.join(','))}" ${isAllChecked ? 'checked' : ''} />
-                      <span class="tb-sp-cl-av" style="background:${avBg}">${esc(avIn)}</span>
+                      ${renderClientAvatar(g.name, 'tb-sp-cl-av')}
                       <span class="tb-sp-cl-name" title="${esc(g.name)}">${esc(g.name)}</span>
                       <span class="tb-sp-cl-cnt">${checkedCount > 0 ? `${checkedCount}/${g.campaigns.length}` : g.campaigns.length}</span>
                     </label>
+                    <button type="button" class="tb-sp-edit-cl" data-sp-edit-client="${esc(g.name)}" title="Edit client name, logo &amp; brand color">
+                      ${ico('edit', 12)}
+                    </button>
                   </div>
                   ${isCollapsed ? '' : `
                     <div class="tb-sp-camps">
@@ -20571,6 +21036,15 @@ window.MEDIAPULSE_CONFIG = {
             listEl.querySelectorAll('[data-sp-only]').forEach(btn => {
               btn.addEventListener('click', () => {
                 this.setSelectedCampaignIds([btn.dataset.spOnly]);
+              });
+            });
+
+            listEl.querySelectorAll('[data-sp-edit-client]').forEach(btn => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                this.state.openMenu = null;
+                this.renderTopbar();
+                this.openClientSettingsModal(btn.dataset.spEditClient);
               });
             });
           }
@@ -20705,7 +21179,7 @@ window.MEDIAPULSE_CONFIG = {
     }
   }
 
-  global.MediaUIColors = { colorForString, initialsFor, brandCubeSVG };
+  global.MediaUIColors = { colorForString, initialsFor, brandCubeSVG, getClientColor, getClientLogo, renderClientAvatar };
 
   document.addEventListener('DOMContentLoaded', () => {
     global.app = new MediaPulseApp();
