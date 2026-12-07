@@ -6020,6 +6020,251 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   margin-left: auto;
 }
 
+/* =========================================================================
+   TASK TRACKER — CLIENT SCOPE CHIP & 3-LAYER GROUPING
+   ========================================================================= */
+.tk-scope-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+.tk-scope-wrap.is-compact {
+  margin-bottom: 6px;
+}
+.tk-scope-top-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  max-width: 100%;
+}
+.tk-scope-client-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--cl-accent, #4F46E5);
+  background: var(--cl-soft, #EEF2FF);
+  padding: 1px 7px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.tk-scope-client-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.tk-scope-client-logo {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  object-fit: contain;
+  background: #FFFFFF;
+  flex-shrink: 0;
+}
+.tk-scope-camp-sub {
+  font-size: 11px;
+  color: #64748B;
+  max-width: 210px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tk-scope-nonpl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tk-grp-btn-cnt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 5px;
+  border-radius: 99px;
+  background: #4F46E5;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 750;
+}
+.tk-group-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 9px 12px;
+  margin-bottom: 12px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 11px;
+}
+.tk-group-layers {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tk-group-layer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+}
+.tk-group-layer.is-disabled {
+  opacity: 0.48;
+}
+.tk-group-arrow {
+  color: #94A3B8;
+  font-weight: 700;
+}
+.tk-group-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tk-grp-row {
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.tk-grp-row.tk-grp-l1 {
+  background: #F1F5F9;
+}
+.tk-grp-row.tk-grp-l1:hover {
+  background: #E2E8F0;
+}
+.tk-grp-row.tk-grp-l2 {
+  background: #F8FAFC;
+}
+.tk-grp-row.tk-grp-l2:hover {
+  background: #EEF2FF;
+}
+.tk-grp-row.tk-grp-l3 {
+  background: #FFFFFF;
+  border-bottom: 1px dashed #E2E8F0;
+}
+.tk-grp-row.tk-grp-l3:hover {
+  background: #FFF7F8;
+}
+.tk-grp-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 2px 0;
+}
+.tk-grp-chev {
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+}
+.tk-grp-dim-tag {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #64748B;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #E2E8F0;
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.tk-grp-av {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tk-grp-camp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.tk-grp-owner-av {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tk-grp-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #0F172A;
+}
+.tk-grp-sub {
+  font-size: 11px;
+  color: #64748B;
+}
+.tk-grp-cnt {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 1px 8px;
+  border-radius: 99px;
+}
+.tk-kb-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tk-kb-grp {
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  background: #FFFFFF;
+  overflow: hidden;
+}
+.tk-kb-grp.tk-kb-l2 {
+  margin-left: 10px;
+  border-color: #E2E8F0;
+}
+.tk-kb-grp.tk-kb-l3 {
+  margin-left: 10px;
+  border-style: dashed;
+}
+.tk-kb-grp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 14px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  cursor: pointer;
+}
+.tk-kb-grp.is-collapsed .tk-kb-grp-head {
+  border-bottom: none;
+}
+.tk-kb-grp-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -17352,16 +17597,266 @@ window.MEDIAPULSE_CONFIG = {
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  const TASK_GROUP_KEY = 'mp_task_group_levels';
+
+  const GROUP_DIMS = [
+    { id: 'client', label: 'Client' },
+    { id: 'campaign', label: 'Campaign' },
+    { id: 'category', label: 'Category' },
+    { id: 'priority', label: 'Priority' },
+    { id: 'owner', label: 'Team Member' }
+  ];
+
+  const VALID_GROUP_SET = new Set(GROUP_DIMS.map(d => d.id));
+
+  function dimLabel(id) {
+    const found = GROUP_DIMS.find(d => d.id === id);
+    return found ? found.label : id;
+  }
+
+  function loadTaskGroupLevels() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(TASK_GROUP_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      const seen = new Set();
+      return raw.filter(id => VALID_GROUP_SET.has(id) && !seen.has(id) && seen.add(id)).slice(0, 3);
+    } catch (_e) {
+      return [];
+    }
+  }
+
+  function saveTaskGroupLevels(levels) {
+    try {
+      localStorage.setItem(TASK_GROUP_KEY, JSON.stringify((levels || []).slice(0, 3)));
+    } catch (_e) {}
+  }
+
+  const CAT_PASTELS = {
+    'Booking & IO': { bg: '#E0F2FE', color: '#0369A1' },
+    'Creative & Materials': { bg: '#FFE4E6', color: '#BE123C' },
+    'Trafficking & Ad Ops': { bg: '#EDE9FE', color: '#6D28D9' },
+    'Launch QA': { bg: '#DCFCE7', color: '#15803D' },
+    'Reporting & Billing': { bg: '#FEF3C7', color: '#B45309' },
+    'Client Comms': { bg: '#FCE7F3', color: '#BE185D' },
+    'General': { bg: '#F1F5F9', color: '#475569' }
+  };
+
+  function getUIColors() {
+    return global.MediaUIColors || {
+      colorForString: () => '#F43F5E',
+      initialsFor: (n) => String(n || '?').slice(0, 2).toUpperCase(),
+      getClientColor: () => '#6366F1',
+      getClientLogo: () => '',
+      renderClientAvatar: (n, cls) => `<span class="${cls}">${esc(String(n || 'CL').slice(0, 2).toUpperCase())}</span>`
+    };
+  }
+
+  function resolveTaskGroupMeta(t, dim, store) {
+    const { getTaskScopeInfo, getPriorityMeta } = global.MediaStore;
+    const ui = getUIColors();
+    const sc = getTaskScopeInfo(t, store);
+
+    if (dim === 'client') {
+      const cl = (sc.clientName || '').trim();
+      return {
+        key: cl ? cl.toLowerCase() : '__none__',
+        label: cl || 'No Client',
+        sortRank: cl ? 0 : 1,
+        clientName: cl,
+        color: cl ? ui.getClientColor(cl) : '#94A3B8'
+      };
+    }
+    if (dim === 'campaign') {
+      const cp = sc.campaign;
+      return {
+        key: cp ? cp.id : '__none__',
+        label: cp ? cp.name : 'No Campaign',
+        sub: cp ? (cp.client || '') : '',
+        sortRank: cp ? 0 : 1,
+        color: cp ? ui.getClientColor(cp.client || cp.name) : '#94A3B8'
+      };
+    }
+    if (dim === 'category') {
+      const cat = t.category || 'General';
+      return {
+        key: cat.toLowerCase(),
+        label: cat,
+        style: CAT_PASTELS[cat] || CAT_PASTELS.General,
+        sortRank: 0
+      };
+    }
+    if (dim === 'priority') {
+      const pr = getPriorityMeta(t.priority);
+      const order = { Urgent: 0, High: 1, Normal: 2, Low: 3 };
+      return {
+        key: t.priority || 'Normal',
+        label: pr.label,
+        style: pr,
+        sortRank: order[t.priority] !== undefined ? order[t.priority] : 2
+      };
+    }
+    const ow = String(t.owner || '').trim();
+    return {
+      key: ow ? ow.toLowerCase() : '__none__',
+      label: ow || 'Unassigned',
+      ownerName: ow || 'Unassigned',
+      color: ow ? ui.colorForString(ow) : '#94A3B8',
+      init: ui.initialsFor(ow || 'UN'),
+      sortRank: ow ? 0 : 1
+    };
+  }
+
+  function buildTaskGroupTree(tasks, levels, store, parentPath = '', depth = 0) {
+    if (!levels || depth >= levels.length) return [];
+    const dim = levels[depth];
+    const groupsMap = new Map();
+
+    tasks.forEach(t => {
+      const meta = resolveTaskGroupMeta(t, dim, store);
+      if (!groupsMap.has(meta.key)) {
+        const path = parentPath ? `${parentPath}|${dim}:${meta.key}` : `${dim}:${meta.key}`;
+        groupsMap.set(meta.key, {
+          depth,
+          dim,
+          dimLabel: dimLabel(dim),
+          key: meta.key,
+          label: meta.label,
+          meta,
+          path,
+          tasks: [],
+          children: []
+        });
+      }
+      groupsMap.get(meta.key).tasks.push(t);
+    });
+
+    const nodes = Array.from(groupsMap.values()).sort((a, b) => {
+      if (a.meta.sortRank !== b.meta.sortRank) return a.meta.sortRank - b.meta.sortRank;
+      return a.label.localeCompare(b.label);
+    });
+
+    if (depth + 1 < levels.length) {
+      nodes.forEach(node => {
+        node.children = buildTaskGroupTree(node.tasks, levels, store, node.path, depth + 1);
+      });
+    }
+    return nodes;
+  }
+
+  function collectAllGroupPaths(nodes, out = []) {
+    (nodes || []).forEach(n => {
+      out.push(n.path);
+      if (n.children && n.children.length) collectAllGroupPaths(n.children, out);
+    });
+    return out;
+  }
+
+  function renderScopeCellHTML(t, sc, store, compact) {
+    const { getStatusMeta } = global.MediaStore;
+    const ui = getUIColors();
+    const pl = sc.placement;
+    const plSt = pl ? getStatusMeta(pl.status) : null;
+    const clName = (sc.clientName || '').trim();
+    const clColor = clName ? ui.getClientColor(clName) : '';
+    const clLogo = clName ? ui.getClientLogo(clName) : '';
+
+    const clientChipHtml = clName ? `
+      <div class="tk-scope-top-meta">
+        <span class="tk-scope-client-chip" style="--cl-accent:${clColor};--cl-soft:${clColor}1A" title="Client: ${esc(clName)}">
+          ${clLogo ? `<img class="tk-scope-client-logo" src="${esc(clLogo)}" alt="" />` : `<span class="tk-scope-client-dot" style="background:${clColor}"></span>`}
+          <span>${esc(clName)}</span>
+        </span>
+        ${(sc.campaign && pl && !compact) ? `<span class="tk-scope-camp-sub" title="${esc(sc.campaign.name)}">${esc(sc.campaign.name)}</span>` : ''}
+      </div>
+    ` : '';
+
+    if (compact) {
+      if (pl) {
+        return `
+          <div class="tk-scope-wrap is-compact">
+            ${clientChipHtml}
+            <div class="kc-placement" data-open-placement="${esc(pl.id)}" title="Open linked placement${sc.campaign ? ' · ' + esc(sc.campaign.name) : ''}">
+              <span class="status-dot" style="background:${plSt.color}"></span>
+              <span class="kc-pl-text">${esc(sc.label)}</span>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="tk-scope-wrap is-compact">
+          ${clientChipHtml}
+          <div class="kc-scope-badge" style="color:${sc.color};background:${sc.bg}">
+            <strong>${esc(sc.badge)}</strong> · <span class="kc-pl-text">${esc(sc.label)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    if (pl) {
+      return `
+        <div class="tk-scope-wrap">
+          ${clientChipHtml}
+          <button class="linked-pl-btn" data-open-placement="${esc(pl.id)}" title="${esc(sc.label)}">
+            <span class="status-dot" style="background:${plSt.color}"></span>
+            <span>${esc(sc.label)}</span>
+          </button>
+        </div>
+      `;
+    }
+    return `
+      <div class="tk-scope-wrap">
+        ${clientChipHtml}
+        <div class="tk-scope-nonpl">
+          <span class="pill-tiny" style="color:${sc.color};background:${sc.bg}">${esc(sc.badge)}</span>
+          <span class="tiny-muted">${esc(sc.label)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderGroupBadgeHTML(node) {
+    const ui = getUIColors();
+    const { dim, meta } = node;
+    if (dim === 'client') {
+      if (meta.clientName) {
+        return `${ui.renderClientAvatar(meta.clientName, 'tk-grp-av')}<span class="tk-grp-title">${esc(node.label)}</span>`;
+      }
+      return `<span class="tk-grp-title muted">${esc(node.label)}</span>`;
+    }
+    if (dim === 'campaign') {
+      return `
+        <span class="tk-grp-camp-dot" style="background:${meta.color}"></span>
+        <span class="tk-grp-title">${esc(node.label)}</span>
+        ${meta.sub ? `<span class="tk-grp-sub">${esc(meta.sub)}</span>` : ''}
+      `;
+    }
+    if (dim === 'category') {
+      return `<span class="pastel-tag" style="background:${meta.style.bg};color:${meta.style.color}">${esc(node.label)}</span>`;
+    }
+    if (dim === 'priority') {
+      return `<span class="pill-tiny" style="color:${meta.style.color};background:${meta.style.bg};font-weight:700">${esc(node.label)}</span>`;
+    }
+    return `
+      <span class="tk-grp-owner-av" style="background:${meta.color}">${esc(meta.init)}</span>
+      <span class="tk-grp-title">${esc(node.label)}</span>
+    `;
+  }
+
   function renderTasks(container, app) {
     const {
       store, TASK_STATUSES, TASK_CATEGORIES, TASK_PRIORITIES, todayISO,
       getPriorityMeta, getStatusMeta, getTaskStatusMeta, formatShortDate, getTaskScopeInfo
     } = global.MediaStore;
 
+    const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
     const activeCampId = app.state.activeCampaignId;
     const allTasks = store.getTasks(activeCampId);
     const placements = store.getPlacements(activeCampId);
     const opts = app.state.tasks;
+    if (!Array.isArray(opts.groupByLevels)) opts.groupByLevels = loadTaskGroupLevels();
+    if (opts.showGroupBar === undefined) opts.showGroupBar = opts.groupByLevels.length > 0;
+    if (!(opts.collapsedGroups instanceof Set)) opts.collapsedGroups = new Set();
+    const levels = opts.groupByLevels.slice(0, 3);
     const today = todayISO();
 
     const owners = Array.from(new Set(allTasks.map(t => t.owner).filter(Boolean))).sort();
@@ -17385,12 +17880,23 @@ window.MEDIAPULSE_CONFIG = {
         if (!t.dueDate || t.dueDate > plus7) return false;
       }
       if (q) {
-        const pl = t.placementId ? store.getPlacement(t.placementId) : null;
-        const hay = `${t.title} ${t.category} ${t.owner} ${t.notes} ${pl ? pl.publisher + ' ' + pl.placementName : ''}`.toLowerCase();
+        const sc = getTaskScopeInfo(t, store);
+        const pl = sc.placement;
+        const hay = `${t.title} ${t.category} ${t.owner} ${t.notes} ${sc.clientName || ''} ${sc.campaign?.name || ''} ${pl ? pl.publisher + ' ' + pl.placementName : ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     }).sort((a, b) => (a.dueDate || '9999-99-99').localeCompare(b.dueDate || '9999-99-99'));
+
+    const groupTree = levels.length > 0 ? buildTaskGroupTree(filtered, levels, store) : [];
+    const allGroupPaths = collectAllGroupPaths(groupTree);
+    const allGroupsCollapsed = allGroupPaths.length > 0 && allGroupPaths.every(p => opts.collapsedGroups.has(p));
+
+    const l1 = levels[0] || '';
+    const l2 = levels[1] || '';
+    const l3 = levels[2] || '';
+    const l2Choices = GROUP_DIMS.filter(d => d.id !== l1);
+    const l3Choices = GROUP_DIMS.filter(d => d.id !== l1 && d.id !== l2);
 
     const openCount = allTasks.filter(t => t.status !== 'Done').length;
     const overdueCount = allTasks.filter(t => t.status !== 'Done' && t.dueDate && t.dueDate < today).length;
@@ -17405,16 +17911,16 @@ window.MEDIAPULSE_CONFIG = {
           <p class="view-subtitle">
             ${openCount} open · ${overdueCount ? `<span class="text-danger-bold">${overdueCount} overdue</span> · ` : ''}${doneCount} completed ·
             ${isManager
-              ? `<span class="pill-soft">${global.MediaIcons ? global.MediaIcons.icon('eye', 12) : ''} Manager View: All team members' tasks visible</span>`
-              : `<span class="pill-soft">${global.MediaIcons ? global.MediaIcons.icon('lock', 12) : ''} Private Tasks: Showing only ${esc(curUser.name)}'s tasks</span>`}
+              ? `<span class="pill-soft">${ico('eye', 12)} Manager View: All team members' tasks visible</span>`
+              : `<span class="pill-soft">${ico('lock', 12)} Private Tasks: Showing only ${esc(curUser.name)}'s tasks</span>`}
           </p>
         </div>
         <div class="view-actions">
           <div class="segmented">
-            <button class="seg-btn ${opts.mode === 'kanban' ? 'active' : ''}" data-task-mode="kanban">${global.MediaIcons ? global.MediaIcons.icon('kanban', 13) : ''} Kanban</button>
-            <button class="seg-btn ${opts.mode === 'list' ? 'active' : ''}" data-task-mode="list">${global.MediaIcons ? global.MediaIcons.icon('list', 13) : ''} List</button>
+            <button class="seg-btn ${opts.mode === 'kanban' ? 'active' : ''}" data-task-mode="kanban">${ico('kanban', 13)} Kanban</button>
+            <button class="seg-btn ${opts.mode === 'list' ? 'active' : ''}" data-task-mode="list">${ico('list', 13)} List</button>
           </div>
-          <button class="btn btn-primary btn-sm" data-action="add-task">${global.MediaIcons ? global.MediaIcons.icon('plus', 14) : '+'} Add Task</button>
+          <button class="btn btn-primary btn-sm" data-action="add-task">${ico('plus', 14) || '+'} Add Task</button>
         </div>
       </div>
 
@@ -17422,15 +17928,19 @@ window.MEDIAPULSE_CONFIG = {
       <div class="toolbar">
         <div class="toolbar-left" style="flex-wrap:wrap">
           <div class="search-input-wrap">
-            ${global.MediaIcons ? global.MediaIcons.icon('search', 14) : ''}
-            <input type="search" id="tk-search" class="input-sm search-with-ico" style="min-width:210px" placeholder="Search tasks, placements..." value="${esc(opts.search)}" />
+            ${ico('search', 14)}
+            <input type="search" id="tk-search" class="input-sm search-with-ico" style="min-width:210px" placeholder="Search tasks, clients, placements..." value="${esc(opts.search)}" />
           </div>
           <select id="tk-placement" class="input-sm" style="max-width:230px">
             <option value="ALL">All Scopes &amp; Placements</option>
             <option value="NON_CAMPAIGN" ${opts.placementId === 'NON_CAMPAIGN' ? 'selected' : ''}>Non-Campaign Tasks</option>
             <option value="CAMPAIGN_ONLY" ${opts.placementId === 'CAMPAIGN_ONLY' ? 'selected' : ''}>Whole Campaign Only</option>
             <option value="MEDIA_ONLY" ${opts.placementId === 'MEDIA_ONLY' ? 'selected' : ''}>Media-Level Only</option>
-            ${placements.map(p => `<option value="${esc(p.id)}" ${opts.placementId === p.id ? 'selected' : ''}>${esc(p.publisher)} — ${esc(p.placementName)}</option>`).join('')}
+            ${placements.map(p => {
+              const cp = store.getCampaign(p.campaignId);
+              const clPrefix = cp?.client ? `[${cp.client}] ` : '';
+              return `<option value="${esc(p.id)}" ${opts.placementId === p.id ? 'selected' : ''}>${esc(clPrefix)}${esc(p.publisher)} — ${esc(p.placementName)}</option>`;
+            }).join('')}
           </select>
           <select id="tk-category" class="input-sm">
             <option value="ALL">All Categories</option>
@@ -17448,12 +17958,59 @@ window.MEDIAPULSE_CONFIG = {
           ` : ''}
           <label class="toggle-chip ${opts.onlyDueSoon ? 'active' : ''}">
             <input type="checkbox" id="tk-duesoon" ${opts.onlyDueSoon ? 'checked' : ''} style="display:none" />
-            ${global.MediaIcons ? global.MediaIcons.icon('clock', 13) : ''} Overdue / Due in 7d
+            ${ico('clock', 13)} Overdue / Due in 7d
           </label>
+          <button type="button" class="toggle-chip ${levels.length > 0 ? 'active-indigo' : (opts.showGroupBar ? 'active' : '')}" id="tk-group-btn" title="Group tasks by up to 3 layers (Client, Campaign, Category, Priority, Team Member)">
+            ${ico('layers', 13)}
+            <span>${levels.length > 0 ? 'Group: ' + levels.map(dimLabel).join(' › ') : 'Group'}</span>
+            ${levels.length > 0 ? `<span class="tk-grp-btn-cnt">${levels.length}</span>` : ''}
+          </button>
         </div>
       </div>
 
-      ${opts.mode === 'kanban' ? renderKanbanHTML(filtered, store, today) : renderListHTML(filtered, store, today)}
+      ${opts.showGroupBar ? `
+        <div class="tk-group-panel">
+          <div class="tk-group-layers">
+            <label class="tk-group-layer">
+              <span>Layer 1</span>
+              <select id="tk-grp-l1" class="input-sm">
+                <option value="">None</option>
+                ${GROUP_DIMS.map(d => `<option value="${esc(d.id)}" ${l1 === d.id ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}
+              </select>
+            </label>
+            <span class="tk-group-arrow">›</span>
+            <label class="tk-group-layer ${!l1 ? 'is-disabled' : ''}">
+              <span>Layer 2</span>
+              <select id="tk-grp-l2" class="input-sm" ${!l1 ? 'disabled' : ''}>
+                <option value="">None</option>
+                ${l2Choices.map(d => `<option value="${esc(d.id)}" ${l2 === d.id ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}
+              </select>
+            </label>
+            <span class="tk-group-arrow">›</span>
+            <label class="tk-group-layer ${!l2 ? 'is-disabled' : ''}">
+              <span>Layer 3</span>
+              <select id="tk-grp-l3" class="input-sm" ${!l2 ? 'disabled' : ''}>
+                <option value="">None</option>
+                ${l3Choices.map(d => `<option value="${esc(d.id)}" ${l3 === d.id ? 'selected' : ''}>${esc(d.label)}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+          <div class="tk-group-actions">
+            <button type="button" class="btn btn-xs btn-secondary" data-tk-grp-preset="client,campaign">Client › Campaign</button>
+            <button type="button" class="btn btn-xs btn-secondary" data-tk-grp-preset="owner,priority">Member › Priority</button>
+            ${levels.length > 0 ? `
+              <button type="button" class="btn btn-xs btn-secondary" id="tk-grp-collapse-all">
+                ${ico(allGroupsCollapsed ? 'chevronRight' : 'chevronDown', 12)} ${allGroupsCollapsed ? 'Expand All' : 'Collapse All'}
+              </button>
+              <button type="button" class="btn-link" id="tk-grp-clear" style="font-size:12px">Clear</button>
+            ` : ''}
+          </div>
+        </div>
+      ` : ''}
+
+      ${opts.mode === 'kanban'
+        ? renderKanbanHTML(filtered, store, today, groupTree, opts)
+        : renderListHTML(filtered, store, today, groupTree, opts)}
     `;
 
     // Bind controls
@@ -17478,6 +18035,59 @@ window.MEDIAPULSE_CONFIG = {
     container.querySelector('#tk-priority')?.addEventListener('change', (e) => { opts.priority = e.target.value; app.render(); });
     container.querySelector('#tk-owner')?.addEventListener('change', (e) => { opts.owner = e.target.value; app.render(); });
     container.querySelector('#tk-duesoon')?.addEventListener('change', (e) => { opts.onlyDueSoon = e.target.checked; app.render(); });
+
+    container.querySelector('#tk-group-btn')?.addEventListener('click', () => {
+      opts.showGroupBar = !opts.showGroupBar;
+      app.render();
+    });
+
+    const updateGroupLayer = (nextArr) => {
+      const seen = new Set();
+      opts.groupByLevels = nextArr.filter(id => VALID_GROUP_SET.has(id) && !seen.has(id) && seen.add(id)).slice(0, 3);
+      saveTaskGroupLevels(opts.groupByLevels);
+      opts.collapsedGroups.clear();
+      app.render();
+    };
+
+    container.querySelector('#tk-grp-l1')?.addEventListener('change', (e) => {
+      const v1 = e.target.value;
+      if (!v1) updateGroupLayer([]);
+      else updateGroupLayer([v1, l2 !== v1 ? l2 : '', l3 !== v1 ? l3 : ''].filter(Boolean));
+    });
+    container.querySelector('#tk-grp-l2')?.addEventListener('change', (e) => {
+      const v2 = e.target.value;
+      if (!v2) updateGroupLayer([l1].filter(Boolean));
+      else updateGroupLayer([l1, v2, l3 !== v2 ? l3 : ''].filter(Boolean));
+    });
+    container.querySelector('#tk-grp-l3')?.addEventListener('change', (e) => {
+      const v3 = e.target.value;
+      updateGroupLayer([l1, l2, v3].filter(Boolean));
+    });
+    container.querySelectorAll('[data-tk-grp-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        updateGroupLayer((btn.dataset.tkGrpPreset || '').split(',').filter(Boolean));
+      });
+    });
+    container.querySelector('#tk-grp-clear')?.addEventListener('click', () => {
+      updateGroupLayer([]);
+    });
+    container.querySelector('#tk-grp-collapse-all')?.addEventListener('click', () => {
+      if (allGroupsCollapsed) {
+        allGroupPaths.forEach(p => opts.collapsedGroups.delete(p));
+      } else {
+        allGroupPaths.forEach(p => opts.collapsedGroups.add(p));
+      }
+      app.render();
+    });
+    container.querySelectorAll('[data-tk-grp-toggle]').forEach(el => {
+      el.addEventListener('click', () => {
+        const path = el.dataset.tkGrpToggle;
+        if (opts.collapsedGroups.has(path)) opts.collapsedGroups.delete(path);
+        else opts.collapsedGroups.add(path);
+        app.render();
+      });
+    });
+
     container.querySelector('[data-action="add-task"]')?.addEventListener('click', () => app.openTaskModal(null));
 
     container.querySelectorAll('[data-quick-add-col]').forEach(btn => {
@@ -17553,22 +18163,9 @@ window.MEDIAPULSE_CONFIG = {
     }
   }
 
-  const CAT_PASTELS = {
-    'Booking & IO': { bg: '#E0F2FE', color: '#0369A1' },
-    'Creative & Materials': { bg: '#FFE4E6', color: '#BE123C' },
-    'Trafficking & Ad Ops': { bg: '#EDE9FE', color: '#6D28D9' },
-    'Launch QA': { bg: '#DCFCE7', color: '#15803D' },
-    'Reporting & Billing': { bg: '#FEF3C7', color: '#B45309' },
-    'Client Comms': { bg: '#FCE7F3', color: '#BE185D' },
-    'General': { bg: '#F1F5F9', color: '#475569' }
-  };
-
-  function renderKanbanHTML(tasks, store, today) {
-    const { TASK_STATUSES, getPriorityMeta, getStatusMeta, formatShortDate } = global.MediaStore;
-    const ui = global.MediaUIColors || {
-      colorForString: () => '#F43F5E',
-      initialsFor: (n) => String(n || '?').slice(0, 2).toUpperCase()
-    };
+  function renderKanbanBoardHTML(tasks, store, today) {
+    const { TASK_STATUSES, getPriorityMeta, formatShortDate } = global.MediaStore;
+    const ui = getUIColors();
     return `
       <div class="kanban-board">
         ${TASK_STATUSES.map(col => {
@@ -17587,8 +18184,6 @@ window.MEDIAPULSE_CONFIG = {
                   const pr = getPriorityMeta(t.priority);
                   const catStyle = CAT_PASTELS[t.category] || CAT_PASTELS.General;
                   const sc = global.MediaStore.getTaskScopeInfo(t, store);
-                  const pl = sc.placement;
-                  const plSt = pl ? getStatusMeta(pl.status) : null;
                   const isOverdue = t.status !== 'Done' && t.dueDate && t.dueDate < today;
                   const isToday = t.status !== 'Done' && t.dueDate === today;
                   const ownerName = t.owner || 'Unassigned';
@@ -17599,16 +18194,7 @@ window.MEDIAPULSE_CONFIG = {
                     <div class="kanban-card ${t.status === 'Done' ? 'is-done' : ''}" draggable="true" data-task-id="${esc(t.id)}" data-edit-task="${esc(t.id)}">
                       <div class="kc-title">${esc(t.title)}</div>
                       ${t.notes ? `<div class="kc-desc">${esc(t.notes.slice(0, 110))}${t.notes.length > 110 ? '…' : ''}</div>` : ''}
-                      ${pl ? `
-                        <div class="kc-placement" data-open-placement="${esc(pl.id)}" title="Open linked placement">
-                          <span class="status-dot" style="background:${plSt.color}"></span>
-                          <span class="kc-pl-text">${esc(sc.label)}</span>
-                        </div>
-                      ` : `
-                        <div class="kc-scope-badge" style="color:${sc.color};background:${sc.bg}">
-                          <strong>${esc(sc.badge)}</strong> · <span class="kc-pl-text">${esc(sc.label)}</span>
-                        </div>
-                      `}
+                      ${renderScopeCellHTML(t, sc, store, true)}
                       <div class="kc-tags">
                         <span class="pastel-tag" style="background:${catStyle.bg};color:${catStyle.color}">${esc(t.category || 'General')}</span>
                         <span class="pastel-tag" style="background:${pr.bg};color:${pr.color}">${esc(pr.label)}</span>
@@ -17631,8 +18217,117 @@ window.MEDIAPULSE_CONFIG = {
     `;
   }
 
-  function renderListHTML(tasks, store, today) {
-    const { TASK_STATUSES, getPriorityMeta, getStatusMeta, getTaskStatusMeta, formatShortDate } = global.MediaStore;
+  function renderKanbanGroupNodes(nodes, store, today, opts) {
+    const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+    return nodes.map(node => {
+      const isCollapsed = opts.collapsedGroups.has(node.path);
+      const overdueCnt = node.tasks.filter(t => t.status !== 'Done' && t.dueDate && t.dueDate < today).length;
+      return `
+        <div class="tk-kb-grp tk-kb-l${node.depth + 1} ${isCollapsed ? 'is-collapsed' : ''}">
+          <div class="tk-kb-grp-head" data-tk-grp-toggle="${esc(node.path)}">
+            <span class="tk-grp-chev">${ico(isCollapsed ? 'chevronRight' : 'chevronDown', 13)}</span>
+            <span class="tk-grp-dim-tag">${esc(node.dimLabel)}</span>
+            ${renderGroupBadgeHTML(node)}
+            <span class="tk-grp-cnt">${node.tasks.length} task${node.tasks.length === 1 ? '' : 's'}</span>
+            ${overdueCnt > 0 ? `<span class="badge-danger" style="font-size:10.5px">${overdueCnt} overdue</span>` : ''}
+          </div>
+          ${isCollapsed ? '' : `
+            <div class="tk-kb-grp-body">
+              ${node.children && node.children.length
+                ? renderKanbanGroupNodes(node.children, store, today, opts)
+                : renderKanbanBoardHTML(node.tasks, store, today)}
+            </div>
+          `}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderKanbanHTML(tasks, store, today, groupTree, opts) {
+    if (!groupTree || groupTree.length === 0) {
+      return renderKanbanBoardHTML(tasks, store, today);
+    }
+    if (!tasks.length) {
+      return `
+        <div class="panel empty-state">
+          <div class="empty-icon-svg">${global.MediaIcons ? global.MediaIcons.icon('checkCircle', 34) : ''}</div>
+          <h3>No tasks match your filters</h3>
+          <p class="muted">Adjust your filters or add a new task.</p>
+        </div>
+      `;
+    }
+    return `<div class="tk-kb-groups">${renderKanbanGroupNodes(groupTree, store, today, opts)}</div>`;
+  }
+
+  function renderTaskRowHTML(t, store, today, indentDepth = 0) {
+    const { TASK_STATUSES, getPriorityMeta, getTaskStatusMeta, formatShortDate } = global.MediaStore;
+    const pr = getPriorityMeta(t.priority);
+    const st = getTaskStatusMeta(t.status);
+    const sc = global.MediaStore.getTaskScopeInfo(t, store);
+    const isOverdue = t.status !== 'Done' && t.dueDate && t.dueDate < today;
+    const padLeft = 12 + indentDepth * 16;
+
+    return `
+      <tr class="${t.status === 'Done' ? 'row-muted' : ''}">
+        <td style="padding-left:${padLeft}px">
+          <button class="task-check-btn ${t.status === 'Done' ? 'checked' : ''}" data-toggle-done="${esc(t.id)}">
+            ${t.status === 'Done' ? '✓' : '○'}
+          </button>
+        </td>
+        <td>
+          <a href="#" class="row-title-link ${t.status === 'Done' ? 'strike' : ''}" data-edit-task="${esc(t.id)}" onclick="event.preventDefault()">${esc(t.title)}</a>
+          ${t.notes ? `<div class="tiny-muted">${esc(t.notes.slice(0, 80))}${t.notes.length > 80 ? '…' : ''}</div>` : ''}
+        </td>
+        <td>
+          ${renderScopeCellHTML(t, sc, store, false)}
+        </td>
+        <td><span class="tag-neutral">${esc(t.category)}</span></td>
+        <td><span class="pill-tiny" style="color:${pr.color};background:${pr.bg}">${esc(pr.label)}</span></td>
+        <td class="tabular ${isOverdue ? 'text-danger-bold' : ''}" style="white-space:nowrap">
+          ${isOverdue ? 'Overdue · ' : ''}${formatShortDate(t.dueDate)}
+        </td>
+        <td>${esc(t.owner || '—')}</td>
+        <td>
+          <select class="status-select-pill" data-task-status-sel="${esc(t.id)}" style="color:${st.color};background:${st.bg};border-color:${st.color}44">
+            ${TASK_STATUSES.map(opt => `<option value="${esc(opt.id)}" ${opt.id === t.status ? 'selected' : ''}>${esc(opt.label)}</option>`).join('')}
+          </select>
+        </td>
+        <td>
+          <button class="icon-btn icon-btn-danger" data-del-task="${esc(t.id)}" title="Delete task">${global.MediaIcons ? global.MediaIcons.icon('trash', 13) : ''}</button>
+        </td>
+      </tr>
+    `;
+  }
+
+  function renderListGroupNodes(nodes, store, today, opts) {
+    const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+    return nodes.map(node => {
+      const isCollapsed = opts.collapsedGroups.has(node.path);
+      const overdueCnt = node.tasks.filter(t => t.status !== 'Done' && t.dueDate && t.dueDate < today).length;
+      const padLeft = 12 + node.depth * 18;
+      const childBody = isCollapsed
+        ? ''
+        : (node.children && node.children.length
+            ? renderListGroupNodes(node.children, store, today, opts)
+            : node.tasks.map(t => renderTaskRowHTML(t, store, today, node.depth + 1)).join(''));
+      return `
+        <tr class="tk-grp-row tk-grp-l${node.depth + 1} ${isCollapsed ? 'is-collapsed' : ''}" data-tk-grp-toggle="${esc(node.path)}">
+          <td colspan="9" style="padding-left:${padLeft}px">
+            <div class="tk-grp-cell">
+              <span class="tk-grp-chev">${ico(isCollapsed ? 'chevronRight' : 'chevronDown', 13)}</span>
+              <span class="tk-grp-dim-tag">${esc(node.dimLabel)}</span>
+              ${renderGroupBadgeHTML(node)}
+              <span class="tk-grp-cnt">${node.tasks.length} task${node.tasks.length === 1 ? '' : 's'}</span>
+              ${overdueCnt > 0 ? `<span class="badge-danger" style="font-size:10.5px">${overdueCnt} overdue</span>` : ''}
+            </div>
+          </td>
+        </tr>
+        ${childBody}
+      `;
+    }).join('');
+  }
+
+  function renderListHTML(tasks, store, today, groupTree, opts) {
     if (!tasks.length) {
       return `
         <div class="panel empty-state">
@@ -17642,6 +18337,9 @@ window.MEDIAPULSE_CONFIG = {
         </div>
       `;
     }
+    const bodyHtml = (groupTree && groupTree.length)
+      ? renderListGroupNodes(groupTree, store, today, opts)
+      : tasks.map(t => renderTaskRowHTML(t, store, today, 0)).join('');
     return `
       <div class="panel table-panel">
         <div class="table-scroll">
@@ -17660,52 +18358,7 @@ window.MEDIAPULSE_CONFIG = {
               </tr>
             </thead>
             <tbody>
-              ${tasks.map(t => {
-                const pr = getPriorityMeta(t.priority);
-                const st = getTaskStatusMeta(t.status);
-                const sc = global.MediaStore.getTaskScopeInfo(t, store);
-                const pl = sc.placement;
-                const plSt = pl ? getStatusMeta(pl.status) : null;
-                const isOverdue = t.status !== 'Done' && t.dueDate && t.dueDate < today;
-                return `
-                  <tr class="${t.status === 'Done' ? 'row-muted' : ''}">
-                    <td>
-                      <button class="task-check-btn ${t.status === 'Done' ? 'checked' : ''}" data-toggle-done="${esc(t.id)}">
-                        ${t.status === 'Done' ? '✓' : '○'}
-                      </button>
-                    </td>
-                    <td>
-                      <a href="#" class="row-title-link ${t.status === 'Done' ? 'strike' : ''}" data-edit-task="${esc(t.id)}" onclick="event.preventDefault()">${esc(t.title)}</a>
-                      ${t.notes ? `<div class="tiny-muted">${esc(t.notes.slice(0, 80))}${t.notes.length > 80 ? '…' : ''}</div>` : ''}
-                    </td>
-                    <td>
-                      ${pl ? `
-                        <button class="linked-pl-btn" data-open-placement="${esc(pl.id)}">
-                          <span class="status-dot" style="background:${plSt.color}"></span>
-                          <span>${esc(sc.label)}</span>
-                        </button>
-                      ` : `
-                        <span class="pill-tiny" style="color:${sc.color};background:${sc.bg}">${esc(sc.badge)}</span>
-                        <div class="tiny-muted">${esc(sc.label)}</div>
-                      `}
-                    </td>
-                    <td><span class="tag-neutral">${esc(t.category)}</span></td>
-                    <td><span class="pill-tiny" style="color:${pr.color};background:${pr.bg}">${esc(pr.label)}</span></td>
-                    <td class="tabular ${isOverdue ? 'text-danger-bold' : ''}" style="white-space:nowrap">
-                      ${isOverdue ? 'Overdue · ' : ''}${formatShortDate(t.dueDate)}
-                    </td>
-                    <td>${esc(t.owner || '—')}</td>
-                    <td>
-                      <select class="status-select-pill" data-task-status-sel="${esc(t.id)}" style="color:${st.color};background:${st.bg};border-color:${st.color}44">
-                        ${TASK_STATUSES.map(opt => `<option value="${esc(opt.id)}" ${opt.id === t.status ? 'selected' : ''}>${esc(opt.label)}</option>`).join('')}
-                      </select>
-                    </td>
-                    <td>
-                      <button class="icon-btn icon-btn-danger" data-del-task="${esc(t.id)}" title="Delete task">${global.MediaIcons ? global.MediaIcons.icon('trash', 13) : ''}</button>
-                    </td>
-                  </tr>
-                `;
-              }).join('')}
+              ${bodyHtml}
             </tbody>
           </table>
         </div>
