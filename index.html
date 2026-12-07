@@ -882,8 +882,19 @@ html, body {
   transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
   overflow: hidden;
   z-index: 2;
+  user-select: none;
 }
 .fc-bar:hover { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(15, 23, 42, 0.24); filter: brightness(1.06); z-index: 3; }
+.fc-bar[data-fc-draggable="1"] { cursor: grab; }
+.fc-bar.is-dragging {
+  cursor: grabbing !important;
+  opacity: 0.92;
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+  z-index: 12 !important;
+  transform: none;
+  transition: none;
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+}
 .fc-bar.is-paused { opacity: 0.72; background-image: repeating-linear-gradient(45deg, transparent, transparent 6px, rgba(255,255,255,0.2) 6px, rgba(255,255,255,0.2) 12px); }
 .fc-bar.is-foc { opacity: 0.78; border: 1.5px dashed rgba(255,255,255,0.75); }
 .fc-bar-text { font-size: 11.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -5199,6 +5210,57 @@ tbody .camp-client-group-row:first-child td {
   flex-wrap: wrap;
 }
 
+.fc-bar-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  z-index: 4;
+  cursor: ew-resize;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.12s, background 0.12s;
+}
+.fc-bar:hover .fc-bar-handle,
+.fc-bar.is-dragging .fc-bar-handle {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.22);
+}
+.fc-bar-handle::after {
+  content: '';
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.92);
+}
+.fc-bar-handle-left { left: 0; border-radius: 7px 0 0 7px; }
+.fc-bar-handle-right { right: 0; border-radius: 0 7px 7px 0; }
+body.fc-bar-dragging, body.fc-bar-dragging * {
+  user-select: none !important;
+  cursor: grabbing !important;
+}
+.fc-drag-tooltip {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  pointer-events: none;
+  background: #0F172A;
+  color: #F8FAFC;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.3);
+  white-space: nowrap;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.fc-drag-delta {
+  color: #FCA5A5;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -7915,6 +7977,11 @@ window.MEDIAPULSE_CONFIG = {
         this.logActivity('cutoff_updated', 'placement', id, `Updated cutoff dates on "${updated.publisher} — ${updated.placementName}"`);
       } else if (patch.clientCost !== undefined && Math.abs((Number(prev.clientCost) || 0) - Number(patch.clientCost)) > 0.01) {
         this.logActivity('budget_updated', 'placement', id, `Updated cost on "${updated.publisher} — ${updated.placementName}"`);
+      } else if (prev.startDate !== updated.startDate || prev.endDate !== updated.endDate) {
+        this.logActivity('flight_rescheduled', 'placement', id, `Rescheduled "${updated.publisher} — ${updated.placementName}" to ${updated.startDate} – ${updated.endDate}`);
+      }
+      if (prev.startDate !== updated.startDate || prev.endDate !== updated.endDate) {
+        this.recalcCampaignMeta(updated.campaignId);
       }
       this.save({ type: 'placement_upsert', record: updated });
       return updated;
@@ -13949,6 +14016,7 @@ window.MEDIAPULSE_CONFIG = {
     const timelineEndExclusive = cols[cols.length - 1].nextStart;
     const totalDays = Math.max(1, daysBetween(timelineStart, timelineEndExclusive));
     const totalWidth = cols.length * colWidth;
+    const pxPerDay = totalWidth / totalDays;
 
     function dateToPx(d) {
       const diff = daysBetween(timelineStart, d);
@@ -13958,7 +14026,7 @@ window.MEDIAPULSE_CONFIG = {
     const todayOffset = dateToPx(today);
     const showToday = todayOffset >= 0 && todayOffset <= totalWidth;
 
-    return { cols, superGroups, colWidth, totalWidth, timelineStart, timelineEndExclusive, dateToPx, todayOffset, showToday };
+    return { cols, superGroups, colWidth, totalWidth, totalDays, pxPerDay, timelineStart, timelineEndExclusive, dateToPx, todayOffset, showToday };
   }
 
   function renderFlowchart(container, app) {
@@ -14402,15 +14470,22 @@ window.MEDIAPULSE_CONFIG = {
                         ? `${primaryTag} · ${durDays}d · ${costTxt}`
                         : (width > 72 ? `${primaryTag}` : (width > 42 ? `${durDays}d` : ''));
 
-                      const tip = `${p.publisher} — ${p.placementName}${p.version ? ' [' + p.version + ']' : ''}\nStatus: ${st.label}\nFlight${fls.length > 1 ? ' #' + (fIdx + 1) : ''}: ${formatShortDate(f.startDate)} – ${formatShortDate(f.endDate)} (${durDays}d)\nClient Cost: ${formatCurrency(p.clientCost ?? p.budget, currency)} | Nett: ${formatCurrency(p.mediaCostNett ?? p.budget, currency)}\nKPI: ${formatKPI(p, currency)} | Entitlement: ${formatEntitlement(p)}${p.targeting ? '\n\nTargeting:\n' + p.targeting.slice(0, 220) : ''}${p.notes ? '\n\nNotes:\n' + p.notes.slice(0, 140) : ''}`;
+                      const tip = `${p.publisher} — ${p.placementName}${p.version ? ' [' + p.version + ']' : ''}\nStatus: ${st.label}\nFlight${fls.length > 1 ? ' #' + (fIdx + 1) : ''}: ${formatShortDate(f.startDate)} – ${formatShortDate(f.endDate)} (${durDays}d)\nClient Cost: ${formatCurrency(p.clientCost ?? p.budget, currency)} | Nett: ${formatCurrency(p.mediaCostNett ?? p.budget, currency)}\nKPI: ${formatKPI(p, currency)} | Entitlement: ${formatEntitlement(p)}\nDrag bar to move · Drag edges to resize · Click to edit${p.targeting ? '\n\nTargeting:\n' + p.targeting.slice(0, 220) : ''}${p.notes ? '\n\nNotes:\n' + p.notes.slice(0, 140) : ''}`;
 
                       return `
                         <div class="fc-bar ${isChild ? 'fc-bar-child' : ''} ${p.status === 'Launched' ? 'is-live' : ''} ${p.status === 'Paused' ? 'is-paused' : ''} ${isFoc ? 'is-foc' : ''}"
                              style="left:${left}px;width:${width}px;background:${barColor}"
                              title="${esc(tip)}"
-                             data-open-placement="${esc(p.id)}">
+                             data-open-placement="${esc(p.id)}"
+                             data-fc-draggable="1"
+                             data-pl-id="${esc(p.id)}"
+                             data-flight-idx="${fIdx}"
+                             data-start="${esc(f.startDate)}"
+                             data-end="${esc(f.endDate)}">
+                          <span class="fc-bar-handle fc-bar-handle-left" data-resize="left" title="Drag left edge to adjust start date"></span>
                           ${p.status === 'Launched' ? '<span class="live-pulse"></span>' : ''}
                           <span class="fc-bar-text">${esc(barLabel)}</span>
+                          <span class="fc-bar-handle fc-bar-handle-right" data-resize="right" title="Drag right edge to adjust end date"></span>
                         </div>
                       `;
                     }).join('');
@@ -14683,6 +14758,12 @@ window.MEDIAPULSE_CONFIG = {
       `}
     `;
 
+    const fcScrollEl = container.querySelector('.fc-scroll');
+    if (fcScrollEl && typeof opts._restoreScrollLeft === 'number') {
+      fcScrollEl.scrollLeft = opts._restoreScrollLeft;
+      opts._restoreScrollLeft = null;
+    }
+
     // Bind events
     container.querySelectorAll('[data-fc-tab]').forEach(tab => {
       tab.addEventListener('click', () => {
@@ -14903,8 +14984,159 @@ window.MEDIAPULSE_CONFIG = {
       });
     });
 
+    let suppressBarClickUntil = 0;
+
     container.querySelectorAll('[data-open-placement]').forEach(el => {
-      el.addEventListener('click', () => app.openPlacementDrawer(el.dataset.openPlacement));
+      el.addEventListener('click', (e) => {
+        if (Date.now() < suppressBarClickUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        if (e.target && e.target.closest && e.target.closest('.fc-bar-handle')) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        app.openPlacementDrawer(el.dataset.openPlacement);
+      });
+    });
+
+    function shiftIsoDate(iso, deltaDays) {
+      if (!iso || !deltaDays) return iso;
+      return toISODate(addDays(parseISODate(iso), deltaDays));
+    }
+
+    function showDragTooltip(x, y, startIso, endIso, deltaDays, mode) {
+      let tip = document.getElementById('fc-drag-tooltip');
+      if (!tip) {
+        tip = document.createElement('div');
+        tip.id = 'fc-drag-tooltip';
+        tip.className = 'fc-drag-tooltip';
+        document.body.appendChild(tip);
+      }
+      const dur = Math.max(1, Math.round(daysBetween(parseISODate(startIso), parseISODate(endIso))) + 1);
+      const deltaLabel = deltaDays === 0 ? '0d' : (deltaDays > 0 ? `+${deltaDays}d` : `${deltaDays}d`);
+      const modeLabel = mode === 'move' ? 'Move' : (mode === 'resize-left' ? 'Start' : 'End');
+      tip.innerHTML = `<strong>${esc(formatShortDate(startIso))} – ${esc(formatShortDate(endIso))}</strong> <span class="fc-drag-delta">(${dur}d · ${modeLabel} ${deltaLabel})</span>`;
+      tip.style.display = 'block';
+      const tipW = tip.offsetWidth || 180;
+      const clampedX = Math.max(8, Math.min(window.innerWidth - tipW - 8, x - tipW / 2));
+      const clampedY = Math.max(8, y - 42);
+      tip.style.left = `${clampedX}px`;
+      tip.style.top = `${clampedY}px`;
+    }
+
+    function hideDragTooltip() {
+      const tip = document.getElementById('fc-drag-tooltip');
+      if (tip) tip.style.display = 'none';
+    }
+
+    container.querySelectorAll('.fc-bar[data-fc-draggable="1"]').forEach(bar => {
+      bar.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        const handleEl = e.target.closest('.fc-bar-handle');
+        const mode = handleEl
+          ? (handleEl.dataset.resize === 'left' ? 'resize-left' : 'resize-right')
+          : 'move';
+
+        const plId = bar.dataset.plId;
+        const flightIdx = Number(bar.dataset.flightIdx || 0);
+        const origStart = bar.dataset.start;
+        const origEnd = bar.dataset.end;
+        if (!plId || !origStart || !origEnd) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+
+        const startX = e.clientX;
+        const origLeft = parseFloat(bar.style.left) || 0;
+        const origWidth = parseFloat(bar.style.width) || 14;
+        const pxPerDay = timeline.pxPerDay || (timeline.totalWidth / Math.max(1, timeline.totalDays));
+        const origDurationDays = Math.max(0, Math.round(daysBetween(parseISODate(origStart), parseISODate(origEnd))));
+        const minBarWidth = Math.max(8, Math.round(pxPerDay));
+
+        let dragging = false;
+        let curDelta = 0;
+        let curStart = origStart;
+        let curEnd = origEnd;
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          if (!dragging && Math.abs(dx) < 4) return;
+          if (!dragging) {
+            dragging = true;
+            bar.classList.add('is-dragging');
+            document.body.classList.add('fc-bar-dragging');
+          }
+
+          const rawDays = Math.round(dx / pxPerDay);
+          if (mode === 'move') {
+            curDelta = rawDays;
+            curStart = shiftIsoDate(origStart, curDelta);
+            curEnd = shiftIsoDate(origEnd, curDelta);
+            bar.style.left = `${origLeft + curDelta * pxPerDay}px`;
+            bar.style.width = `${origWidth}px`;
+          } else if (mode === 'resize-left') {
+            const clampedDelta = Math.min(rawDays, origDurationDays);
+            curDelta = clampedDelta;
+            curStart = shiftIsoDate(origStart, curDelta);
+            curEnd = origEnd;
+            const shiftPx = curDelta * pxPerDay;
+            bar.style.left = `${origLeft + shiftPx}px`;
+            bar.style.width = `${Math.max(minBarWidth, origWidth - shiftPx)}px`;
+          } else {
+            const clampedDelta = Math.max(rawDays, -origDurationDays);
+            curDelta = clampedDelta;
+            curStart = origStart;
+            curEnd = shiftIsoDate(origEnd, curDelta);
+            bar.style.left = `${origLeft}px`;
+            bar.style.width = `${Math.max(minBarWidth, origWidth + curDelta * pxPerDay)}px`;
+          }
+
+          const barRect = bar.getBoundingClientRect();
+          showDragTooltip(barRect.left + barRect.width / 2, barRect.top, curStart, curEnd, curDelta, mode);
+        };
+
+        const onUp = () => {
+          window.removeEventListener('mousemove', onMove);
+          window.removeEventListener('mouseup', onUp);
+          bar.classList.remove('is-dragging');
+          document.body.classList.remove('fc-bar-dragging');
+          hideDragTooltip();
+
+          if (!dragging) return;
+          suppressBarClickUntil = Date.now() + 140;
+
+          if (curStart === origStart && curEnd === origEnd) {
+            bar.style.left = `${origLeft}px`;
+            bar.style.width = `${origWidth}px`;
+            return;
+          }
+
+          const placement = store.getPlacement(plId);
+          if (!placement) return;
+
+          const baseFlights = (placement.flights && placement.flights.length)
+            ? placement.flights.map(f => ({ ...f }))
+            : [{ startDate: placement.startDate, endDate: placement.endDate }];
+
+          if (baseFlights[flightIdx]) {
+            baseFlights[flightIdx] = { ...baseFlights[flightIdx], startDate: curStart, endDate: curEnd };
+          } else {
+            baseFlights[0] = { startDate: curStart, endDate: curEnd };
+          }
+
+          const scroller = container.querySelector('.fc-scroll');
+          if (scroller) opts._restoreScrollLeft = scroller.scrollLeft;
+
+          store.updatePlacement(plId, { flights: baseFlights });
+          app.toast(`Rescheduled "${placement.placementName || placement.publisher}" to ${formatShortDate(curStart)} – ${formatShortDate(curEnd)}`);
+        };
+
+        window.addEventListener('mousemove', onMove);
+        window.addEventListener('mouseup', onUp);
+      });
     });
 
     // Multi-select & Bulk Actions on Flowchart
