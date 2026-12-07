@@ -5860,6 +5860,166 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   cursor: pointer;
 }
 
+/* =========================================================================
+   CLIENT PROFILES DIRECTORY VIEW (/clients)
+   ========================================================================= */
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+}
+.client-profile-card {
+  position: relative;
+  overflow: hidden;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.client-card-stripe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+}
+.client-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.client-card-av {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.client-card-title-wrap {
+  flex: 1;
+  min-width: 0;
+}
+.client-card-name {
+  font-size: 15px;
+  font-weight: 750;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.client-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.client-card-color-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #475569;
+  background: #F1F5F9;
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+.client-card-color-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.client-card-count-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748B;
+}
+.client-card-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 9px 10px;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
+}
+.client-card-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.client-card-stat-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.client-card-stat-val {
+  font-size: 13px;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.client-card-camps {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+.client-card-camp-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  text-align: left;
+  padding: 5px 9px;
+  border-radius: 8px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.client-card-camp-pill:hover {
+  border-color: #FDA4AF;
+  background: #FFF1F2;
+}
+.client-card-camp-name {
+  font-weight: 600;
+  color: #1E293B;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.client-card-camp-dates {
+  font-size: 10.5px;
+  color: #64748B;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.client-card-foot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid #F1F5F9;
+  flex-wrap: wrap;
+}
+.client-card-foot .camp-client-add-btn {
+  margin-left: auto;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -8046,23 +8206,84 @@ window.MEDIAPULSE_CONFIG = {
         }
       }
 
+      const tidCampaigns = this.getCampaigns();
+      const hasCampaignsForNew = tidCampaigns.some(
+        c => String(c.client || 'Unassigned Client').trim().toLowerCase() === newKey
+      );
+
       if (ws) {
         const nextProfiles = { ...(ws.clientProfiles || {}) };
         if (oldKey && oldKey !== newKey) delete nextProfiles[oldKey];
-        if (cleanColor || cleanLogoUrl) {
-          nextProfiles[newKey] = { color: cleanColor, logoUrl: cleanLogoUrl };
+        if (!hasCampaignsForNew || cleanColor || cleanLogoUrl) {
+          nextProfiles[newKey] = { name: newClean, color: cleanColor, logoUrl: cleanLogoUrl };
         } else {
           delete nextProfiles[newKey];
         }
         ws.clientProfiles = nextProfiles;
-        const summary = oldKey !== newKey
+        const summary = oldKey && oldKey !== newKey
           ? `Renamed client "${oldClean}" to "${newClean}" and updated branding (${updatedRecords.length} campaign${updatedRecords.length === 1 ? '' : 's'})`
-          : `Updated branding for client "${newClean}"`;
+          : (!oldKey ? `Created client profile "${newClean}"` : `Updated branding for client "${newClean}"`);
         this.logActivity('client_updated', 'workspace', ws.id, summary);
         this.save({ type: 'workspace_update', workspace: ws });
       }
 
       return { oldName: oldClean, newName: newClean, updatedCount: updatedRecords.length };
+    }
+
+    getAllClients() {
+      const ws = this.getActiveWorkspace();
+      const profiles = ws && ws.clientProfiles && typeof ws.clientProfiles === 'object' ? ws.clientProfiles : {};
+      const map = new Map();
+
+      this.getCampaigns().forEach(c => {
+        const name = String(c.client || 'Unassigned Client').trim();
+        const key = name.toLowerCase();
+        const prof = profiles[key] || {};
+        if (!map.has(key)) {
+          map.set(key, {
+            key,
+            name,
+            color: typeof prof?.color === 'string' ? prof.color : '',
+            logoUrl: typeof prof?.logoUrl === 'string' ? prof.logoUrl : '',
+            campaigns: [],
+            activeCount: 0,
+            totalCtc: 0,
+            totalNett: 0,
+            totalPlacements: 0,
+            openTasks: 0
+          });
+        }
+        const entry = map.get(key);
+        entry.campaigns.push(c);
+        if ((c.status || 'Active') === 'Active') entry.activeCount++;
+        const pls = this.getPlacements(c.id);
+        entry.totalPlacements += pls.length;
+        const ctc = pls.reduce((s, p) => s + (Number(p.clientCost ?? p.budget) || 0), 0) || Number(c.totalBudget || 0);
+        const nett = pls.reduce((s, p) => s + (Number(p.mediaCostNett ?? p.budget) || 0), 0);
+        entry.totalCtc += ctc;
+        entry.totalNett += nett;
+        entry.openTasks += this.getTasks(c.id).filter(t => t.status !== 'Done').length;
+      });
+
+      Object.entries(profiles).forEach(([k, prof]) => {
+        const key = String(k || '').trim().toLowerCase();
+        const displayName = String(prof?.name || k || '').trim();
+        if (!key || !displayName || map.has(key)) return;
+        map.set(key, {
+          key,
+          name: displayName,
+          color: typeof prof?.color === 'string' ? prof.color : '',
+          logoUrl: typeof prof?.logoUrl === 'string' ? prof.logoUrl : '',
+          campaigns: [],
+          activeCount: 0,
+          totalCtc: 0,
+          totalNett: 0,
+          totalPlacements: 0,
+          openTasks: 0
+        });
+      });
+
+      return Array.from(map.values()).sort((a, b) => a.name.localeCompare(b.name));
     }
 
     setWorkspaceAdminRole(workspaceId, userId, newRole) {
@@ -10163,14 +10384,20 @@ window.MEDIAPULSE_CONFIG = {
     subscribeRealtime(app) {
       if (!this.client) return;
       if (this.realtimeChannel) this.client.removeChannel(this.realtimeChannel);
+      const safeRefresh = () => this.pullWorkspace().then(() => {
+        const mr = document.getElementById('modal-root');
+        if (mr && mr.children.length > 0) return;
+        if (document.getElementById('tb-scope-popover')) return;
+        app.render();
+      });
       this.realtimeChannel = this.client
         .channel('mediapulse-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'workspaces' }, () => this.pullWorkspace().then(() => app.render()))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'workspace_memberships' }, () => this.pullWorkspace().then(() => app.render()))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'campaigns' }, () => this.pullWorkspace().then(() => app.render()))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'placements' }, () => this.pullWorkspace().then(() => app.render()))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, () => this.pullWorkspace().then(() => app.render()))
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'team_memberships' }, () => this.pullWorkspace().then(() => app.render()))
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'workspaces' }, safeRefresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'workspace_memberships' }, safeRefresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'campaigns' }, safeRefresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'placements' }, safeRefresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'tasks' }, safeRefresh)
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'team_memberships' }, safeRefresh)
         .subscribe();
     }
 
@@ -14026,6 +14253,204 @@ window.MEDIAPULSE_CONFIG = {
 })(window);
 
   </script>
+  <!-- js/views/clients.js -->
+  <script>
+/**
+ * MediaPulse — Client Profiles Directory & Branding Manager View
+ * Dedicated workspace view to create, rename, and brand Client Profiles (logo & brand color),
+ * inspect portfolio metrics per client, and jump to a client's campaigns or flowcharts.
+ */
+(function (global) {
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function renderClients(container, app) {
+    const { store, formatCurrency, formatShortDate } = global.MediaStore;
+    const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+    const uiColors = global.MediaUIColors || {
+      colorForString: () => '#6366F1',
+      initialsFor: (s) => String(s || 'CL').slice(0, 2).toUpperCase(),
+      getClientColor: (s) => '#6366F1',
+      renderClientAvatar: (s, cls) => `<span class="${cls}">${esc(String(s || 'CL').slice(0, 2).toUpperCase())}</span>`
+    };
+
+    const allClients = store.getAllClients ? store.getAllClients() : [];
+    const totalCampaigns = allClients.reduce((sum, cl) => sum + cl.campaigns.length, 0);
+    const searchQuery = String(app.state.clientSearch || '');
+
+    container.innerHTML = `
+      <div class="view-header">
+        <div>
+          <h1 class="view-title">Client Profiles</h1>
+          <p class="view-subtitle">
+            Manage client names, custom logos, and brand colors across ${allClients.length} client${allClients.length === 1 ? '' : 's'} · ${totalCampaigns} campaign${totalCampaigns === 1 ? '' : 's'}
+          </p>
+        </div>
+        <div class="view-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="clients-new-btn">
+            ${ico('plus', 14)} <span>New Client</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="search-input-wrap">
+            ${ico('search', 14)}
+            <input type="search" id="clients-search" class="input-sm search-with-ico" style="min-width:260px" placeholder="Search client profiles, campaigns..." value="${esc(searchQuery)}" />
+          </div>
+        </div>
+        <div class="toolbar-right">
+          <span class="tiny-muted" id="clients-count-label"></span>
+        </div>
+      </div>
+
+      <div id="clients-grid-wrap"></div>
+    `;
+
+    const gridWrap = container.querySelector('#clients-grid-wrap');
+    const countLabel = container.querySelector('#clients-count-label');
+
+    const renderGrid = () => {
+      const q = String(app.state.clientSearch || '').trim().toLowerCase();
+      const visible = q
+        ? allClients.filter(cl => {
+            if (cl.name.toLowerCase().includes(q)) return true;
+            return cl.campaigns.some(c => `${c.name || ''} ${c.brand || ''} ${c.msNumber || ''}`.toLowerCase().includes(q));
+          })
+        : allClients;
+
+      if (countLabel) {
+        countLabel.textContent = q
+          ? `Showing ${visible.length} of ${allClients.length} client${allClients.length === 1 ? '' : 's'}`
+          : `${allClients.length} client${allClients.length === 1 ? '' : 's'}`;
+      }
+
+      if (visible.length === 0) {
+        gridWrap.innerHTML = `
+          <div class="panel empty-state">
+            <div class="empty-icon-svg">${ico('building', 32)}</div>
+            <h3>${q ? 'No matching client profiles' : 'No client profiles yet'}</h3>
+            <p class="muted">${q ? 'Try a different search term or clear your filter.' : 'Create a client profile with a custom logo and brand color, or upload a media plan.'}</p>
+            ${!q ? `
+              <div style="margin-top:14px">
+                <button type="button" class="btn btn-primary btn-sm" id="clients-empty-new">${ico('plus', 14)} New Client</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+        gridWrap.querySelector('#clients-empty-new')?.addEventListener('click', () => app.openClientSettingsModal(''));
+        return;
+      }
+
+      gridWrap.innerHTML = `
+        <div class="clients-grid">
+          ${visible.map(cl => {
+            const brandColor = uiColors.getClientColor ? uiColors.getClientColor(cl.name) : uiColors.colorForString(cl.name);
+            const cur = cl.campaigns[0]?.currency || 'HKD';
+            const colorTag = cl.color ? cl.color.toUpperCase() : 'Auto';
+            const avHtml = uiColors.renderClientAvatar
+              ? uiColors.renderClientAvatar(cl.name, 'client-card-av')
+              : `<span class="client-card-av" style="background:${brandColor}">${esc(uiColors.initialsFor(cl.name))}</span>`;
+            const previewCamps = cl.campaigns.slice(0, 3);
+            const extraCount = Math.max(0, cl.campaigns.length - previewCamps.length);
+
+            return `
+              <div class="panel client-profile-card">
+                <div class="client-card-stripe" style="background:${brandColor}"></div>
+                <div class="client-card-head">
+                  ${avHtml}
+                  <div class="client-card-title-wrap">
+                    <div class="client-card-name" title="${esc(cl.name)}">${esc(cl.name)}</div>
+                    <div class="client-card-badges">
+                      <span class="client-card-color-chip">
+                        <span class="client-card-color-dot" style="background:${brandColor}"></span>
+                        ${esc(colorTag)}
+                      </span>
+                      <span class="client-card-count-chip">${cl.campaigns.length} campaign${cl.campaigns.length === 1 ? '' : 's'}${cl.activeCount > 0 ? ` · ${cl.activeCount} active` : ''}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="client-card-stats">
+                  <div class="client-card-stat">
+                    <span class="client-card-stat-lbl">Total Budget (CTC)</span>
+                    <strong class="client-card-stat-val tabular">${cl.campaigns.length ? formatCurrency(cl.totalCtc, cur) : '—'}</strong>
+                  </div>
+                  <div class="client-card-stat">
+                    <span class="client-card-stat-lbl">Placements</span>
+                    <strong class="client-card-stat-val tabular">${cl.totalPlacements}</strong>
+                  </div>
+                  <div class="client-card-stat">
+                    <span class="client-card-stat-lbl">Open Tasks</span>
+                    <strong class="client-card-stat-val tabular">${cl.openTasks}</strong>
+                  </div>
+                </div>
+
+                <div class="client-card-camps">
+                  ${previewCamps.length ? previewCamps.map(c => `
+                    <button type="button" class="client-card-camp-pill" data-client-open-fc="${esc(c.id)}" title="Open Flowchart for ${esc(c.name)}">
+                      <span class="client-card-camp-name">${esc(c.name)}</span>
+                      ${c.startDate && c.endDate ? `<span class="client-card-camp-dates">${esc(formatShortDate(c.startDate))} – ${esc(formatShortDate(c.endDate))}</span>` : ''}
+                    </button>
+                  `).join('') + (extraCount > 0 ? `<div class="tiny-muted" style="padding:2px 2px 0">+${extraCount} more campaign${extraCount === 1 ? '' : 's'}</div>` : '')
+                  : `<div class="tiny-muted" style="font-style:italic">No campaigns assigned yet</div>`}
+                </div>
+
+                <div class="client-card-foot">
+                  <button type="button" class="btn btn-xs btn-secondary" data-client-card-edit="${esc(cl.name)}" title="Edit client name, logo & brand color">
+                    ${ico('edit', 12)} <span>Edit Profile</span>
+                  </button>
+                  <button type="button" class="btn btn-xs btn-secondary" data-client-card-camps="${esc(cl.name)}" title="View campaigns for ${esc(cl.name)}">
+                    <span>Campaigns</span>
+                  </button>
+                  <button type="button" class="camp-client-add-btn" data-client-card-new-camp="${esc(cl.name)}" title="Create a new campaign for ${esc(cl.name)}">
+                    ${ico('plus', 12)} <span>Campaign</span>
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      gridWrap.querySelectorAll('[data-client-card-edit]').forEach(btn => {
+        btn.addEventListener('click', () => app.openClientSettingsModal(btn.dataset.clientCardEdit));
+      });
+      gridWrap.querySelectorAll('[data-client-card-camps]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          app.state.campaignFilters = app.state.campaignFilters || {};
+          app.state.campaignFilters.client = btn.dataset.clientCardCamps;
+          app.setView('campaigns');
+        });
+      });
+      gridWrap.querySelectorAll('[data-client-card-new-camp]').forEach(btn => {
+        btn.addEventListener('click', () => app.openCampaignModal(null, btn.dataset.clientCardNewCamp));
+      });
+      gridWrap.querySelectorAll('[data-client-open-fc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          app.setActiveCampaign(btn.dataset.clientOpenFc);
+          app.setView('flowchart');
+        });
+      });
+    };
+
+    renderGrid();
+
+    container.querySelector('#clients-new-btn')?.addEventListener('click', () => app.openClientSettingsModal(''));
+    container.querySelector('#clients-search')?.addEventListener('input', (e) => {
+      app.state.clientSearch = e.target.value;
+      renderGrid();
+    });
+  }
+
+  global.MediaViews = global.MediaViews || {};
+  global.MediaViews.renderClients = renderClients;
+})(window);
+
+  </script>
   <!-- js/views/campaigns.js -->
   <script>
 /**
@@ -14255,7 +14680,7 @@ window.MEDIAPULSE_CONFIG = {
     const filtered = allCampaigns.filter(c => {
       const st = c.status || 'Active';
       if (opts.status !== 'ALL' && st !== opts.status) return false;
-      if (opts.client !== 'ALL' && (c.client || 'Unassigned Client').trim() !== opts.client) return false;
+      if (opts.client !== 'ALL' && (c.client || 'Unassigned Client').trim().toLowerCase() !== String(opts.client).trim().toLowerCase()) return false;
       if (q) {
         const hay = `${c.client} ${c.name} ${c.brand} ${c.msNumber} ${c.planVersion} ${c.owner} ${st}`.toLowerCase();
         if (!hay.includes(q)) return false;
@@ -14504,7 +14929,7 @@ window.MEDIAPULSE_CONFIG = {
           </div>
           <select id="camp-client-filter" class="input-sm">
             <option value="ALL">All Clients</option>
-            ${clients.map(cl => `<option value="${esc(cl)}" ${opts.client === cl ? 'selected' : ''}>${esc(cl)}</option>`).join('')}
+            ${clients.map(cl => `<option value="${esc(cl)}" ${String(opts.client || '').trim().toLowerCase() === cl.toLowerCase() ? 'selected' : ''}>${esc(cl)}</option>`).join('')}
           </select>
           <button type="button" class="toggle-chip ${opts.groupByClient ? 'active-indigo' : ''}" id="camp-toggle-group" title="Group campaigns into collapsible sections by client">
             ${ico('building', 13)} Group by Client
@@ -17830,6 +18255,18 @@ window.MEDIAPULSE_CONFIG = {
     root.innerHTML = '';
   }
 
+  function bindSafeBackdropClose(backdropEl, onClose) {
+    if (!backdropEl) return;
+    let startedOnBackdrop = false;
+    backdropEl.addEventListener('mousedown', (e) => {
+      startedOnBackdrop = (e.target === backdropEl);
+    });
+    backdropEl.addEventListener('click', (e) => {
+      if (startedOnBackdrop && e.target === backdropEl) onClose();
+      startedOnBackdrop = false;
+    });
+  }
+
   // =========================================================================
   // 1. EXCEL MATRIX / FLOWCHART UPLOAD MODAL
   // =========================================================================
@@ -18312,7 +18749,7 @@ window.MEDIAPULSE_CONFIG = {
       // Bind modal events
       root.querySelector('#close-modal')?.addEventListener('click', closeModal);
       root.querySelector('#cancel-modal')?.addEventListener('click', closeModal);
-      root.querySelector('#upload-backdrop')?.addEventListener('click', closeModal);
+      root.querySelector('#upload-backdrop') && bindSafeBackdropClose(root.querySelector('#upload-backdrop'), closeModal);
 
       if (!parsedWorkbook) {
         const dz = root.querySelector('#excel-dropzone');
@@ -18722,7 +19159,7 @@ window.MEDIAPULSE_CONFIG = {
       `;
 
       root.querySelector('#close-drawer')?.addEventListener('click', closeModal);
-      root.querySelector('#drawer-backdrop')?.addEventListener('click', closeModal);
+      bindSafeBackdropClose(root.querySelector('#drawer-backdrop'), closeModal);
 
       function renderCutoffSlot() {
         const curPl = store.getPlacement(placementId);
@@ -19104,7 +19541,7 @@ window.MEDIAPULSE_CONFIG = {
 
     root.querySelector('#close-modal')?.addEventListener('click', closeModal);
     root.querySelector('#cancel-modal')?.addEventListener('click', closeModal);
-    root.querySelector('#pl-modal-backdrop')?.addEventListener('click', closeModal);
+    bindSafeBackdropClose(root.querySelector('#pl-modal-backdrop'), closeModal);
     root.querySelector('#add-pl-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
@@ -19461,7 +19898,7 @@ window.MEDIAPULSE_CONFIG = {
 
     root.querySelector('#close-modal')?.addEventListener('click', closeModal);
     root.querySelector('#cancel-modal')?.addEventListener('click', closeModal);
-    root.querySelector('#task-modal-backdrop')?.addEventListener('click', closeModal);
+    bindSafeBackdropClose(root.querySelector('#task-modal-backdrop'), closeModal);
 
     const titleEl = root.querySelector('#tm-title');
     if (titleEl) {
@@ -19600,7 +20037,7 @@ window.MEDIAPULSE_CONFIG = {
 
     root.querySelector('#close-modal')?.addEventListener('click', closeModal);
     root.querySelector('#cancel-modal')?.addEventListener('click', closeModal);
-    root.querySelector('#camp-modal-backdrop')?.addEventListener('click', closeModal);
+    bindSafeBackdropClose(root.querySelector('#camp-modal-backdrop'), closeModal);
     root.querySelector('#cm-delete')?.addEventListener('click', () => {
       if (!confirm('Delete this campaign along with all its placements and tasks?')) return;
       store.deleteCampaign(existing.id);
@@ -19758,7 +20195,7 @@ window.MEDIAPULSE_CONFIG = {
 
     root.querySelector('#close-modal')?.addEventListener('click', closeModal);
     root.querySelector('#cancel-modal')?.addEventListener('click', closeModal);
-    root.querySelector('#bulk-cutoff-backdrop')?.addEventListener('click', closeModal);
+    bindSafeBackdropClose(root.querySelector('#bulk-cutoff-backdrop'), closeModal);
 
     root.querySelector('#bc-clear-btn')?.addEventListener('click', () => {
       app.state.selectedPlacementIds.clear();
@@ -19886,6 +20323,18 @@ window.MEDIAPULSE_CONFIG = {
     });
   }
 
+  function bindSafeBackdropClose(backdropEl, onClose) {
+    if (!backdropEl) return;
+    let startedOnBackdrop = false;
+    backdropEl.addEventListener('mousedown', (e) => {
+      startedOnBackdrop = (e.target === backdropEl);
+    });
+    backdropEl.addEventListener('click', (e) => {
+      if (startedOnBackdrop && e.target === backdropEl) onClose();
+      startedOnBackdrop = false;
+    });
+  }
+
   function brandCubeSVG(size) {
     const s = size || 22;
     return `
@@ -19904,7 +20353,7 @@ window.MEDIAPULSE_CONFIG = {
     `;
   }
 
-  const VALID_VIEWS = ['today', 'dashboard', 'campaigns', 'flowchart', 'placements', 'tasks', 'team'];
+  const VALID_VIEWS = ['today', 'dashboard', 'clients', 'campaigns', 'flowchart', 'placements', 'tasks', 'team'];
 
   function readRouteFromUrl() {
     const seg = (window.location.pathname || '/').replace(/^\/+|\/+$/g, '').split('/')[0].toLowerCase();
@@ -19931,6 +20380,7 @@ window.MEDIAPULSE_CONFIG = {
         activeCampaignId: initialRoute.campaignId,
         campaignSearch: '',
         scopePickerSearch: '',
+        clientSearch: '',
         scopeDraftIds: null,
         scopeCollapsedClients: new Set(),
         sidebarPinned: savedPinned,
@@ -20215,7 +20665,7 @@ window.MEDIAPULSE_CONFIG = {
           </div>
         `;
 
-        root.querySelector('#ws-icon-backdrop')?.addEventListener('click', closeIconModal);
+        bindSafeBackdropClose(root.querySelector('#ws-icon-backdrop'), closeIconModal);
         root.querySelector('#ws-icon-close')?.addEventListener('click', closeIconModal);
         root.querySelector('#ws-icon-cancel')?.addEventListener('click', closeIconModal);
         root.querySelector('#ws-icon-upload-btn')?.addEventListener('click', () => {
@@ -20252,7 +20702,7 @@ window.MEDIAPULSE_CONFIG = {
     openClientSettingsModal(clientName) {
       const { store } = global.MediaStore;
       const cleanOrig = String(clientName || '').trim();
-      if (!cleanOrig) return;
+      const isCreate = !cleanOrig;
 
       const root = document.getElementById('modal-root');
       if (!root) return;
@@ -20262,8 +20712,7 @@ window.MEDIAPULSE_CONFIG = {
         else root.innerHTML = '';
       };
 
-      const prof = store.getClientProfile(cleanOrig);
-      const autoColor = colorForString(cleanOrig);
+      const prof = cleanOrig ? store.getClientProfile(cleanOrig) : { color: '', logoUrl: '' };
       const CURATED_COLORS = [
         '#F43F5E', '#E11D48', '#EC4899', '#8B5CF6',
         '#6366F1', '#3B82F6', '#0EA5E9', '#14B8A6',
@@ -20275,30 +20724,56 @@ window.MEDIAPULSE_CONFIG = {
       let draftLogo = prof.logoUrl || '';
 
       const origKey = cleanOrig.toLowerCase();
-      const matchingCampaignCount = store.getCampaigns().filter(
-        c => String(c.client || 'Unassigned Client').trim().toLowerCase() === origKey
-      ).length;
+      const matchingCampaignCount = cleanOrig
+        ? store.getCampaigns().filter(
+            c => String(c.client || 'Unassigned Client').trim().toLowerCase() === origKey
+          ).length
+        : 0;
+      const getAutoColor = () => colorForString(draftName.trim() || cleanOrig || 'CL');
+
+      const syncColorUI = (fromPicker) => {
+        const effectiveColor = draftColor || getAutoColor();
+        const prevBar = root.querySelector('.cl-edit-prev-bar');
+        if (prevBar) prevBar.style.background = effectiveColor;
+        const prevAv = root.querySelector('.cl-edit-prev-av');
+        if (prevAv && !draftLogo) prevAv.style.background = effectiveColor;
+
+        root.querySelectorAll('[data-cl-swatch]').forEach(btn => {
+          btn.classList.toggle('active', effectiveColor.toLowerCase() === String(btn.dataset.clSwatch || '').toLowerCase());
+        });
+
+        if (!fromPicker) {
+          const picker = root.querySelector('#cl-edit-color-picker');
+          if (picker) picker.value = effectiveColor;
+        }
+        const statusSpan = root.querySelector('#cl-edit-color-status');
+        if (statusSpan) {
+          statusSpan.textContent = draftColor ? `Selected (${draftColor.toUpperCase()})` : `Auto color (${getAutoColor()})`;
+        }
+        const resetBtn = root.querySelector('#cl-edit-color-reset');
+        if (resetBtn) resetBtn.style.display = draftColor ? 'inline-flex' : 'none';
+      };
 
       const renderClientModal = () => {
-        const effectiveColor = draftColor || autoColor;
-        const previewInit = initialsFor(draftName || cleanOrig);
+        const effectiveColor = draftColor || getAutoColor();
+        const previewInit = initialsFor(draftName || cleanOrig || 'CL');
         root.innerHTML = `
           <div class="modal-backdrop" id="cl-edit-backdrop">
             <div class="modal modal-md" onclick="event.stopPropagation()">
               <div class="modal-head">
                 <div>
-                  <h2 class="modal-title">Client Settings &amp; Branding</h2>
-                  <p class="modal-sub">Rename client across campaigns and customize its logo &amp; brand color</p>
+                  <h2 class="modal-title">${isCreate ? 'New Client Profile' : 'Client Settings & Branding'}</h2>
+                  <p class="modal-sub">${isCreate ? 'Create a client profile with a custom logo & brand color' : 'Rename client across campaigns and customize its logo & brand color'}</p>
                 </div>
                 <button type="button" class="modal-close" id="cl-edit-close">✕</button>
               </div>
               <div class="modal-body">
                 <div class="cl-edit-preview">
                   ${draftLogo
-                    ? `<span class="camp-client-avatar has-client-logo cl-edit-prev-av"><img src="${esc(draftLogo)}" alt="${esc(draftName)}" /></span>`
+                    ? `<span class="camp-client-avatar has-client-logo cl-edit-prev-av"><img src="${esc(draftLogo)}" alt="${esc(draftName || 'Client')}" /></span>`
                     : `<span class="camp-client-avatar cl-edit-prev-av" style="background:${effectiveColor}">${esc(previewInit)}</span>`}
                   <div class="cl-edit-prev-meta">
-                    <div class="cl-edit-prev-name">${esc(draftName || cleanOrig)}</div>
+                    <div class="cl-edit-prev-name">${esc(draftName || cleanOrig || 'New Client')}</div>
                     <div class="cl-edit-prev-bar" style="background:${effectiveColor}">
                       <span>Sample Flowchart Period</span>
                     </div>
@@ -20307,14 +20782,17 @@ window.MEDIAPULSE_CONFIG = {
 
                 <div class="form-grid">
                   <label class="field span-2">
-                    <span>Client Name * <span class="tiny-muted" style="font-weight:400">(updates ${matchingCampaignCount} campaign${matchingCampaignCount === 1 ? '' : 's'})</span></span>
+                    <span>Client Name * ${isCreate ? '' : `<span class="tiny-muted" style="font-weight:400">(updates ${matchingCampaignCount} campaign${matchingCampaignCount === 1 ? '' : 's'})</span>`}</span>
                     <input type="text" id="cl-edit-name" value="${esc(draftName)}" placeholder="Enter client name..." />
                   </label>
 
                   <div class="field span-2">
                     <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
                       <span>Brand Color</span>
-                      ${draftColor ? `<button type="button" class="btn-link" id="cl-edit-color-reset" style="font-size:11.5px">Reset to Auto</button>` : `<span class="tiny-muted">Auto color (${esc(autoColor)})</span>`}
+                      <div style="display:flex;align-items:center;gap:8px">
+                        <span class="tiny-muted" id="cl-edit-color-status">${draftColor ? `Selected (${esc(draftColor.toUpperCase())})` : `Auto color (${esc(getAutoColor())})`}</span>
+                        <button type="button" class="btn-link" id="cl-edit-color-reset" style="font-size:11.5px;display:${draftColor ? 'inline-flex' : 'none'}">Reset to Auto</button>
+                      </div>
                     </div>
                     <div class="cl-color-grid">
                       ${CURATED_COLORS.map(hex => `
@@ -20349,13 +20827,13 @@ window.MEDIAPULSE_CONFIG = {
               </div>
               <div class="modal-foot">
                 <button type="button" class="btn btn-secondary" id="cl-edit-cancel">Cancel</button>
-                <button type="button" class="btn btn-primary" id="cl-edit-save">Save Changes</button>
+                <button type="button" class="btn btn-primary" id="cl-edit-save">${isCreate ? 'Create Client' : 'Save Changes'}</button>
               </div>
             </div>
           </div>
         `;
 
-        root.querySelector('#cl-edit-backdrop')?.addEventListener('click', closeModal);
+        bindSafeBackdropClose(root.querySelector('#cl-edit-backdrop'), closeModal);
         root.querySelector('#cl-edit-close')?.addEventListener('click', closeModal);
         root.querySelector('#cl-edit-cancel')?.addEventListener('click', closeModal);
 
@@ -20363,26 +20841,30 @@ window.MEDIAPULSE_CONFIG = {
         nameInput?.addEventListener('input', (e) => {
           draftName = e.target.value;
           const prevNameEl = root.querySelector('.cl-edit-prev-name');
-          if (prevNameEl) prevNameEl.textContent = draftName.trim() || cleanOrig;
+          if (prevNameEl) prevNameEl.textContent = draftName.trim() || cleanOrig || 'New Client';
           const prevAv = root.querySelector('.cl-edit-prev-av');
-          if (prevAv && !draftLogo) prevAv.textContent = initialsFor(draftName.trim() || cleanOrig);
+          if (prevAv && !draftLogo) prevAv.textContent = initialsFor(draftName.trim() || cleanOrig || 'CL');
+          if (!draftColor) syncColorUI(false);
         });
 
         root.querySelectorAll('[data-cl-swatch]').forEach(btn => {
           btn.addEventListener('click', () => {
             draftColor = btn.dataset.clSwatch;
-            renderClientModal();
+            syncColorUI(false);
           });
         });
 
-        root.querySelector('#cl-edit-color-picker')?.addEventListener('input', (e) => {
+        const pickerEl = root.querySelector('#cl-edit-color-picker');
+        const onPickColor = (e) => {
           draftColor = e.target.value;
-          renderClientModal();
-        });
+          syncColorUI(true);
+        };
+        pickerEl?.addEventListener('input', onPickColor);
+        pickerEl?.addEventListener('change', onPickColor);
 
         root.querySelector('#cl-edit-color-reset')?.addEventListener('click', () => {
           draftColor = '';
-          renderClientModal();
+          syncColorUI(false);
         });
 
         root.querySelector('#cl-edit-logo-btn')?.addEventListener('click', () => {
@@ -20412,7 +20894,7 @@ window.MEDIAPULSE_CONFIG = {
               color: draftColor,
               logoUrl: draftLogo
             });
-            if (res && res.oldName !== res.newName) {
+            if (res && res.oldName && res.oldName !== res.newName) {
               const cf = this.state.campaignFilters;
               if (cf) {
                 if (cf.client === res.oldName) cf.client = res.newName;
@@ -20427,9 +20909,11 @@ window.MEDIAPULSE_CONFIG = {
               }
             }
             this.toast(
-              res && res.oldName !== res.newName
-                ? `Updated client to "${res.newName}" (${res.updatedCount} campaign${res.updatedCount === 1 ? '' : 's'})`
-                : `Saved branding for ${res.newName}`
+              isCreate
+                ? `Created client "${res.newName}"`
+                : (res && res.oldName !== res.newName
+                    ? `Updated client to "${res.newName}" (${res.updatedCount} campaign${res.updatedCount === 1 ? '' : 's'})`
+                    : `Saved branding for ${res.newName}`)
             );
             closeModal();
           } catch (err) {
@@ -20608,6 +21092,13 @@ window.MEDIAPULSE_CONFIG = {
             </span>
             <span>Dashboard</span>
           </button>
+          <button class="nav-item ${this.state.view === 'clients' ? 'active' : ''}" data-nav="clients">
+            <span class="nav-ico">
+              ${ico('building', 16)}
+            </span>
+            <span>Clients</span>
+            <span class="nav-badge">${store.getAllClients ? store.getAllClients().length : 0}</span>
+          </button>
           <button class="nav-item ${this.state.view === 'campaigns' ? 'active' : ''}" data-nav="campaigns">
             <span class="nav-ico">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
@@ -20698,7 +21189,7 @@ window.MEDIAPULSE_CONFIG = {
       const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
       const scopeIconName = isMultiScope ? 'layers' : (isClientScope || activeCampId === 'ALL' ? 'building' : 'briefcase');
       const isScopeOpen = this.state.openMenu === 'scope';
-      const showScopeSelector = this.state.view !== 'campaigns' && this.state.view !== 'team';
+      const showScopeSelector = this.state.view !== 'campaigns' && this.state.view !== 'clients' && this.state.view !== 'team';
 
       const dailySummary = store.computeDailyAlerts(activeCampId, this.state.today?.lookahead || '3w');
       const urgentCount = dailySummary.counts.urgent;
@@ -20712,6 +21203,7 @@ window.MEDIAPULSE_CONFIG = {
       const viewLabels = {
         today: 'Today Action Center',
         dashboard: 'Executive Dashboard',
+        clients: 'Client Profiles',
         flowchart: 'Media Flowchart',
         placements: 'Placements & Status',
         tasks: 'Task Tracker',
@@ -20779,7 +21271,7 @@ window.MEDIAPULSE_CONFIG = {
               </div>
               ${activeCampId !== 'ALL' ? `<button type="button" class="tb-clear-scope" id="tb-clear-scope" title="Reset to All Campaigns">✕</button>` : ''}
             ` : `
-              <span class="tb-scope-name">${this.state.view === 'campaigns' ? 'All Clients & Campaigns' : 'Workspace, Teams & Seats'}</span>
+              <span class="tb-scope-name">${this.state.view === 'clients' ? 'Client Profiles' : (this.state.view === 'campaigns' ? 'All Clients & Campaigns' : 'Workspace, Teams & Seats')}</span>
             `}
           </div>
           ${teamMembers.length > 0 ? `
@@ -21167,6 +21659,7 @@ window.MEDIAPULSE_CONFIG = {
       if (!main) return;
       if (this.state.view === 'today') global.MediaViews.renderToday(main, this);
       else if (this.state.view === 'dashboard') global.MediaViews.renderDashboard(main, this);
+      else if (this.state.view === 'clients' && global.MediaViews.renderClients) global.MediaViews.renderClients(main, this);
       else if (this.state.view === 'campaigns') global.MediaViews.renderCampaigns(main, this);
       else if (this.state.view === 'flowchart') global.MediaViews.renderFlowchart(main, this);
       else if (this.state.view === 'placements') global.MediaViews.renderPlacements(main, this);
