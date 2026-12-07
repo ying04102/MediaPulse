@@ -5261,6 +5261,308 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   margin-left: 4px;
 }
 
+/* =========================================================================
+   CAMPAIGNS PORTFOLIO — OVERALL CAMPAIGN PERIOD MINI FLOWCHART
+   ========================================================================= */
+.camp-mini-fc-panel {
+  margin-bottom: 14px;
+  padding: 0;
+  overflow: hidden;
+}
+.camp-mini-fc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+}
+.camp-mini-fc-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0F172A;
+  flex-wrap: wrap;
+}
+.camp-mini-fc-title {
+  font-size: 13px;
+  font-weight: 700;
+}
+.camp-mini-fc-meta {
+  font-size: 11.5px;
+  color: #64748B;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 99px;
+  padding: 2px 9px;
+  font-weight: 500;
+}
+.camp-mini-fc-today-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #E11D48;
+}
+.camp-mini-fc-today-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #F43F5E;
+}
+.camp-mini-fc-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.camp-mini-fc-zoom {
+  display: inline-flex;
+  background: #E2E8F0;
+  padding: 2px;
+  border-radius: 8px;
+  gap: 2px;
+}
+.camp-mini-fc-zoom button {
+  border: none;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #475569;
+  padding: 3px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.12s;
+}
+.camp-mini-fc-zoom button.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}
+.camp-mini-fc-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+}
+.camp-mini-fc-canvas {
+  width: 100%;
+}
+.camp-mini-fc-body {
+  max-height: 290px;
+  overflow-y: auto;
+}
+.camp-mini-fc-axis-row,
+.camp-mini-fc-row {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #F1F5F9;
+}
+.camp-mini-fc-axis-row {
+  background: #F8FAFC;
+  border-bottom: 1px solid #E2E8F0;
+  min-height: 30px;
+}
+.camp-mini-fc-row {
+  min-height: 32px;
+  background: #FFFFFF;
+}
+.camp-mini-fc-row.is-client-row {
+  background: #F8FAFC;
+  cursor: pointer;
+}
+.camp-mini-fc-row.is-client-row:hover {
+  background: #F1F5F9;
+}
+.camp-mini-fc-row.is-camp-row:hover,
+.camp-mini-fc-row.is-flat-row:hover {
+  background: #FFF7F8;
+}
+.camp-mini-fc-label {
+  width: 250px;
+  flex-shrink: 0;
+  position: sticky;
+  left: 0;
+  z-index: 4;
+  background: inherit;
+  border-right: 1px solid #E2E8F0;
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+  font-size: 12px;
+}
+.camp-mini-fc-label.is-axis {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.camp-mini-fc-label.is-indented {
+  padding-left: 26px;
+}
+.camp-mini-fc-badge {
+  width: 19px;
+  height: 19px;
+  border-radius: 5px;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.camp-mini-fc-client-name {
+  font-weight: 700;
+  color: #0F172A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.camp-mini-fc-count {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
+  background: #E2E8F0;
+  border-radius: 99px;
+  padding: 1px 7px;
+  flex-shrink: 0;
+}
+.camp-mini-fc-link {
+  color: #1E293B;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.camp-mini-fc-link:hover {
+  color: #E11D48;
+  text-decoration: underline;
+}
+.camp-mini-fc-track {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.camp-mini-fc-track.is-axis {
+  overflow: visible;
+}
+.camp-mini-fc-axis-col {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  border-right: 1px solid #E2E8F0;
+  box-sizing: border-box;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.camp-mini-fc-axis-col.is-alt {
+  background: rgba(241, 245, 249, 0.55);
+}
+.camp-mini-fc-grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+.camp-mini-fc-grid-col {
+  height: 100%;
+  border-right: 1px solid #F1F5F9;
+  box-sizing: border-box;
+}
+.camp-mini-fc-grid-col.is-alt {
+  background: rgba(248, 250, 252, 0.7);
+}
+.camp-mini-fc-today-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  background: rgba(244, 63, 94, 0.7);
+  z-index: 2;
+  pointer-events: none;
+}
+.camp-mini-fc-today-tag {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  background: #F43F5E;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 99px;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow: 0 2px 5px rgba(244, 63, 94, 0.25);
+}
+.camp-mini-fc-client-bar {
+  position: absolute;
+  top: 6px;
+  height: 20px;
+  border-radius: 6px;
+  border-style: solid;
+  border-width: 1px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 3;
+}
+.camp-mini-fc-bar {
+  position: absolute;
+  top: 7px;
+  height: 18px;
+  border-radius: 6px;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+  transition: transform 0.12s, box-shadow 0.12s, filter 0.12s;
+  overflow: hidden;
+}
+.camp-mini-fc-bar:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 9px rgba(15, 23, 42, 0.24);
+  filter: brightness(1.06);
+  z-index: 4;
+}
+.camp-mini-fc-bar.is-muted {
+  opacity: 0.55;
+}
+.camp-mini-fc-bar-text {
+  font-size: 10.5px;
+  font-weight: 650;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.camp-mini-fc-nodate {
+  margin-left: 10px;
+  font-size: 11px;
+  color: #94A3B8;
+  font-style: italic;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -13289,6 +13591,7 @@ window.MEDIAPULSE_CONFIG = {
   }
 
   const COLLAPSED_CLIENTS_KEY = 'mp_camp_collapsed_clients';
+  const MINI_FC_VISIBLE_KEY = 'mp_camp_mini_fc';
 
   function loadCollapsedClients() {
     try {
@@ -13306,10 +13609,122 @@ window.MEDIAPULSE_CONFIG = {
     } catch (_e) {}
   }
 
+  function loadMiniFcVisible() {
+    try {
+      return localStorage.getItem(MINI_FC_VISIBLE_KEY) !== '0';
+    } catch (_e) {
+      return true;
+    }
+  }
+
+  function saveMiniFcVisible(val) {
+    try {
+      localStorage.setItem(MINI_FC_VISIBLE_KEY, val ? '1' : '0');
+    } catch (_e) {}
+  }
+
+  function daysBetween(a, b) {
+    const utcA = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return (utcB - utcA) / 86400000;
+  }
+
+  function addDays(d, n) {
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  }
+
+  function startOfWeekMonday(d) {
+    const dt = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+    const dow = dt.getDay();
+    dt.setDate(dt.getDate() - ((dow + 6) % 7));
+    return dt;
+  }
+
+  function buildCampaignMiniTimeline(campaigns, zoom, parseISODate, todayISO, formatShortDate) {
+    const today = parseISODate(todayISO()) || new Date();
+    let minD = null;
+    let maxD = null;
+
+    campaigns.forEach(c => {
+      const s = c.startDate ? parseISODate(c.startDate) : null;
+      const e = c.endDate ? parseISODate(c.endDate) : null;
+      if (s && !isNaN(s.getTime())) {
+        if (!minD || s < minD) minD = s;
+        if (!maxD || s > maxD) maxD = s;
+      }
+      if (e && !isNaN(e.getTime())) {
+        if (!minD || e < minD) minD = e;
+        if (!maxD || e > maxD) maxD = e;
+      }
+    });
+
+    if (!minD || !maxD) {
+      minD = addDays(today, -14);
+      maxD = addDays(today, 30);
+    }
+
+    let timelineStart, timelineEndExclusive;
+    const rawCols = [];
+
+    if (zoom === 'week') {
+      timelineStart = startOfWeekMonday(minD);
+      const minEnd = addDays(startOfWeekMonday(maxD), 7);
+      const fourWeeksEnd = addDays(timelineStart, 28);
+      timelineEndExclusive = minEnd > fourWeeksEnd ? minEnd : fourWeeksEnd;
+
+      let cur = new Date(timelineStart.getTime());
+      while (cur < timelineEndExclusive && rawCols.length < 120) {
+        const next = addDays(cur, 7);
+        const label = cur.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+        rawCols.push({ label, days: 7, isAlt: rawCols.length % 2 === 1 });
+        cur = next;
+      }
+      timelineEndExclusive = cur;
+    } else {
+      timelineStart = new Date(minD.getFullYear(), minD.getMonth(), 1);
+      const nextMonthAfterMax = new Date(maxD.getFullYear(), maxD.getMonth() + 1, 1);
+      const minTwoMonths = new Date(timelineStart.getFullYear(), timelineStart.getMonth() + 2, 1);
+      timelineEndExclusive = nextMonthAfterMax > minTwoMonths ? nextMonthAfterMax : minTwoMonths;
+
+      let cur = new Date(timelineStart.getTime());
+      while (cur < timelineEndExclusive && rawCols.length < 60) {
+        const next = new Date(cur.getFullYear(), cur.getMonth() + 1, 1);
+        const colDays = Math.max(1, Math.round(daysBetween(cur, next)));
+        const showYr = rawCols.length === 0 || cur.getMonth() === 0;
+        const label = showYr
+          ? cur.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+          : cur.toLocaleDateString('en-US', { month: 'short' });
+        rawCols.push({ label, days: colDays, isAlt: rawCols.length % 2 === 1 });
+        cur = next;
+      }
+      timelineEndExclusive = cur;
+    }
+
+    const totalDays = Math.max(1, Math.round(daysBetween(timelineStart, timelineEndExclusive)));
+    const cols = rawCols.map(col => ({
+      ...col,
+      widthPct: (col.days / totalDays) * 100
+    }));
+
+    function dateToPct(d) {
+      if (!d || isNaN(d.getTime())) return 0;
+      return (daysBetween(timelineStart, d) / totalDays) * 100;
+    }
+
+    const todayPct = dateToPct(today);
+    const showToday = todayPct >= 0 && todayPct <= 100;
+    const minTrackWidth = zoom === 'week'
+      ? Math.max(640, cols.length * 74)
+      : Math.max(640, cols.length * 140);
+    const overallSpan = `${formatShortDate(minD)} – ${formatShortDate(maxD)}`;
+
+    return { cols, totalDays, minTrackWidth, dateToPct, todayPct, showToday, overallSpan };
+  }
+
   function renderCampaigns(container, app) {
     const {
       store, CAMPAIGN_STATUSES, getCampaignStatusMeta,
-      formatCurrency, formatShortDate
+      formatCurrency, formatShortDate, parseISODate, todayISO
     } = global.MediaStore;
     const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
     const uiColors = global.MediaUIColors || {
@@ -13325,6 +13740,8 @@ window.MEDIAPULSE_CONFIG = {
     if (opts.sortBy === undefined) opts.sortBy = '';
     if (opts.sortDir === undefined) opts.sortDir = '';
     if (opts.groupByClient === undefined) opts.groupByClient = true;
+    if (opts.showMiniFlowchart === undefined) opts.showMiniFlowchart = loadMiniFcVisible();
+    if (!opts.miniFcZoom) opts.miniFcZoom = 'month';
     if (!(opts.collapsedClients instanceof Set)) opts.collapsedClients = loadCollapsedClients();
     app.state.campaignFilters = opts;
 
@@ -13470,6 +13887,70 @@ window.MEDIAPULSE_CONFIG = {
     });
     const allClientsCollapsed = clientGroups.length > 0 && clientGroups.every(g => opts.collapsedClients.has(g.client));
 
+    const miniTl = (filtered.length > 0 && opts.showMiniFlowchart)
+      ? buildCampaignMiniTimeline(filtered, opts.miniFcZoom, parseISODate, todayISO, formatShortDate)
+      : null;
+
+    const renderMiniTrackGrid = () => {
+      if (!miniTl) return '';
+      return `
+        <div class="camp-mini-fc-grid">
+          ${miniTl.cols.map(col => `<div class="camp-mini-fc-grid-col ${col.isAlt ? 'is-alt' : ''}" style="width:${col.widthPct.toFixed(4)}%"></div>`).join('')}
+        </div>
+        ${miniTl.showToday ? `<div class="camp-mini-fc-today-line" style="left:${miniTl.todayPct.toFixed(4)}%"></div>` : ''}
+      `;
+    };
+
+    const getSpanPct = (startStr, endStr) => {
+      if (!miniTl || !startStr || !endStr) return null;
+      const s = parseISODate(startStr);
+      const e = parseISODate(endStr);
+      if (!s || !e || isNaN(s.getTime()) || isNaN(e.getTime())) return null;
+      const endSafe = e >= s ? e : s;
+      const leftPct = Math.max(0, Math.min(100, miniTl.dateToPct(s)));
+      const rightPct = Math.max(leftPct, Math.min(100, miniTl.dateToPct(addDays(endSafe, 1))));
+      const widthPct = Math.max(1.2, rightPct - leftPct);
+      const durDays = Math.max(1, Math.round(daysBetween(s, endSafe)) + 1);
+      return { leftPct, widthPct, durDays };
+    };
+
+    const renderMiniCampaignRow = (c, isGroupedChild) => {
+      const st = getCampaignStatusMeta(c.status || 'Active');
+      const clName = (c.client || 'Unassigned Client').trim();
+      const avColor = uiColors.colorForString(clName);
+      const avInit = uiColors.initialsFor(clName);
+      const span = getSpanPct(c.startDate, c.endDate);
+      const isMuted = st.id === 'Archived' || st.id === 'Completed';
+      const dateText = (c.startDate && c.endDate)
+        ? `${formatShortDate(c.startDate)} – ${formatShortDate(c.endDate)}`
+        : 'No dates set';
+      const tip = span
+        ? `${clName} — ${c.name}\nStatus: ${st.label}\nPeriod: ${dateText} (${span.durDays}d)\nClick to open full Media Flowchart`
+        : `${clName} — ${c.name}\nStatus: ${st.label}\nNo campaign dates set`;
+
+      return `
+        <div class="camp-mini-fc-row ${isGroupedChild ? 'is-camp-row' : 'is-flat-row'}">
+          <div class="camp-mini-fc-label ${isGroupedChild ? 'is-indented' : ''}">
+            ${isGroupedChild
+              ? `<span class="status-dot" style="background:${st.color}" title="${esc(st.label)}"></span>`
+              : `<span class="camp-mini-fc-badge" style="background:${avColor}">${esc(avInit)}</span>`}
+            <a href="#" class="camp-mini-fc-link" data-open-camp-fc="${esc(c.id)}" onclick="event.preventDefault()" title="${esc(c.name)}">${esc(c.name)}</a>
+          </div>
+          <div class="camp-mini-fc-track">
+            ${renderMiniTrackGrid()}
+            ${span ? `
+              <div class="camp-mini-fc-bar ${isMuted ? 'is-muted' : ''}"
+                   style="left:${span.leftPct.toFixed(4)}%;width:${span.widthPct.toFixed(4)}%;background:${avColor}"
+                   data-open-camp-fc="${esc(c.id)}"
+                   title="${esc(tip)}">
+                <span class="camp-mini-fc-bar-text">${esc(dateText)}</span>
+              </div>
+            ` : `<span class="camp-mini-fc-nodate">No dates set</span>`}
+          </div>
+        </div>
+      `;
+    };
+
     const renderCampaignRow = (c, isChild) => {
       const st = getCampaignStatusMeta(c.status || 'Active');
       const s = getCampStats(c);
@@ -13589,6 +14070,9 @@ window.MEDIAPULSE_CONFIG = {
           <button type="button" class="toggle-chip ${opts.groupByClient ? 'active-indigo' : ''}" id="camp-toggle-group" title="Group campaigns into collapsible sections by client">
             ${ico('building', 13)} Group by Client
           </button>
+          <button type="button" class="toggle-chip ${opts.showMiniFlowchart ? 'active-indigo' : ''}" id="camp-toggle-mini-fc" title="Show or hide the overall Campaign Period timeline">
+            ${ico('flowchart', 13)} Timeline
+          </button>
           ${opts.groupByClient && clientGroups.length > 0 ? `
             <button type="button" class="btn btn-xs btn-secondary" id="camp-collapse-all" title="${allClientsCollapsed ? 'Expand all client sections' : 'Collapse all client sections'}">
               ${ico(allClientsCollapsed ? 'chevronRight' : 'chevronDown', 13)} ${allClientsCollapsed ? 'Expand All' : 'Collapse All'}
@@ -13628,6 +14112,70 @@ window.MEDIAPULSE_CONFIG = {
           </div>
         </div>
       ` : `
+        ${miniTl ? `
+          <div class="panel camp-mini-fc-panel">
+            <div class="camp-mini-fc-head">
+              <div class="camp-mini-fc-title-wrap">
+                ${ico('flowchart', 15)}
+                <strong class="camp-mini-fc-title">Campaign Period Timeline</strong>
+                <span class="camp-mini-fc-meta">${esc(miniTl.overallSpan)} · ${filtered.length} campaign${filtered.length === 1 ? '' : 's'}</span>
+                ${miniTl.showToday ? `<span class="camp-mini-fc-today-legend"><span class="camp-mini-fc-today-dot"></span> Today</span>` : ''}
+              </div>
+              <div class="camp-mini-fc-actions">
+                <div class="camp-mini-fc-zoom" role="group" aria-label="Timeline Zoom">
+                  <button type="button" class="${opts.miniFcZoom === 'month' ? 'active' : ''}" data-camp-mini-zoom="month">Months</button>
+                  <button type="button" class="${opts.miniFcZoom === 'week' ? 'active' : ''}" data-camp-mini-zoom="week">Weeks</button>
+                </div>
+                <button type="button" class="btn btn-xs btn-secondary" id="camp-mini-fc-hide" title="Hide Campaign Period Timeline">Hide</button>
+              </div>
+            </div>
+            <div class="camp-mini-fc-scroll">
+              <div class="camp-mini-fc-canvas" style="min-width:calc(250px + ${miniTl.minTrackWidth}px)">
+                <div class="camp-mini-fc-axis-row">
+                  <div class="camp-mini-fc-label is-axis">${opts.groupByClient ? 'Client / Campaign' : 'Campaign'}</div>
+                  <div class="camp-mini-fc-track is-axis">
+                    ${miniTl.cols.map(col => `
+                      <div class="camp-mini-fc-axis-col ${col.isAlt ? 'is-alt' : ''}" style="width:${col.widthPct.toFixed(4)}%">${esc(col.label)}</div>
+                    `).join('')}
+                    ${miniTl.showToday ? `<span class="camp-mini-fc-today-tag" style="left:${miniTl.todayPct.toFixed(4)}%">Today</span>` : ''}
+                  </div>
+                </div>
+                <div class="camp-mini-fc-body">
+                  ${opts.groupByClient ? clientGroups.map(grp => {
+                    const isCollapsed = opts.collapsedClients.has(grp.client);
+                    const avColor = uiColors.colorForString(grp.client);
+                    const avInit = uiColors.initialsFor(grp.client);
+                    const grpSpan = getSpanPct(grp.minStart, grp.maxEnd);
+                    const grpDates = (grp.minStart && grp.maxEnd)
+                      ? `${formatShortDate(grp.minStart)} – ${formatShortDate(grp.maxEnd)}`
+                      : '—';
+                    return `
+                      <div class="camp-mini-fc-row is-client-row ${isCollapsed ? 'is-collapsed' : ''}" data-camp-client-toggle="${esc(grp.client)}">
+                        <div class="camp-mini-fc-label">
+                          <span class="camp-client-chevron">${ico(isCollapsed ? 'chevronRight' : 'chevronDown', 12)}</span>
+                          <span class="camp-mini-fc-badge" style="background:${avColor}">${esc(avInit)}</span>
+                          <span class="camp-mini-fc-client-name" title="${esc(grp.client)}">${esc(grp.client)}</span>
+                          <span class="camp-mini-fc-count">${grp.campaigns.length}</span>
+                        </div>
+                        <div class="camp-mini-fc-track">
+                          ${renderMiniTrackGrid()}
+                          ${grpSpan ? `
+                            <div class="camp-mini-fc-client-bar"
+                                 style="left:${grpSpan.leftPct.toFixed(4)}%;width:${grpSpan.widthPct.toFixed(4)}%;background:${avColor}22;border-color:${avColor}66;color:${avColor}"
+                                 title="${esc(grp.client)}: ${esc(grpDates)} (${grpSpan.durDays}d across ${grp.campaigns.length} campaign${grp.campaigns.length === 1 ? '' : 's'})">
+                              <span>${esc(grpDates)}</span>
+                            </div>
+                          ` : ''}
+                        </div>
+                      </div>
+                      ${isCollapsed ? '' : grp.campaigns.map(c => renderMiniCampaignRow(c, true)).join('')}
+                    `;
+                  }).join('') : filtered.map(c => renderMiniCampaignRow(c, false)).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
         <div class="panel table-panel">
           <div class="table-scroll">
             <table class="data-table" id="campaigns-data-table">
@@ -13711,6 +14259,25 @@ window.MEDIAPULSE_CONFIG = {
     container.querySelector('#camp-toggle-group')?.addEventListener('click', () => {
       opts.groupByClient = !opts.groupByClient;
       app.render();
+    });
+
+    container.querySelector('#camp-toggle-mini-fc')?.addEventListener('click', () => {
+      opts.showMiniFlowchart = !opts.showMiniFlowchart;
+      saveMiniFcVisible(opts.showMiniFlowchart);
+      app.render();
+    });
+
+    container.querySelector('#camp-mini-fc-hide')?.addEventListener('click', () => {
+      opts.showMiniFlowchart = false;
+      saveMiniFcVisible(false);
+      app.render();
+    });
+
+    container.querySelectorAll('[data-camp-mini-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        opts.miniFcZoom = btn.dataset.campMiniZoom;
+        app.render();
+      });
     });
 
     container.querySelector('#camp-collapse-all')?.addEventListener('click', () => {
