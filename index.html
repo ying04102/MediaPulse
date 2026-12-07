@@ -5575,6 +5575,55 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   font-style: italic;
 }
 
+/* =========================================================================
+   IMPORT PREVIEW — GRAND TOTAL RECONCILIATION SELF-CHECK BANNER
+   ========================================================================= */
+.import-reconcile-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+  font-size: 12px;
+  line-height: 1.4;
+  border-bottom: 1px solid #E2E8F0;
+}
+.import-reconcile-bar.is-match {
+  background: #ECFDF5;
+  border-color: #A7F3D0;
+  color: #065F46;
+}
+.import-reconcile-bar.is-mismatch {
+  background: #FEF2F2;
+  border-color: #FECACA;
+  color: #991B1B;
+}
+.import-reconcile-bar.is-unknown {
+  background: #F8FAFC;
+  border-color: #E2E8F0;
+  color: #475569;
+}
+.import-reconcile-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.import-reconcile-body {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+.import-reconcile-title {
+  font-weight: 750;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.import-reconcile-sub {
+  font-size: 12px;
+}
+
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
   .lp-feat-grid, .lp-steps-grid, .lp-rbac-grid, .lp-mock-top-row { grid-template-columns: 1fr; }
@@ -11098,6 +11147,11 @@ window.MEDIAPULSE_CONFIG = {
               const isVerticalSlave = Boolean(isSlave && master.row < r);
 
               const rawVal = parseCellPrimitive(cell.value);
+              const formula = typeof cell.formula === 'string'
+                ? cell.formula
+                : (cell.value && typeof cell.value === 'object' && typeof cell.value.formula === 'string'
+                  ? cell.value.formula
+                  : (cell.model && typeof cell.model.formula === 'string' ? cell.model.formula : ''));
               const fullText = (rawVal instanceof Date && !isNaN(rawVal.getTime()))
                 ? (toISODateLocal(rawVal.getUTCFullYear(), rawVal.getUTCMonth(), rawVal.getUTCDate()) || '')
                 : (rawVal instanceof Date ? '' : String(rawVal === null || rawVal === undefined ? '' : rawVal).trim());
@@ -11108,6 +11162,7 @@ window.MEDIAPULSE_CONFIG = {
                 // and prevents horizontal merged headers from looking like duplicate headers!
                 value: isSlave ? '' : rawVal,
                 text: isSlave ? '' : fullText,
+                formula: isSlave ? '' : formula,
                 mergedValue: rawVal,
                 mergedText: fullText,
                 fillHex: isVerticalSlave ? null : fillHex,
@@ -11160,6 +11215,7 @@ window.MEDIAPULSE_CONFIG = {
             rowCells.push({
               value: rawVal,
               text,
+              formula: '',
               mergedValue: rawVal,
               mergedText: text,
               fillHex: null,
@@ -11691,11 +11747,18 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     let hiddenRowsSkipped = 0;
+    let detectedPlanTotalClient = 0;
+    let detectedPlanTotalNett = 0;
+    let detectedPlanTotalSource = '';
+    let seenDataLikeRow = false;
     for (let r = dataStartRow; r < sheet.rows.length; r++) {
       const row = sheet.rows[r] || [];
       if (sheet.hiddenRows && sheet.hiddenRows[r]) {
         if (row.some(cell => cell && String(cell.text || '').trim())) hiddenRowsSkipped++;
         continue;
+      }
+      if (!seenDataLikeRow && ((mapping.publisher >= 0 && String(row[mapping.publisher]?.text || '').trim()) || (mapping.placement >= 0 && String(row[mapping.placement]?.text || '').trim()))) {
+        seenDataLikeRow = true;
       }
       for (let c = 0; c < Math.min(row.length, 25); c++) {
         if (/^budget\s*\(ctc\)/i.test(row[c]?.text || '')) {
@@ -11705,6 +11768,23 @@ window.MEDIAPULSE_CONFIG = {
           }
         }
       }
+      if (!detectedPlanTotalSource && (isGrandTotalRow(row) || isScheduleEndTotalRow(row, mapping, seenDataLikeRow))) {
+        const cVal = mapping.clientCost >= 0 ? parseNumeric(row[mapping.clientCost]?.value || row[mapping.clientCost]?.text) : 0;
+        const nVal = mapping.budget >= 0 ? parseNumeric(row[mapping.budget]?.value || row[mapping.budget]?.text) : 0;
+        if (cVal > 0 || nVal > 0) {
+          detectedPlanTotalClient = Math.round(cVal * 100) / 100;
+          detectedPlanTotalNett = Math.round(nVal * 100) / 100;
+          const totalLabel = row.slice(0, 30).map(cell => String(cell?.text || '').trim()).find(t => /total\b/i.test(t)) || 'Plan Total';
+          detectedPlanTotalSource = `${totalLabel.replace(/:+$/, '')} (Row ${r + 1})`;
+        }
+      }
+    }
+    if (detectedPlanTotalClient === 0 && detectedBudgetCTC > 0) {
+      detectedPlanTotalClient = Math.round(detectedBudgetCTC * 100) / 100;
+      detectedPlanTotalSource = detectedPlanTotalSource || 'Header Banner';
+    }
+    if (detectedBudgetCTC === 0 && detectedPlanTotalClient > 0) {
+      detectedBudgetCTC = detectedPlanTotalClient;
     }
 
     if (!detectedCampaignName) {
@@ -11735,6 +11815,9 @@ window.MEDIAPULSE_CONFIG = {
       detectedPlanVersion,
       detectedCurrency: detectedCurrency || 'USD',
       detectedBudgetCTC,
+      detectedPlanTotalClient,
+      detectedPlanTotalNett,
+      detectedPlanTotalSource,
       hiddenRowsSkipped
     };
   }
@@ -11778,6 +11861,10 @@ window.MEDIAPULSE_CONFIG = {
       return { active: true, numericVal, label, color: cell.fillHex || null };
     }
     return { active: false };
+  }
+
+  function isSumFormula(cell) {
+    return Boolean(cell && /^=?\s*(sum|subtotal|sumif|sumifs)\s*\(/i.test(String(cell.formula || '').trim()));
   }
 
   function isGrandTotalRow(row) {
@@ -12120,6 +12207,19 @@ window.MEDIAPULSE_CONFIG = {
       const hasOwnCost = mediaCostNett > 1.01 || clientCost > 1.01 || (matrixSum > 10 && !sheetHasExplicitScheduleCols);
       const hasOwnFlights = matrixFlights.length > 0 || hasOwnExplicitDates;
       const hasOwnVersionData = hasOwnExplicitDates || hasOwnCost || hasGenuineOwnVersion || Boolean(buyingModel && (impressions > 0 || buyingRate > 0));
+
+      // Guard against unlabeled subtotal / cost-only summary rows (e.g. a row before "Grand Total:" containing only Nett/AC/CTC sums)
+      const hasNoIdentityOrSchedule = !ownChannel && !ownPublisher && !rawPlacementText && !format && !position
+        && !hasGenuineOwnVersion && !buyingModel && buyingRate === 0 && impressions === 0
+        && !hasOwnExplicitDates && matrixFlights.length === 0 && !dedicatedTargeting && !dedicatedDetails;
+      const costCellIsSumFormula = (mapping.clientCost >= 0 && isSumFormula(row[mapping.clientCost]))
+        || (mapping.budget >= 0 && isSumFormula(row[mapping.budget]));
+      const isUnlabeledSubtotalRow = hasNoIdentityOrSchedule && (hasOwnCost || mediaCostNett > 0 || clientCost > 0 || agencyFee > 0);
+      const isFormulaTotalRow = costCellIsSumFormula && !ownPublisher && !rawPlacementText && !hasGenuineOwnVersion && !hasOwnExplicitDates && matrixFlights.length === 0;
+      if (isUnlabeledSubtotalRow || isFormulaTotalRow) {
+        activeBlock = null;
+        continue;
+      }
 
       // 1. Section Header Row (e.g. "Print", "Display", "Own Social", "OOH", "Digital", "Meta")
       if (ownChannel && !ownPublisher && !rawPlacementText && !hasOwnVersionData && (!hasOwnFlights || sheetHasExplicitScheduleCols)) {
@@ -12583,11 +12683,47 @@ window.MEDIAPULSE_CONFIG = {
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
+  function reconcileTotals(extracted, analysis) {
+    const parsedClient = Math.round((extracted || []).reduce((s, p) => s + (Number(p.clientCost ?? p.budget) || 0), 0) * 100) / 100;
+    const parsedNett = Math.round((extracted || []).reduce((s, p) => s + (Number(p.mediaCostNett ?? p.budget) || 0), 0) * 100) / 100;
+    const expectedClient = Math.round((Number(analysis?.detectedPlanTotalClient || analysis?.detectedBudgetCTC) || 0) * 100) / 100;
+    const expectedNett = Math.round((Number(analysis?.detectedPlanTotalNett) || 0) * 100) / 100;
+
+    if (expectedClient <= 0 && expectedNett <= 0) {
+      return {
+        status: 'unknown',
+        parsedClient,
+        parsedNett,
+        expectedClient: 0,
+        expectedNett: 0,
+        diffClient: 0,
+        diffNett: 0,
+        source: ''
+      };
+    }
+
+    const diffClient = expectedClient > 0 ? Math.round((parsedClient - expectedClient) * 100) / 100 : 0;
+    const diffNett = expectedNett > 0 ? Math.round((parsedNett - expectedNett) * 100) / 100 : 0;
+    const isMatch = (expectedClient <= 0 || Math.abs(diffClient) <= 1.5) && (expectedNett <= 0 || Math.abs(diffNett) <= 1.5);
+
+    return {
+      status: isMatch ? 'match' : 'mismatch',
+      parsedClient,
+      parsedNett,
+      expectedClient,
+      expectedNett,
+      diffClient,
+      diffNett,
+      source: analysis?.detectedPlanTotalSource || 'Media Plan Total'
+    };
+  }
+
   global.MediaExcelParser = {
     readWorkbookFile,
     analyzeSheet,
     extractPlacements,
     flattenBlocksToStoreRecords,
+    reconcileTotals,
     downloadSampleMatrixExcel
   };
 })(window);
@@ -17476,6 +17612,9 @@ window.MEDIAPULSE_CONFIG = {
       const totalNett = extracted.reduce((s, p) => s + (Number(p.mediaCostNett ?? p.budget) || 0), 0);
       const totalVersions = extracted.reduce((s, p) => s + (Array.isArray(p.versions) && p.versions.length ? p.versions.length : 1), 0);
       const cur = opts.newCurrency || 'USD';
+      const recon = (parsedWorkbook && analysis && global.MediaExcelParser.reconcileTotals)
+        ? global.MediaExcelParser.reconcileTotals(extracted, analysis)
+        : null;
 
       root.innerHTML = `
         <div class="modal-backdrop" id="upload-backdrop">
@@ -17765,6 +17904,48 @@ window.MEDIAPULSE_CONFIG = {
                       <span class="muted" style="font-size:12px">Timeline: ${formatShortDate(analysis.dateColumns[0].iso)} → ${formatShortDate(analysis.dateColumns[analysis.dateColumns.length - 1].iso)}</span>
                     ` : ''}
                   </div>
+                  ${recon ? (() => {
+                    const ico = (name, sz) => global.MediaIcons ? global.MediaIcons.icon(name, sz) : '';
+                    const fmtSigned = (n) => (n > 0 ? '+' : '−') + formatCurrency(Math.abs(n), cur);
+                    if (recon.status === 'match') {
+                      return `
+                        <div class="import-reconcile-bar is-match" id="import-reconcile-banner">
+                          <span class="import-reconcile-ico">${ico('checkCircle', 16)}</span>
+                          <div class="import-reconcile-body">
+                            <span class="import-reconcile-title">Total Verified</span>
+                            <span class="import-reconcile-sub">
+                              Parsed Client Cost <strong>${formatCurrency(recon.parsedClient, cur)}</strong>${recon.expectedNett > 0 ? ` · Nett <strong>${formatCurrency(recon.parsedNett, cur)}</strong>` : ''}
+                              matches ${esc(recon.source)} (${recon.expectedClient > 0 ? formatCurrency(recon.expectedClient, cur) : ''}${recon.expectedNett > 0 ? `${recon.expectedClient > 0 ? ' / ' : ''}Nett ${formatCurrency(recon.expectedNett, cur)}` : ''}).
+                            </span>
+                          </div>
+                        </div>
+                      `;
+                    }
+                    if (recon.status === 'mismatch') {
+                      return `
+                        <div class="import-reconcile-bar is-mismatch" id="import-reconcile-banner">
+                          <span class="import-reconcile-ico">${ico('alert', 16)}</span>
+                          <div class="import-reconcile-body">
+                            <span class="import-reconcile-title">Total Mismatch</span>
+                            <span class="import-reconcile-sub">
+                              Parsed <strong>${formatCurrency(recon.parsedClient, cur)}</strong>${recon.expectedNett > 0 ? ` (Nett ${formatCurrency(recon.parsedNett, cur)})` : ''}
+                              vs ${esc(recon.source)}: <strong>${formatCurrency(recon.expectedClient, cur)}</strong>${recon.expectedNett > 0 ? ` (Nett ${formatCurrency(recon.expectedNett, cur)})` : ''}
+                              — Diff: <strong>${recon.expectedClient > 0 && Math.abs(recon.diffClient) > 1.5 ? fmtSigned(recon.diffClient) : fmtSigned(recon.diffNett)}</strong>. Review rows or column mapping above before importing.
+                            </span>
+                          </div>
+                        </div>
+                      `;
+                    }
+                    return `
+                      <div class="import-reconcile-bar is-unknown" id="import-reconcile-banner">
+                        <span class="import-reconcile-ico">${ico('fileText', 15)}</span>
+                        <div class="import-reconcile-body">
+                          <span class="import-reconcile-title">Self-Check Notice</span>
+                          <span class="import-reconcile-sub">No Grand Total row detected in this sheet — quickly verify Nett (${formatCurrency(recon.parsedNett, cur)}) and Client Cost (${formatCurrency(recon.parsedClient, cur)}) against your file before importing.</span>
+                        </div>
+                      </div>
+                    `;
+                  })() : ''}
                   ${extracted.length === 0 ? `
                     <div class="muted" style="padding:18px;text-align:center">No placement rows detected. Try adjusting the Header Row # or Column Mapping above.</div>
                   ` : `
