@@ -5018,37 +5018,39 @@ tbody .camp-client-group-row:first-child td {
    ========================================================================= */
 .fc-camp-tabs-bar {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-  padding: 6px 8px;
-  background: #F4F6FA;
-  border: 1px solid #E7EBF3;
-  border-radius: 13px;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 5px 7px;
+  background: #F1F5F9;
+  border: 1px solid #E2E8F0;
+  border-radius: 10px;
 }
 .fc-camp-tabs-scroll {
   display: flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  gap: 5px;
   flex: 1;
   min-width: 0;
-  overflow-x: auto;
+  max-height: 78px;
+  overflow-y: auto;
   scrollbar-width: thin;
-  padding-bottom: 1px;
 }
 .fc-camp-tab {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  max-width: 290px;
-  height: 33px;
-  padding: 0 9px 0 11px;
-  border-radius: 9px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: #475569;
-  font-size: 12.5px;
+  gap: 5px;
+  max-width: none;
+  height: 26px;
+  padding: 0 5px 0 6px;
+  border-radius: 7px;
+  border: 1px solid #E2E8F0;
+  border-left: 3px solid var(--tab-accent, #6366F1);
+  background: #FFFFFF;
+  color: #1E293B;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -5056,62 +5058,62 @@ tbody .camp-client-group-row:first-child td {
   transition: all 0.14s ease;
 }
 .fc-camp-tab:hover {
-  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--tab-accent, #6366F1);
+  background: #FFFFFF;
   color: #0F172A;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
 }
 .fc-camp-tab.active {
-  background: #FFFFFF;
-  border-color: #E2E8F0;
-  color: #0F172A;
-  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
-}
-.fc-camp-tab-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
+  background: var(--tab-accent, #F43F5E);
+  border-color: var(--tab-accent, #F43F5E);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
 }
 .fc-camp-tab-client {
-  font-size: 11px;
-  font-weight: 700;
-  color: #64748B;
-  max-width: 82px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-size: 10px;
+  font-weight: 750;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--tab-accent-soft, #EEF2FF);
+  color: var(--tab-accent, #4F46E5);
+  max-width: none;
+  flex-shrink: 0;
 }
-.fc-camp-tab-sep {
-  color: #CBD5E1;
-  font-size: 11px;
+.fc-camp-tab.active .fc-camp-tab-client {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
 }
 .fc-camp-tab-name {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 150px;
+  font-size: 11px;
+  font-weight: 600;
+  max-width: none;
 }
 .fc-camp-tab-cnt {
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 700;
-  color: #64748B;
-  background: #EEF2F7;
-  padding: 1px 6px;
+  color: #475569;
+  background: #F1F5F9;
+  padding: 0 5px;
+  height: 16px;
+  line-height: 16px;
   border-radius: 99px;
   flex-shrink: 0;
 }
 .fc-camp-tab.active .fc-camp-tab-cnt {
-  background: #FFF1F2;
-  color: #E11D48;
+  background: rgba(255, 255, 255, 0.25);
+  color: #FFFFFF;
 }
 .fc-camp-tab-close {
   border: none;
   background: transparent;
   color: #94A3B8;
-  width: 18px;
-  height: 18px;
-  border-radius: 5px;
+  width: 15px;
+  height: 15px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 10px;
+  font-size: 9px;
   cursor: pointer;
   flex-shrink: 0;
   transition: all 0.12s ease;
@@ -5120,28 +5122,38 @@ tbody .camp-client-group-row:first-child td {
   background: #FEE2E2;
   color: #DC2626;
 }
+.fc-camp-tab.active .fc-camp-tab-close {
+  color: rgba(255, 255, 255, 0.85);
+}
+.fc-camp-tab.active .fc-camp-tab-close:hover {
+  background: rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+}
 .fc-camp-tab-combined {
+  border-left: 1px dashed #FDA4AF;
   border-style: dashed;
-  border-color: #D5DCE8;
-  padding: 0 11px;
+  border-color: #FDA4AF;
+  color: #BE123C;
+  background: #FFF5F6;
+  padding: 0 8px;
 }
 .fc-camp-tab-combined.active {
   border-style: solid;
-  border-color: #FDA4AF;
-  background: #FFF1F2;
-  color: #BE123C;
+  border-color: #F43F5E;
+  background: #F43F5E;
+  color: #FFFFFF;
 }
 .fc-camp-tab-add {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 31px;
-  padding: 0 11px;
-  border-radius: 9px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 7px;
   border: 1px dashed #CBD5E1;
   background: #FFFFFF;
   color: #475569;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -14781,10 +14793,13 @@ window.MEDIAPULSE_CONFIG = {
               const plCnt = store.getPlacements(c.id).length;
               const clColor = uiColors.colorForString(c.client || 'CL');
               return `
-                <div class="fc-camp-tab ${isTabActive ? 'active' : ''}" role="tab" aria-selected="${isTabActive ? 'true' : 'false'}" data-fc-tab="${esc(c.id)}" title="${esc((c.client || '') + ' — ' + c.name)}${c.msNumber ? ' (' + esc(c.msNumber) + ')' : ''}">
-                  <span class="fc-camp-tab-dot" style="background:${clColor}"></span>
+                <div class="fc-camp-tab ${isTabActive ? 'active' : ''}"
+                     style="--tab-accent:${clColor};--tab-accent-soft:${clColor}1F"
+                     role="tab"
+                     aria-selected="${isTabActive ? 'true' : 'false'}"
+                     data-fc-tab="${esc(c.id)}"
+                     title="${esc((c.client || '') + ' — ' + c.name)}${c.msNumber ? ' (' + esc(c.msNumber) + ')' : ''}">
                   <span class="fc-camp-tab-client">${esc(c.client || 'Client')}</span>
-                  <span class="fc-camp-tab-sep">·</span>
                   <span class="fc-camp-tab-name">${esc(c.name)}</span>
                   <span class="fc-camp-tab-cnt">${plCnt}</span>
                   <button type="button" class="fc-camp-tab-close" data-fc-close-tab="${esc(c.id)}" title="Close this campaign tab">✕</button>
@@ -14792,13 +14807,13 @@ window.MEDIAPULSE_CONFIG = {
               `;
             }).join('')}
             <button type="button" class="fc-camp-tab fc-camp-tab-combined ${activeTabId === 'COMBINED' ? 'active' : ''}" role="tab" aria-selected="${activeTabId === 'COMBINED' ? 'true' : 'false'}" data-fc-tab="COMBINED" title="View all ${scopeCampaigns.length} selected campaigns combined in one timeline">
-              ${ico('layers', 13)}
+              ${ico('layers', 12)}
               <span>Combined</span>
               <span class="fc-camp-tab-cnt">${scopeCampaigns.length}</span>
             </button>
           </div>
           <button type="button" class="fc-camp-tab-add" id="fc-add-tab-btn" title="Select or add campaigns to open as tabs">
-            ${ico('plus', 13)} <span>Select Campaigns</span>
+            ${ico('plus', 12)} <span>Select Campaigns</span>
           </button>
         </div>
       ` : ''}
