@@ -4827,6 +4827,24 @@ tbody .camp-client-group-row:first-child td {
   font-weight: 600;
   color: #64748B;
 }
+.tb-sp-hidden-note {
+  text-align: center;
+  font-size: 11px;
+  color: #94A3B8;
+  padding: 6px 8px 2px;
+  flex-shrink: 0;
+}
+.tb-sp-past-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: #F1F5F9;
+  color: #64748B;
+  margin-left: 4px;
+  vertical-align: middle;
+}
 
 /* =========================================================================
    MEDIA FLOWCHART — SEPARATE CAMPAIGN TABS BAR
@@ -18856,7 +18874,7 @@ window.MEDIAPULSE_CONFIG = {
                     <div class="tb-sp-head">
                       <div>
                         <div class="tb-sp-title">Client &amp; Campaign Selector</div>
-                        <div class="tb-sp-sub">Pick 1 campaign, a whole client, or multiple campaigns (separate tabs on Flowchart)</div>
+                        <div class="tb-sp-sub">Showing active campaigns · Search to find archived or past (&gt;30d) campaigns</div>
                       </div>
                       <button type="button" class="mp-cp-close" id="tb-sp-close" title="Close">✕</button>
                     </div>
@@ -19013,11 +19031,31 @@ window.MEDIAPULSE_CONFIG = {
         const applyBtn = scopePop.querySelector('#tb-sp-apply');
         const spSearch = scopePop.querySelector('#tb-sp-search');
 
+        const cutoff30dISO = global.MediaStore.addDaysStr(global.MediaStore.todayISO(), -30);
+        const getCampaignEndDate = (c) => {
+          if (c.endDate) return c.endDate;
+          const pls = store.getPlacements(c.id);
+          let maxEnd = '';
+          pls.forEach(p => {
+            if (p.endDate && (!maxEnd || p.endDate > maxEnd)) maxEnd = p.endDate;
+          });
+          return maxEnd;
+        };
+        const isEndedOver30Days = (c) => {
+          const endIso = getCampaignEndDate(c);
+          return Boolean(endIso && endIso < cutoff30dISO);
+        };
+        const isDefaultVisibleInSelector = (c) => (c.status || 'Active') === 'Active' && !isEndedOver30Days(c);
+        let currentDisplayed = [];
+
         const renderScopeList = () => {
           const q = (this.state.scopePickerSearch || '').trim().toLowerCase();
+          const defaultVisibleCount = allTeamCampaigns.filter(c => isDefaultVisibleInSelector(c) || draftSet.has(c.id)).length;
+          const hiddenCount = Math.max(0, allTeamCampaigns.length - defaultVisibleCount);
           const matching = q
-            ? allTeamCampaigns.filter(c => `${c.client || ''} ${c.name || ''} ${c.brand || ''} ${c.msNumber || ''} ${c.planVersion || ''}`.toLowerCase().includes(q))
-            : allTeamCampaigns;
+            ? allTeamCampaigns.filter(c => `${c.client || ''} ${c.name || ''} ${c.brand || ''} ${c.msNumber || ''} ${c.planVersion || ''} ${c.status || 'Active'}`.toLowerCase().includes(q))
+            : allTeamCampaigns.filter(c => isDefaultVisibleInSelector(c) || draftSet.has(c.id));
+          currentDisplayed = matching;
 
           const groups = [];
           const gMap = new Map();
@@ -19034,7 +19072,10 @@ window.MEDIAPULSE_CONFIG = {
           groups.sort((a, b) => a.name.localeCompare(b.name));
 
           if (groups.length === 0) {
-            listEl.innerHTML = `<div class="tiny-muted" style="padding:18px 8px;text-align:center">No clients or campaigns match "${esc(this.state.scopePickerSearch)}"</div>`;
+            const emptyMsg = q
+              ? `No clients or campaigns match "${esc(this.state.scopePickerSearch)}"`
+              : 'No active campaigns right now. Use search above to find past or inactive campaigns.';
+            listEl.innerHTML = `<div class="tiny-muted" style="padding:18px 8px;text-align:center">${emptyMsg}</div>`;
           } else {
             listEl.innerHTML = groups.map(g => {
               const allIds = g.campaigns.map(c => c.id);
@@ -19062,7 +19103,10 @@ window.MEDIAPULSE_CONFIG = {
                       ${g.campaigns.map(c => {
                         const isChecked = draftSet.has(c.id);
                         const plCount = store.getPlacements(c.id).length;
-                        const cSt = global.MediaStore.getCampaignStatusMeta ? global.MediaStore.getCampaignStatusMeta(c.status || 'Active') : { color: '#059669', label: 'Active' };
+                        const stId = c.status || 'Active';
+                        const cSt = global.MediaStore.getCampaignStatusMeta ? global.MediaStore.getCampaignStatusMeta(stId) : { color: '#059669', label: 'Active' };
+                        const ended30 = isEndedOver30Days(c);
+                        const badgeText = stId !== 'Active' ? cSt.label : (ended30 ? 'Ended >30d' : '');
                         return `
                           <div class="tb-sp-camp-row ${isChecked ? 'is-checked' : ''}">
                             <label class="tb-sp-camp-label">
@@ -19070,7 +19114,10 @@ window.MEDIAPULSE_CONFIG = {
                               <span class="tb-sp-camp-dot" style="background:${cSt.color}"></span>
                               <span class="tb-sp-camp-text">
                                 <span class="tb-sp-camp-name" title="${esc(c.name)}">${esc(c.name)}</span>
-                                <span class="tb-sp-camp-meta">${c.planVersion ? esc(c.planVersion) + ' · ' : ''}${plCount} item${plCount === 1 ? '' : 's'}</span>
+                                <span class="tb-sp-camp-meta">
+                                  ${c.planVersion ? esc(c.planVersion) + ' · ' : ''}${plCount} item${plCount === 1 ? '' : 's'}
+                                  ${badgeText ? `<span class="tb-sp-past-badge">${esc(badgeText)}</span>` : ''}
+                                </span>
                               </span>
                             </label>
                             <button type="button" class="tb-sp-only-btn" data-sp-only="${esc(c.id)}" title="Show only this campaign">Only</button>
@@ -19081,7 +19128,7 @@ window.MEDIAPULSE_CONFIG = {
                   `}
                 </div>
               `;
-            }).join('');
+            }).join('') + ((!q && hiddenCount > 0) ? `<div class="tb-sp-hidden-note">${hiddenCount} inactive or ended (&gt;30d) campaign${hiddenCount === 1 ? '' : 's'} hidden · Search above to find them</div>` : '');
 
             // Set indeterminate states on partially checked client rows
             listEl.querySelectorAll('.tb-sp-cl-chk').forEach(chk => {
@@ -19150,7 +19197,7 @@ window.MEDIAPULSE_CONFIG = {
           this.setActiveCampaign('ALL');
         });
         scopePop.querySelector('#tb-sp-select-all')?.addEventListener('click', () => {
-          allTeamCampaigns.forEach(c => draftSet.add(c.id));
+          currentDisplayed.forEach(c => draftSet.add(c.id));
           renderScopeList();
         });
         scopePop.querySelector('#tb-sp-clear')?.addEventListener('click', () => {
