@@ -4566,9 +4566,12 @@ tbody .camp-client-group-row:first-child td {
   left: 0;
   right: auto;
   top: calc(100% + 8px);
-  width: 380px;
+  width: 440px;
   max-width: calc(100vw - 32px);
-  padding: 12px;
+  max-height: calc(100vh - 84px);
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
   z-index: 340;
 }
 .tb-sp-head {
@@ -4577,30 +4580,33 @@ tbody .camp-client-group-row:first-child td {
   justify-content: space-between;
   gap: 8px;
   margin-bottom: 10px;
+  flex-shrink: 0;
 }
 .tb-sp-title {
   font-family: var(--font-display);
-  font-size: 13.5px;
+  font-size: 14px;
   font-weight: 700;
   color: #0F172A;
 }
 .tb-sp-sub {
-  font-size: 11px;
+  font-size: 11.5px;
   color: #64748B;
   margin-top: 2px;
 }
 .tb-sp-search-row {
   display: flex;
   margin-bottom: 8px;
+  flex-shrink: 0;
 }
 .tb-sp-quick-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   padding-bottom: 8px;
   border-bottom: 1px solid #F1F3F8;
+  flex-shrink: 0;
 }
 .tb-sp-all-btn {
   display: inline-flex;
@@ -4626,20 +4632,35 @@ tbody .camp-client-group-row:first-child td {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 11px;
+  font-size: 11.5px;
   color: #9CA3AF;
 }
 .tb-sp-list {
-  max-height: 310px;
+  flex: 1 1 auto;
+  min-height: 200px;
+  max-height: min(520px, calc(100vh - 255px));
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding-right: 2px;
+  gap: 8px;
+  padding-right: 4px;
   scrollbar-width: thin;
+  scrollbar-color: #CBD5E1 transparent;
+}
+.tb-sp-list::-webkit-scrollbar {
+  width: 6px;
+}
+.tb-sp-list::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 99px;
+}
+.tb-sp-list::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
 }
 .tb-sp-group {
-  border: 1px solid #EEF1F6;
+  flex-shrink: 0;
+  border: 1px solid #E7ECF4;
   border-radius: 10px;
   overflow: hidden;
   background: #FFFFFF;
@@ -4648,7 +4669,7 @@ tbody .camp-client-group-row:first-child td {
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 6px 8px;
+  padding: 7px 9px;
   background: #F7F9FC;
   border-bottom: 1px solid #EEF1F6;
 }
@@ -4681,8 +4702,8 @@ tbody .camp-client-group-row:first-child td {
   flex-shrink: 0;
 }
 .tb-sp-cl-av {
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
   border-radius: 6px;
   display: inline-flex;
   align-items: center;
@@ -4696,7 +4717,7 @@ tbody .camp-client-group-row:first-child td {
 .tb-sp-cl-name {
   flex: 1;
   min-width: 0;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 700;
   color: #0F172A;
   white-space: nowrap;
@@ -4709,21 +4730,21 @@ tbody .camp-client-group-row:first-child td {
   color: #64748B;
   background: #FFFFFF;
   border: 1px solid #E2E8F0;
-  padding: 1px 6px;
+  padding: 1px 7px;
   border-radius: 99px;
 }
 .tb-sp-camps {
   display: flex;
   flex-direction: column;
-  padding: 4px;
-  gap: 2px;
+  padding: 5px;
+  gap: 3px;
 }
 .tb-sp-camp-row {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 7px;
-  border-radius: 7px;
+  padding: 6px 8px;
+  border-radius: 8px;
   transition: background 0.12s ease;
 }
 .tb-sp-camp-row:hover { background: #F8FAFC; }
@@ -4732,32 +4753,41 @@ tbody .camp-client-group-row:first-child td {
   flex: 1;
   min-width: 0;
   display: flex;
-  align-items: center;
-  gap: 7px;
+  align-items: flex-start;
+  gap: 8px;
   cursor: pointer;
+}
+.tb-sp-camp-label .tb-sp-camp-chk {
+  margin-top: 3px;
 }
 .tb-sp-camp-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
   flex-shrink: 0;
+  margin-top: 5px;
 }
 .tb-sp-camp-text {
   flex: 1;
   min-width: 0;
   display: flex;
   flex-direction: column;
+  gap: 1px;
 }
 .tb-sp-camp-name {
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
+  line-height: 1.3;
   color: #1E293B;
-  white-space: nowrap;
+  white-space: normal;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
 }
 .tb-sp-camp-meta {
-  font-size: 10.5px;
+  font-size: 11px;
   color: #94A3B8;
 }
 .tb-sp-only-btn {
@@ -4790,6 +4820,7 @@ tbody .camp-client-group-row:first-child td {
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid #F1F3F8;
+  flex-shrink: 0;
 }
 .tb-sp-foot-info {
   font-size: 11.5px;
