@@ -5020,37 +5020,35 @@ tbody .camp-client-group-row:first-child td {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-  padding: 5px 7px;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 7px 9px;
   background: #F1F5F9;
   border: 1px solid #E2E8F0;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 .fc-camp-tabs-scroll {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 7px;
   flex: 1;
   min-width: 0;
-  max-height: 78px;
-  overflow-y: auto;
-  scrollbar-width: thin;
+  overflow: visible;
 }
 .fc-camp-tab {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   max-width: none;
-  height: 26px;
-  padding: 0 5px 0 6px;
-  border-radius: 7px;
+  height: 32px;
+  padding: 0 8px 0 9px;
+  border-radius: 9px;
   border: 1px solid #E2E8F0;
   border-left: 3px solid var(--tab-accent, #6366F1);
   background: #FFFFFF;
   color: #1E293B;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -5070,10 +5068,10 @@ tbody .camp-client-group-row:first-child td {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.18);
 }
 .fc-camp-tab-client {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 750;
-  padding: 1px 5px;
-  border-radius: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
   background: var(--tab-accent-soft, #EEF2FF);
   color: var(--tab-accent, #4F46E5);
   max-width: none;
@@ -5084,18 +5082,18 @@ tbody .camp-client-group-row:first-child td {
   color: #FFFFFF;
 }
 .fc-camp-tab-name {
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   max-width: none;
 }
 .fc-camp-tab-cnt {
-  font-size: 9.5px;
+  font-size: 10.5px;
   font-weight: 700;
   color: #475569;
   background: #F1F5F9;
-  padding: 0 5px;
-  height: 16px;
-  line-height: 16px;
+  padding: 0 6px;
+  height: 18px;
+  line-height: 18px;
   border-radius: 99px;
   flex-shrink: 0;
 }
@@ -5107,13 +5105,13 @@ tbody .camp-client-group-row:first-child td {
   border: none;
   background: transparent;
   color: #94A3B8;
-  width: 15px;
-  height: 15px;
-  border-radius: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 9px;
+  font-size: 10px;
   cursor: pointer;
   flex-shrink: 0;
   transition: all 0.12s ease;
@@ -5135,7 +5133,7 @@ tbody .camp-client-group-row:first-child td {
   border-color: #FDA4AF;
   color: #BE123C;
   background: #FFF5F6;
-  padding: 0 8px;
+  padding: 0 10px;
 }
 .fc-camp-tab-combined.active {
   border-style: solid;
@@ -5143,17 +5141,36 @@ tbody .camp-client-group-row:first-child td {
   background: #F43F5E;
   color: #FFFFFF;
 }
+.fc-camp-tab-limit-note {
+  border: 1px dashed #CBD5E1;
+  background: #FFFFFF;
+  color: #64748B;
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.12s ease;
+}
+.fc-camp-tab-limit-note:hover {
+  border-color: #6366F1;
+  color: #4F46E5;
+  background: #EEF2FF;
+}
 .fc-camp-tab-add {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  height: 26px;
-  padding: 0 9px;
-  border-radius: 7px;
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 9px;
   border: 1px dashed #CBD5E1;
   background: #FFFFFF;
   color: #475569;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
@@ -5163,6 +5180,43 @@ tbody .camp-client-group-row:first-child td {
 .fc-camp-tab-add:hover {
   border-color: #F43F5E;
   color: #BE123C;
+  background: #FFF1F2;
+}
+.fc-group-row.is-camp-header .fc-group-sticky {
+  box-shadow: inset 4px 0 0 var(--grp-accent, #4F46E5);
+}
+.fc-grp-camp-av {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  color: #FFFFFF;
+  font-size: 9.5px;
+  font-weight: 750;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.fc-grp-camp-client {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #475569;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  padding: 1px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.fc-pl-camp-tag {
+  font-size: 10px;
+  font-weight: 700;
+  color: #4F46E5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 1px;
+}
   background: #FFF1F2;
 }
 
@@ -15744,21 +15798,39 @@ window.MEDIAPULSE_CONFIG = {
     const isMultiScope = store.isMultiScope(activeCampId);
     const activeClientName = store.getClientFromScope(activeCampId);
     const scopeCampaigns = store.getCampaignsForScope(activeCampId);
-    const uiColors = global.MediaUIColors || { colorForString: () => '#6366F1', initialsFor: (s) => String(s || 'CL').slice(0, 2).toUpperCase() };
+    const uiColors = global.MediaUIColors || {
+      colorForString: () => '#6366F1',
+      initialsFor: (s) => String(s || 'CL').slice(0, 2).toUpperCase(),
+      getClientColor: () => '#6366F1',
+      getClientLogo: () => '',
+      renderClientAvatar: (s, cls) => `<span class="${cls}">${esc(String(s || 'CL').slice(0, 2).toUpperCase())}</span>`
+    };
 
-    // Resolve separate Campaign Tab when 2+ campaigns are selected
+    // Resolve separate Campaign Tab when 2+ campaigns are selected (capped at 5 visible tabs)
+    const MAX_FC_TABS = 5;
     const showCampaignTabs = scopeCampaigns.length >= 2;
     let activeTabId = opts.activeTabId || null;
     if (showCampaignTabs) {
       const validTabIds = new Set(scopeCampaigns.map(c => c.id));
       if (activeTabId !== 'COMBINED' && (!activeTabId || !validTabIds.has(activeTabId))) {
         // Explicit multi-selection or client selection opens the first campaign's dedicated tab;
-        // 'ALL' opens Combined by default while keeping every campaign 1 click away as a separate tab.
+        // 'ALL' opens Combined by default while keeping campaigns accessible up to 5 tabs.
         activeTabId = (isMultiScope || isClientScope) ? scopeCampaigns[0].id : 'COMBINED';
         opts.activeTabId = activeTabId;
       }
     } else {
       activeTabId = scopeCampaigns[0]?.id || null;
+    }
+
+    let visibleTabCampaigns = scopeCampaigns;
+    if (scopeCampaigns.length > MAX_FC_TABS) {
+      visibleTabCampaigns = scopeCampaigns.slice(0, MAX_FC_TABS);
+      if (activeTabId && activeTabId !== 'COMBINED' && !visibleTabCampaigns.some(c => c.id === activeTabId)) {
+        const activeObj = scopeCampaigns.find(c => c.id === activeTabId);
+        if (activeObj) {
+          visibleTabCampaigns = [...scopeCampaigns.slice(0, MAX_FC_TABS - 1), activeObj];
+        }
+      }
     }
 
     const effectiveScopeId = (showCampaignTabs && activeTabId && activeTabId !== 'COMBINED')
@@ -15767,6 +15839,8 @@ window.MEDIAPULSE_CONFIG = {
     const activeCamp = (effectiveScopeId && effectiveScopeId !== 'ALL' && !store.isClientScope(effectiveScopeId) && !store.isMultiScope(effectiveScopeId))
       ? store.getCampaign(effectiveScopeId)
       : null;
+    const isCombinedView = !activeCamp;
+    const effectiveGroupBy = isCombinedView ? (opts.combinedGroupBy || 'campaign') : opts.groupBy;
     const currency = store.getScopeCurrency(effectiveScopeId);
     const allPlacements = store.getPlacements(effectiveScopeId);
 
@@ -15818,18 +15892,19 @@ window.MEDIAPULSE_CONFIG = {
     const groupMap = new Map();
     filtered.forEach(p => {
       let key = 'All Placements';
-      if (opts.groupBy === 'channel') key = p.channel || 'Other';
-      else if (opts.groupBy === 'publisher') key = p.publisher || 'Other';
-      else if (opts.groupBy === 'status') key = p.status || 'Planned';
-      else if (opts.groupBy === 'campaign') {
-        const c = store.getCampaign(p.campaignId);
-        key = c ? `${c.client} — ${c.name}` : 'Campaign';
-      } else if (opts.groupBy === 'client') {
-        const c = store.getCampaign(p.campaignId);
-        key = c ? (c.client || 'Unassigned Client') : 'Client';
+      let campObj = null;
+      if (effectiveGroupBy === 'channel') key = p.channel || 'Other';
+      else if (effectiveGroupBy === 'publisher') key = p.publisher || 'Other';
+      else if (effectiveGroupBy === 'status') key = p.status || 'Planned';
+      else if (effectiveGroupBy === 'campaign') {
+        campObj = store.getCampaign(p.campaignId);
+        key = campObj ? `${campObj.client} — ${campObj.name}` : 'Campaign';
+      } else if (effectiveGroupBy === 'client') {
+        campObj = store.getCampaign(p.campaignId);
+        key = campObj ? (campObj.client || 'Unassigned Client') : 'Client';
       }
       if (!groupMap.has(key)) {
-        const g = { key, items: [], budget: 0 };
+        const g = { key, camp: effectiveGroupBy === 'campaign' ? campObj : null, items: [], budget: 0 };
         groupMap.set(key, g);
         groups.push(g);
       }
@@ -15907,7 +15982,7 @@ window.MEDIAPULSE_CONFIG = {
       ${showCampaignTabs ? `
         <div class="fc-camp-tabs-bar" role="tablist" aria-label="Selected Campaign Flowcharts">
           <div class="fc-camp-tabs-scroll">
-            ${scopeCampaigns.map(c => {
+            ${visibleTabCampaigns.map(c => {
               const isTabActive = activeTabId === c.id;
               const plCnt = store.getPlacements(c.id).length;
               const clName = c.client || 'CL';
@@ -15927,14 +16002,19 @@ window.MEDIAPULSE_CONFIG = {
                 </div>
               `;
             }).join('')}
-            <button type="button" class="fc-camp-tab fc-camp-tab-combined ${activeTabId === 'COMBINED' ? 'active' : ''}" role="tab" aria-selected="${activeTabId === 'COMBINED' ? 'true' : 'false'}" data-fc-tab="COMBINED" title="View all ${scopeCampaigns.length} selected campaigns combined in one timeline">
-              ${ico('layers', 12)}
+            <button type="button" class="fc-camp-tab fc-camp-tab-combined ${activeTabId === 'COMBINED' ? 'active' : ''}" role="tab" aria-selected="${activeTabId === 'COMBINED' ? 'true' : 'false'}" data-fc-tab="COMBINED" title="View all ${scopeCampaigns.length} campaigns combined in one timeline">
+              ${ico('layers', 13)}
               <span>Combined</span>
               <span class="fc-camp-tab-cnt">${scopeCampaigns.length}</span>
             </button>
+            ${scopeCampaigns.length > MAX_FC_TABS ? `
+              <button type="button" class="fc-camp-tab-limit-note" id="fc-tab-limit-btn" title="Select up to 5 specific campaigns to switch tabs">
+                Showing ${MAX_FC_TABS} of ${scopeCampaigns.length} · Max 5 tabs
+              </button>
+            ` : ''}
           </div>
-          <button type="button" class="fc-camp-tab-add" id="fc-add-tab-btn" title="Select or add campaigns to open as tabs">
-            ${ico('plus', 12)} <span>Select Campaigns</span>
+          <button type="button" class="fc-camp-tab-add" id="fc-add-tab-btn" title="Select up to 5 campaigns to compare as tabs">
+            ${ico('plus', 13)} <span>Select Campaigns</span>
           </button>
         </div>
       ` : ''}
@@ -15955,12 +16035,12 @@ window.MEDIAPULSE_CONFIG = {
               <label class="inline-select">
                 <span>Group:</span>
                 <select id="fc-groupby">
-                  <option value="channel" ${opts.groupBy === 'channel' ? 'selected' : ''}>Channel</option>
-                  <option value="publisher" ${opts.groupBy === 'publisher' ? 'selected' : ''}>Publisher</option>
-                  <option value="status" ${opts.groupBy === 'status' ? 'selected' : ''}>Status</option>
-                  <option value="campaign" ${opts.groupBy === 'campaign' ? 'selected' : ''}>Campaign</option>
-                  <option value="client" ${opts.groupBy === 'client' ? 'selected' : ''}>Client</option>
-                  <option value="none" ${opts.groupBy === 'none' ? 'selected' : ''}>None</option>
+                  <option value="channel" ${effectiveGroupBy === 'channel' ? 'selected' : ''}>Channel</option>
+                  <option value="publisher" ${effectiveGroupBy === 'publisher' ? 'selected' : ''}>Publisher</option>
+                  <option value="status" ${effectiveGroupBy === 'status' ? 'selected' : ''}>Status</option>
+                  <option value="campaign" ${effectiveGroupBy === 'campaign' ? 'selected' : ''}>Campaign</option>
+                  <option value="client" ${effectiveGroupBy === 'client' ? 'selected' : ''}>Client</option>
+                  <option value="none" ${effectiveGroupBy === 'none' ? 'selected' : ''}>None</option>
                 </select>
               </label>
 
@@ -16130,14 +16210,28 @@ window.MEDIAPULSE_CONFIG = {
                   const sharePct = totalBudget > 0 ? ((g.budget / totalBudget) * 100).toFixed(1) : '0.0';
                   const grpAllSelected = g.items.length > 0 && g.items.every(p => selectedSet.has(p.id));
                   const grpIdsAttr = g.items.map(p => p.id).join(',');
-                  const groupHeader = opts.groupBy !== 'none' ? `
-                    <div class="fc-group-row">
+                  const isCampHdr = effectiveGroupBy === 'campaign' && Boolean(g.camp);
+                  const campAccent = isCampHdr
+                    ? (uiColors.getClientColor ? uiColors.getClientColor(g.camp.client) : uiColors.colorForString(g.camp.client))
+                    : '#4F46E5';
+                  const campAv = isCampHdr && uiColors.renderClientAvatar
+                    ? uiColors.renderClientAvatar(g.camp.client, 'fc-grp-camp-av')
+                    : '';
+                  const groupHeader = effectiveGroupBy !== 'none' ? `
+                    <div class="fc-group-row ${isCampHdr ? 'is-camp-header' : ''}" ${isCampHdr ? `style="--grp-accent:${campAccent}"` : ''}>
                       <div class="fc-sticky-cols fc-group-sticky">
                         <div class="fc-col-chk"><input type="checkbox" class="fc-group-check" data-group-ids="${esc(grpIdsAttr)}" ${grpAllSelected ? 'checked' : ''} title="Select all in ${esc(g.key)}" /></div>
                         <div class="fc-group-label" title="${esc(g.key)}">
-                          ${opts.groupBy === 'channel' ? `<span class="status-dot" style="background:${getChannelStyle(g.key).color};flex-shrink:0"></span>` : ''}
-                          ${opts.groupBy === 'status' ? `<span class="status-dot" style="background:${getStatusMeta(g.key).color};flex-shrink:0"></span>` : ''}
-                          <span class="fc-group-title-text">${esc(g.key)}</span>
+                          ${isCampHdr ? `
+                            ${campAv}
+                            <span class="fc-grp-camp-client">${esc(g.camp.client || 'Client')}</span>
+                            <span class="fc-group-title-text">${esc(g.camp.name)}</span>
+                            ${g.camp.planVersion ? `<span class="pill-tiny" style="background:#FFFFFF;border:1px solid #E2E8F0;color:#475569">${esc(g.camp.planVersion)}</span>` : ''}
+                          ` : `
+                            ${effectiveGroupBy === 'channel' ? `<span class="status-dot" style="background:${getChannelStyle(g.key).color};flex-shrink:0"></span>` : ''}
+                            ${effectiveGroupBy === 'status' ? `<span class="status-dot" style="background:${getStatusMeta(g.key).color};flex-shrink:0"></span>` : ''}
+                            <span class="fc-group-title-text">${esc(g.key)}</span>
+                          `}
                           <span class="fc-group-count">${g.items.length}</span>
                           <span class="fc-group-share">${sharePct}%</span>
                         </div>
@@ -16267,6 +16361,10 @@ window.MEDIAPULSE_CONFIG = {
                                 ${openTaskCount ? `<span class="fc-task-badge" title="${openTaskCount} open task(s)">${ico('check', 11)} ${openTaskCount}</span>` : ''}
                               </div>
                             ` : `
+                              ${(isCombinedView && effectiveGroupBy !== 'campaign' && p.campaignId) ? (() => {
+                                const pc = store.getCampaign(p.campaignId);
+                                return pc ? `<div class="fc-pl-camp-tag" title="${esc(pc.client)} — ${esc(pc.name)}">${esc(pc.client)} · ${esc(pc.name)}</div>` : '';
+                              })() : ''}
                               <div class="fc-pl-title" title="${esc(p.publisher)} — ${esc(p.placementName)}">
                                 ${esc(p.publisher)}
                               </div>
@@ -16386,6 +16484,10 @@ window.MEDIAPULSE_CONFIG = {
                         <div class="fc-sticky-cols fc-mother-sticky">
                           <div class="fc-col-chk"><input type="checkbox" class="fc-mother-check" data-child-ids="${esc(childIdsAttr)}" ${motherAllSelected ? 'checked' : ''} title="Select all ${cl.items.length} versions" /></div>
                           <div class="fc-col-name fc-mother-click" data-toggle-mother="${esc(cl.key)}">
+                            ${(isCombinedView && effectiveGroupBy !== 'campaign' && cl.items[0]?.campaignId) ? (() => {
+                              const mc = store.getCampaign(cl.items[0].campaignId);
+                              return mc ? `<div class="fc-pl-camp-tag" style="padding-left:18px" title="${esc(mc.client)} — ${esc(mc.name)}">${esc(mc.client)} · ${esc(mc.name)}</div>` : '';
+                            })() : ''}
                             <div class="fc-mother-top">
                               <span class="fc-chevron">${isCollapsed ? '▸' : '▾'}</span>
                               <div class="fc-pl-title" title="${esc(cl.publisher)} — ${esc(cl.placementName)}">${esc(cl.publisher)}</div>
@@ -16489,6 +16591,10 @@ window.MEDIAPULSE_CONFIG = {
       e.stopPropagation();
       app.openScopePicker();
     });
+    container.querySelector('#fc-tab-limit-btn')?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      app.openScopePicker();
+    });
 
     container.querySelectorAll('[data-zoom]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -16503,7 +16609,8 @@ window.MEDIAPULSE_CONFIG = {
       });
     });
     container.querySelector('#fc-groupby')?.addEventListener('change', (e) => {
-      app.state.flowchart.groupBy = e.target.value;
+      if (isCombinedView) app.state.flowchart.combinedGroupBy = e.target.value;
+      else app.state.flowchart.groupBy = e.target.value;
       app.render();
     });
     container.querySelector('#fc-colorby')?.addEventListener('change', (e) => {
@@ -22182,14 +22289,28 @@ window.MEDIAPULSE_CONFIG = {
               `;
             }).join('') + ((!q && hiddenCount > 0) ? `<div class="tb-sp-hidden-note">${hiddenCount} inactive or ended (&gt;30d) campaign${hiddenCount === 1 ? '' : 's'} hidden · Search above to find them</div>` : '');
 
+            const isFlowchartScope = this.state.view === 'flowchart';
+            const MAX_FC_CAMPS = 5;
+
             // Set indeterminate states on partially checked client rows
             listEl.querySelectorAll('.tb-sp-cl-chk').forEach(chk => {
               const ids = (chk.dataset.spClIds || '').split(',').filter(Boolean);
               const cnt = ids.filter(id => draftSet.has(id)).length;
               chk.indeterminate = cnt > 0 && cnt < ids.length;
               chk.addEventListener('change', () => {
-                if (chk.checked) ids.forEach(id => draftSet.add(id));
-                else ids.forEach(id => draftSet.delete(id));
+                if (chk.checked) {
+                  let capped = false;
+                  ids.forEach(id => {
+                    if (isFlowchartScope && !draftSet.has(id) && draftSet.size >= MAX_FC_CAMPS) {
+                      capped = true;
+                    } else {
+                      draftSet.add(id);
+                    }
+                  });
+                  if (capped) this.toast(`Flowchart supports up to ${MAX_FC_CAMPS} campaigns at a time`);
+                } else {
+                  ids.forEach(id => draftSet.delete(id));
+                }
                 renderScopeList();
               });
             });
@@ -22206,8 +22327,16 @@ window.MEDIAPULSE_CONFIG = {
             listEl.querySelectorAll('[data-sp-camp]').forEach(chk => {
               chk.addEventListener('change', () => {
                 const id = chk.dataset.spCamp;
-                if (chk.checked) draftSet.add(id);
-                else draftSet.delete(id);
+                if (chk.checked) {
+                  if (isFlowchartScope && !draftSet.has(id) && draftSet.size >= MAX_FC_CAMPS) {
+                    chk.checked = false;
+                    this.toast(`Flowchart supports up to ${MAX_FC_CAMPS} campaigns at a time`);
+                    return;
+                  }
+                  draftSet.add(id);
+                } else {
+                  draftSet.delete(id);
+                }
                 renderScopeList();
               });
             });
@@ -22230,9 +22359,15 @@ window.MEDIAPULSE_CONFIG = {
 
           const n = draftSet.size;
           if (infoEl) {
-            infoEl.textContent = n === 0
-              ? 'All campaigns'
-              : (n === 1 ? '1 campaign selected' : `${n} campaigns · separate tabs`);
+            if (this.state.view === 'flowchart') {
+              infoEl.textContent = n === 0
+                ? 'All campaigns (up to 5 tabs)'
+                : (n === 1 ? '1 campaign selected' : `${n}/5 campaigns · separate tabs`);
+            } else {
+              infoEl.textContent = n === 0
+                ? 'All campaigns'
+                : (n === 1 ? '1 campaign selected' : `${n} campaigns · separate tabs`);
+            }
           }
           if (applyBtn) {
             applyBtn.textContent = n === 0 ? 'Show All' : `Apply (${n})`;
@@ -22258,7 +22393,19 @@ window.MEDIAPULSE_CONFIG = {
           this.setActiveCampaign('ALL');
         });
         scopePop.querySelector('#tb-sp-select-all')?.addEventListener('click', () => {
-          currentDisplayed.forEach(c => draftSet.add(c.id));
+          if (this.state.view === 'flowchart') {
+            let capped = false;
+            currentDisplayed.forEach(c => {
+              if (!draftSet.has(c.id) && draftSet.size >= 5) {
+                capped = true;
+              } else {
+                draftSet.add(c.id);
+              }
+            });
+            if (capped) this.toast('Flowchart supports up to 5 campaigns at a time');
+          } else {
+            currentDisplayed.forEach(c => draftSet.add(c.id));
+          }
           renderScopeList();
         });
         scopePop.querySelector('#tb-sp-clear')?.addEventListener('click', () => {
