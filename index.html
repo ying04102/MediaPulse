@@ -6143,10 +6143,25 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   gap: 6px;
   padding-top: 8px;
   border-top: 1px solid #F1F5F9;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+}
+.client-card-foot .btn,
+.client-card-foot .camp-client-add-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .client-card-foot .camp-client-add-btn {
-  margin-left: auto;
+  margin-left: 0;
 }
 
 /* =========================================================================
