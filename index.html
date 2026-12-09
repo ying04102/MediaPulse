@@ -3731,6 +3731,8 @@ h1, h2, h3, .view-title, .panel-title, .sb-ws-title, .lp-h1, .lp-sec-head h2, .a
   border-radius: 16px;
   padding: 16px;
   cursor: pointer;
+  min-width: 0;
+  overflow: hidden;
   box-shadow: 0 4px 16px rgba(15, 19, 38, 0.045);
   transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
@@ -6172,17 +6174,22 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
 }
 .tk-scope-wrap.is-compact {
-  margin-bottom: 6px;
+  margin-bottom: 8px;
+  gap: 5px;
 }
 .tk-scope-top-meta {
   display: flex;
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
+  width: 100%;
   max-width: 100%;
+  min-width: 0;
 }
 .tk-scope-client-chip {
   display: inline-flex;
@@ -6211,9 +6218,33 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   flex-shrink: 0;
 }
 .tk-scope-camp-sub {
+  display: block;
   font-size: 11px;
+  font-weight: 500;
   color: #64748B;
-  max-width: 210px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tk-scope-wrap .kc-placement,
+.tk-scope-wrap .kc-scope-badge {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin-bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tk-scope-wrap .kc-placement .status-dot {
+  flex-shrink: 0;
+}
+.tk-scope-wrap .kc-pl-text {
+  min-width: 0;
+  flex: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -18035,13 +18066,15 @@ window.MEDIAPULSE_CONFIG = {
     const clColor = clName ? ui.getClientColor(clName) : '';
     const clLogo = clName ? ui.getClientLogo(clName) : '';
 
-    const clientChipHtml = clName ? `
+    const clientChipHtml = (clName || (sc.campaign && pl)) ? `
       <div class="tk-scope-top-meta">
-        <span class="tk-scope-client-chip" style="--cl-accent:${clColor};--cl-soft:${clColor}1A" title="Client: ${esc(clName)}">
-          ${clLogo ? `<img class="tk-scope-client-logo" src="${esc(clLogo)}" alt="" />` : `<span class="tk-scope-client-dot" style="background:${clColor}"></span>`}
-          <span>${esc(clName)}</span>
-        </span>
-        ${(sc.campaign && pl && !compact) ? `<span class="tk-scope-camp-sub" title="${esc(sc.campaign.name)}">${esc(sc.campaign.name)}</span>` : ''}
+        ${clName ? `
+          <span class="tk-scope-client-chip" style="--cl-accent:${clColor};--cl-soft:${clColor}1A" title="Client: ${esc(clName)}">
+            ${clLogo ? `<img class="tk-scope-client-logo" src="${esc(clLogo)}" alt="" />` : `<span class="tk-scope-client-dot" style="background:${clColor}"></span>`}
+            <span>${esc(clName)}</span>
+          </span>
+        ` : ''}
+        ${(sc.campaign && pl) ? `<span class="tk-scope-camp-sub" title="Campaign: ${esc(sc.campaign.name)}">${esc(sc.campaign.name)}</span>` : ''}
       </div>
     ` : '';
 
@@ -18050,7 +18083,7 @@ window.MEDIAPULSE_CONFIG = {
         return `
           <div class="tk-scope-wrap is-compact">
             ${clientChipHtml}
-            <div class="kc-placement" data-open-placement="${esc(pl.id)}" title="Open linked placement${sc.campaign ? ' · ' + esc(sc.campaign.name) : ''}">
+            <div class="kc-placement" data-open-placement="${esc(pl.id)}" title="${esc(sc.label)}${sc.campaign ? ' · ' + esc(sc.campaign.name) : ''}">
               <span class="status-dot" style="background:${plSt.color}"></span>
               <span class="kc-pl-text">${esc(sc.label)}</span>
             </div>
