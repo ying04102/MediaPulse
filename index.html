@@ -5182,6 +5182,47 @@ tbody .camp-client-group-row:first-child td {
   color: #BE123C;
   background: #FFF1F2;
 }
+.fc-inline-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  padding: 0 8px;
+  margin-left: 6px;
+  border-radius: 6px;
+  border: 1px solid #E2E8F0;
+  background: #FFFFFF;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  vertical-align: middle;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.fc-inline-edit-btn:hover {
+  border-color: #CBD5E1;
+  background: #F8FAFC;
+  color: #0F172A;
+}
+.fc-grp-edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #64748B;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+.fc-grp-edit-btn:hover {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #0F172A;
+}
 .fc-group-row.is-camp-header .fc-group-sticky {
   box-shadow: inset 4px 0 0 var(--grp-accent, #4F46E5);
 }
@@ -14299,6 +14340,7 @@ window.MEDIAPULSE_CONFIG = {
           </p>
         </div>
         <div class="view-actions">
+          ${activeCamp ? `<button class="btn btn-secondary btn-sm" id="dash-edit-camp-btn" data-edit-camp="${esc(activeCamp.id)}" title="Edit campaign info">${global.MediaIcons ? global.MediaIcons.icon('edit', 14) : ''} <span>Edit Campaign</span></button>` : ''}
           <button class="btn btn-secondary btn-sm" data-action="export-excel">
             ${global.MediaIcons ? global.MediaIcons.icon('download', 14) : ''} <span>Export Excel</span>
           </button>
@@ -14576,6 +14618,9 @@ window.MEDIAPULSE_CONFIG = {
       });
     });
     container.querySelector('[data-action="open-upload"]')?.addEventListener('click', () => app.openUploadModal());
+    container.querySelector('#dash-edit-camp-btn')?.addEventListener('click', () => {
+      if (activeCamp) app.openCampaignModal(activeCamp.id);
+    });
     container.querySelector('[data-action="export-excel"]')?.addEventListener('click', () => global.MediaExcelExporter.exportCampaignWorkbook(activeCampId));
     container.querySelector('[data-action="add-task"]')?.addEventListener('click', () => app.openTaskModal(null));
     container.querySelector('[data-action="new-campaign"]')?.addEventListener('click', () => app.openCampaignModal(null));
@@ -15966,6 +16011,7 @@ window.MEDIAPULSE_CONFIG = {
               ? esc(activeCamp.client + ' — ' + activeCamp.name)
               : esc(store.getScopeDisplayLabel ? store.getScopeDisplayLabel(effectiveScopeId) : (isClientScope ? activeClientName + ' (All Campaigns)' : 'All Campaigns'))}
             ${activeCamp && activeCamp.msNumber ? ` · <span class="pill-soft">${esc(activeCamp.msNumber)}${activeCamp.planVersion ? ' · ' + esc(activeCamp.planVersion) : ''}</span>` : ''}
+            ${activeCamp ? `<button type="button" class="fc-inline-edit-btn" id="fc-edit-camp-btn" data-edit-camp="${esc(activeCamp.id)}" title="Edit campaign details (client, name, MS no., version, dates, budget)">${ico('edit', 12)} <span>Edit Info</span></button>` : ''}
             · ${uniquePlacementCount} placement${uniquePlacementCount === 1 ? '' : 's'}${filtered.length > uniquePlacementCount ? ` (${filtered.length} versions)` : ''} ·
             <strong class="tabular">${formatCurrency(totalBudget, currency)}</strong> ${costBasis === 'nett' ? 'Nett' : 'Client Cost (CTC)'}
             ${remainingBudget > 0 ? ` · <span class="muted">Remaining vs Cap: <strong class="tabular">${formatCurrency(remainingBudget, currency)}</strong></span>` : ''}
@@ -16227,6 +16273,7 @@ window.MEDIAPULSE_CONFIG = {
                             <span class="fc-grp-camp-client">${esc(g.camp.client || 'Client')}</span>
                             <span class="fc-group-title-text">${esc(g.camp.name)}</span>
                             ${g.camp.planVersion ? `<span class="pill-tiny" style="background:#FFFFFF;border:1px solid #E2E8F0;color:#475569">${esc(g.camp.planVersion)}</span>` : ''}
+                            <button type="button" class="fc-grp-edit-btn" data-edit-camp="${esc(g.camp.id)}" title="Edit campaign info (${esc(g.camp.client)} — ${esc(g.camp.name)})">${ico('edit', 12)}</button>
                           ` : `
                             ${effectiveGroupBy === 'channel' ? `<span class="status-dot" style="background:${getChannelStyle(g.key).color};flex-shrink:0"></span>` : ''}
                             ${effectiveGroupBy === 'status' ? `<span class="status-dot" style="background:${getStatusMeta(g.key).color};flex-shrink:0"></span>` : ''}
@@ -16617,6 +16664,13 @@ window.MEDIAPULSE_CONFIG = {
       app.state.flowchart.colorBy = e.target.value;
       app.render();
     });
+    container.querySelectorAll('[data-edit-camp]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        app.openCampaignModal(btn.dataset.editCamp);
+      });
+    });
+
     container.querySelector('#fc-channel')?.addEventListener('change', (e) => {
       app.state.flowchart.channel = e.target.value;
       app.render();
@@ -20759,8 +20813,41 @@ window.MEDIAPULSE_CONFIG = {
     const root = getModalRoot();
     const { store, todayISO, addDaysStr } = global.MediaStore;
     const existing = campaignId ? store.getCampaign(campaignId) : null;
-    const existingClients = Array.from(new Set(store.getCampaigns().map(c => (c.client || '').trim()).filter(Boolean)));
+
+    const clientSeen = new Set();
+    const existingClients = [];
+    const addClientOpt = (name) => {
+      const clean = String(name || '').trim();
+      if (!clean) return;
+      const lower = clean.toLowerCase();
+      if (clientSeen.has(lower)) return;
+      clientSeen.add(lower);
+      existingClients.push(clean);
+    };
+    store.getCampaigns().forEach(c => addClientOpt(c.client));
+    if (store.getClientProfiles) store.getClientProfiles().forEach(p => addClientOpt(p.name));
+    existingClients.sort((a, b) => a.localeCompare(b));
+
+    const ownerSeen = new Set();
+    const existingOwners = [];
+    const addOwnerOpt = (name) => {
+      const clean = String(name || '').trim();
+      if (!clean) return;
+      const lower = clean.toLowerCase();
+      if (ownerSeen.has(lower)) return;
+      ownerSeen.add(lower);
+      existingOwners.push(clean);
+    };
+    if (store.getTeamMembers) store.getTeamMembers().forEach(m => addOwnerOpt(m.name));
+    store.getCampaigns().forEach(c => addOwnerOpt(c.owner));
+    existingOwners.sort((a, b) => a.localeCompare(b));
+
     const initialClient = existing?.client || presetClient || (store.isClientScope(app.state.activeCampaignId) ? store.getClientFromScope(app.state.activeCampaignId) : '');
+    const currencies = ['HKD', 'USD', 'SGD', 'CNY', 'EUR', 'GBP'];
+    if (existing?.currency && !currencies.includes(existing.currency)) currencies.push(existing.currency);
+    const activeCurrency = existing?.currency || 'HKD';
+    const initialBudget = existing ? (Number(existing.totalBudget) || 0) : 100000;
+    const defaultOwner = existing?.owner || store.getCurrentUser()?.name || 'Clare Wong';
 
     root.innerHTML = `
       <div class="modal-backdrop" id="camp-modal-backdrop">
@@ -20793,20 +20880,36 @@ window.MEDIAPULSE_CONFIG = {
                   </select>
                 </label>
               </div>
+              <div class="form-row-2" style="margin-top:10px">
+                <label class="field">
+                  <span>MS / Schedule No.</span>
+                  <input type="text" name="msNumber" value="${esc(existing?.msNumber || '')}" placeholder="e.g. PHD/MS/20265182" />
+                </label>
+                <label class="field">
+                  <span>Plan Version</span>
+                  <input type="text" name="planVersion" value="${esc(existing?.planVersion || '')}" placeholder="e.g. R0, R1, Final" />
+                </label>
+              </div>
               <div class="form-row-3" style="margin-top:10px">
                 <label class="field"><span>Market</span><input type="text" name="market" value="${esc(existing?.market || 'Regional')}" /></label>
                 <label class="field">
                   <span>Currency</span>
                   <select name="currency">
-                    ${['USD', 'SGD', 'HKD', 'EUR', 'GBP'].map(cur => `<option value="${cur}" ${(existing?.currency || 'USD') === cur ? 'selected' : ''}>${cur}</option>`).join('')}
+                    ${currencies.map(cur => `<option value="${esc(cur)}" ${activeCurrency === cur ? 'selected' : ''}>${esc(cur)}</option>`).join('')}
                   </select>
                 </label>
-                <label class="field"><span>Total Budget</span><input type="number" name="totalBudget" value="${Number(existing?.totalBudget) || 100000}" min="0" step="1000" /></label>
+                <label class="field"><span>Total Budget</span><input type="number" name="totalBudget" value="${initialBudget}" min="0" step="1000" /></label>
               </div>
               <div class="form-row-3" style="margin-top:10px">
                 <label class="field"><span>Start Date</span><input type="date" name="startDate" value="${esc(existing?.startDate || todayISO())}" /></label>
                 <label class="field"><span>End Date</span><input type="date" name="endDate" value="${esc(existing?.endDate || addDaysStr(todayISO(), 60))}" /></label>
-                <label class="field"><span>Lead Planner</span><input type="text" name="owner" value="${esc(existing?.owner || 'Clare Wong')}" /></label>
+                <label class="field">
+                  <span>Lead Planner</span>
+                  <input type="text" name="owner" list="camp-owners-list" value="${esc(defaultOwner)}" />
+                  <datalist id="camp-owners-list">
+                    ${existingOwners.map(ow => `<option value="${esc(ow)}"></option>`).join('')}
+                  </datalist>
+                </label>
               </div>
               <label class="field" style="margin-top:10px">
                 <span>Notes</span>
@@ -20842,18 +20945,21 @@ window.MEDIAPULSE_CONFIG = {
     root.querySelector('#camp-form')?.addEventListener('submit', (e) => {
       e.preventDefault();
       const fd = new FormData(e.target);
+      const ownerFallback = existing?.owner || store.getCurrentUser()?.name || 'Clare Wong';
       const payload = {
-        client: fd.get('client').trim(),
-        brand: fd.get('brand').trim(),
-        name: fd.get('name').trim(),
+        client: (fd.get('client') || '').trim(),
+        brand: (fd.get('brand') || '').trim(),
+        name: (fd.get('name') || '').trim(),
         status: fd.get('status') || 'Active',
-        market: fd.get('market').trim(),
+        msNumber: (fd.get('msNumber') || '').trim(),
+        planVersion: (fd.get('planVersion') || '').trim(),
+        market: (fd.get('market') || '').trim(),
         currency: fd.get('currency'),
         totalBudget: Number(fd.get('totalBudget')) || 0,
         startDate: fd.get('startDate'),
         endDate: fd.get('endDate'),
-        owner: fd.get('owner').trim() || 'Clare Wong',
-        notes: fd.get('notes').trim()
+        owner: (fd.get('owner') || '').trim() || ownerFallback,
+        notes: (fd.get('notes') || '').trim()
       };
       if (existing) {
         store.updateCampaign(existing.id, payload);
