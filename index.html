@@ -9205,6 +9205,7 @@ window.MEDIAPULSE_CONFIG = {
           owner: pl.owner || curUser.name,
           ioNumber: pl.ioNumber || '',
           targeting: pl.targeting || '',
+          placementDetails: pl.placementDetails || '',
           notes: pl.notes || '',
           cutoffs: {
             io: pl.cutoffs?.io || '',
@@ -9221,8 +9222,9 @@ window.MEDIAPULSE_CONFIG = {
       });
       const camp = this.getCampaign(campaignId);
       this.logActivity('plan_imported', 'campaign', campaignId, `Imported ${created.length} item${created.length === 1 ? '' : 's'} into "${camp?.name || 'campaign'}"`);
+      this.saveData(this.state);
       if (this.cloudAdapter && this.cloudAdapter.isCloudActive()) {
-        this.cloudAdapter.pushMutation({ type: 'placements_bulk_upsert', records: created }).catch(() => {});
+        this.cloudAdapter.pushMutation({ type: 'placements_bulk_upsert', records: created }).catch(err => console.warn('Cloud sync error (placements_bulk_upsert):', err));
       }
       this.recalcCampaignMeta(campaignId);
       return created;
@@ -10457,6 +10459,11 @@ window.MEDIAPULSE_CONFIG = {
       this.ready = false;
       this.demoMode = false;
       this.isPasswordRecovery = false;
+      this._mutationQueue = Promise.resolve();
+      this._pendingMutations = 0;
+      this._realtimeRefreshTimer = null;
+      this._realtimePending = false;
+      this._realtimeApp = null;
     }
 
     cleanAuthUrl() {
@@ -10770,15 +10777,33 @@ window.MEDIAPULSE_CONFIG = {
       });
     }
 
+    _scheduleRealtimeRefresh(delayMs = 350) {
+      if (this._pendingMutations > 0) {
+        this._realtimePending = true;
+        return;
+      }
+      if (this._realtimeRefreshTimer) clearTimeout(this._realtimeRefreshTimer);
+      this._realtimeRefreshTimer = setTimeout(() => {
+        this._realtimeRefreshTimer = null;
+        if (this._pendingMutations > 0) {
+          this._realtimePending = true;
+          return;
+        }
+        const app = this._realtimeApp;
+        this.pullWorkspace().then(() => {
+          const mr = document.getElementById('modal-root');
+          if (mr && mr.children.length > 0) return;
+          if (document.getElementById('tb-scope-popover')) return;
+          if (app && typeof app.render === 'function') app.render();
+        }).catch(err => console.warn('[MediaPulse Cloud] Realtime refresh error:', err));
+      }, delayMs);
+    }
+
     subscribeRealtime(app) {
       if (!this.client) return;
+      this._realtimeApp = app;
       if (this.realtimeChannel) this.client.removeChannel(this.realtimeChannel);
-      const safeRefresh = () => this.pullWorkspace().then(() => {
-        const mr = document.getElementById('modal-root');
-        if (mr && mr.children.length > 0) return;
-        if (document.getElementById('tb-scope-popover')) return;
-        app.render();
-      });
+      const safeRefresh = () => this._scheduleRealtimeRefresh(350);
       this.realtimeChannel = this.client
         .channel('mediapulse-live')
         .on('postgres_changes', { event: '*', schema: 'public', table: 'workspaces' }, safeRefresh)
@@ -10790,10 +10815,50 @@ window.MEDIAPULSE_CONFIG = {
         .subscribe();
     }
 
-    async pushMutation(op) {
+    pushMutation(op) {
+      if (!this.isCloudActive() || !op) return Promise.resolve();
+      this._pendingMutations++;
+      const run = async () => {
+        try {
+          await this._executeMutation(op);
+        } catch (err) {
+          console.error('[MediaPulse Cloud] Mutation failed:', op.type, err);
+          if (['campaign_upsert', 'placements_bulk_upsert', 'placement_upsert', 'cloud_bulk_import', 'tasks_bulk_upsert'].includes(op.type)) {
+            if (global.MediaApp && typeof global.MediaApp.toast === 'function') {
+              global.MediaApp.toast(`Cloud sync error (${op.type}): ${err?.message || 'Please retry'}`);
+            }
+          }
+          throw err;
+        } finally {
+          this._pendingMutations = Math.max(0, this._pendingMutations - 1);
+          if (this._pendingMutations === 0 && this._realtimePending) {
+            this._realtimePending = false;
+            this._scheduleRealtimeRefresh(350);
+          }
+        }
+      };
+      const next = this._mutationQueue.then(run, run);
+      this._mutationQueue = next.catch(() => {});
+      return next;
+    }
+
+    async _executeMutation(op) {
       if (!this.isCloudActive() || !op) return;
       const db = this.client;
       const uidVal = this.session.user.id;
+      const runWithRetry = async (fn, label, retries = 1) => {
+        let lastErr = null;
+        for (let attempt = 0; attempt <= retries; attempt++) {
+          const res = await fn();
+          if (!res || !res.error) return res;
+          lastErr = res.error;
+          console.warn(`[MediaPulse Cloud] ${label} attempt ${attempt + 1} failed:`, res.error);
+          if (attempt < retries) {
+            await new Promise(resolve => setTimeout(resolve, 400));
+          }
+        }
+        throw lastErr;
+      };
       switch (op.type) {
         case 'workspace_create_with_team': {
           const { data: wsData, error: wsErr } = await db
@@ -10827,7 +10892,7 @@ window.MEDIAPULSE_CONFIG = {
           break;
         }
         case 'workspace_update':
-          await db.from('workspaces').update({ name: op.workspace.name, icon_url: op.workspace.iconUrl || null, client_profiles: op.workspace.clientProfiles || {} }).eq('id', op.workspace.id);
+          await runWithRetry(() => db.from('workspaces').update({ name: op.workspace.name, icon_url: op.workspace.iconUrl || null, client_profiles: op.workspace.clientProfiles || {} }).eq('id', op.workspace.id), 'workspace_update');
           break;
         case 'workspace_membership_upsert':
           await db.from('workspace_memberships').upsert(
@@ -10837,39 +10902,39 @@ window.MEDIAPULSE_CONFIG = {
           await this.pullWorkspace();
           break;
         case 'campaign_upsert':
-          await db.from('campaigns').upsert(this.mapCampaignToDb(op.record));
+          await runWithRetry(() => db.from('campaigns').upsert(this.mapCampaignToDb(op.record)), 'campaign_upsert');
           break;
         case 'campaigns_bulk_upsert':
-          if (op.records?.length) await db.from('campaigns').upsert(op.records.map(r => this.mapCampaignToDb(r)));
+          if (op.records?.length) await runWithRetry(() => db.from('campaigns').upsert(op.records.map(r => this.mapCampaignToDb(r))), 'campaigns_bulk_upsert');
           break;
         case 'campaign_delete':
-          await db.from('campaigns').delete().eq('id', op.id);
+          await runWithRetry(() => db.from('campaigns').delete().eq('id', op.id), 'campaign_delete');
           break;
         case 'placement_upsert':
-          await db.from('placements').upsert(this.mapPlacementToDb(op.record));
+          await runWithRetry(() => db.from('placements').upsert(this.mapPlacementToDb(op.record)), 'placement_upsert');
           break;
         case 'placement_delete':
-          await db.from('placements').delete().eq('id', op.id);
+          await runWithRetry(() => db.from('placements').delete().eq('id', op.id), 'placement_delete');
           break;
         case 'placements_bulk_upsert':
-          if (op.records?.length) await db.from('placements').upsert(op.records.map(r => this.mapPlacementToDb(r)));
+          if (op.records?.length) await runWithRetry(() => db.from('placements').upsert(op.records.map(r => this.mapPlacementToDb(r))), 'placements_bulk_upsert');
           break;
         case 'placements_bulk_delete':
-          if (op.ids?.length) await db.from('placements').delete().in('id', op.ids);
+          if (op.ids?.length) await runWithRetry(() => db.from('placements').delete().in('id', op.ids), 'placements_bulk_delete');
           break;
         case 'cloud_bulk_import':
-          if (op.campaigns?.length) await db.from('campaigns').upsert(op.campaigns.map(c => this.mapCampaignToDb(c)));
-          if (op.placements?.length) await db.from('placements').upsert(op.placements.map(p => this.mapPlacementToDb(p)));
-          if (op.tasks?.length) await db.from('tasks').upsert(op.tasks.map(t => this.mapTaskToDb(t)));
+          if (op.campaigns?.length) await runWithRetry(() => db.from('campaigns').upsert(op.campaigns.map(c => this.mapCampaignToDb(c))), 'cloud_bulk_import:campaigns');
+          if (op.placements?.length) await runWithRetry(() => db.from('placements').upsert(op.placements.map(p => this.mapPlacementToDb(p))), 'cloud_bulk_import:placements');
+          if (op.tasks?.length) await runWithRetry(() => db.from('tasks').upsert(op.tasks.map(t => this.mapTaskToDb(t))), 'cloud_bulk_import:tasks');
           break;
         case 'task_upsert':
-          await db.from('tasks').upsert(this.mapTaskToDb(op.record));
+          await runWithRetry(() => db.from('tasks').upsert(this.mapTaskToDb(op.record)), 'task_upsert');
           break;
         case 'tasks_bulk_upsert':
-          if (op.records?.length) await db.from('tasks').upsert(op.records.map(r => this.mapTaskToDb(r)));
+          if (op.records?.length) await runWithRetry(() => db.from('tasks').upsert(op.records.map(r => this.mapTaskToDb(r))), 'tasks_bulk_upsert');
           break;
         case 'task_delete':
-          await db.from('tasks').delete().eq('id', op.id);
+          await runWithRetry(() => db.from('tasks').delete().eq('id', op.id), 'task_delete');
           break;
         case 'snooze_upsert':
           await db.from('user_snoozes').upsert({ user_id: op.userId, team_id: op.teamId, alert_key: op.alertKey, snooze_until: op.snoozeUntil });
