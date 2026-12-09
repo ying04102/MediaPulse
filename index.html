@@ -19456,7 +19456,7 @@ window.MEDIAPULSE_CONFIG = {
                       </label>
                       <label class="field">
                         <span>Total Budget Cap (CTC)</span>
-                        <input type="number" id="imp-total-budget" value="${Number(opts.newTotalBudget) || Math.round(totalClientCost)}" min="0" step="1000" />
+                        <input type="number" id="imp-total-budget" value="${Number(opts.newTotalBudget) || Math.round(totalClientCost)}" min="0" step="any" />
                       </label>
                     </div>
                   ` : `
@@ -20470,8 +20470,8 @@ window.MEDIAPULSE_CONFIG = {
                 <label class="field"><span>Flight End Date</span><input type="date" name="endDate" value="${addDaysStr(todayISO(), 28)}" required /></label>
               </div>
               <div class="form-row-2" style="margin-top:10px">
-                <label class="field"><span>Budget ($)</span><input type="number" name="budget" value="25000" min="0" step="100" /></label>
-                <label class="field"><span>Est. Impressions</span><input type="number" name="impressions" value="2000000" min="0" step="1000" /></label>
+                <label class="field"><span>Budget ($)</span><input type="number" name="budget" value="25000" min="0" step="any" /></label>
+                <label class="field"><span>Est. Impressions</span><input type="number" name="impressions" value="2000000" min="0" step="any" /></label>
               </div>
               <div class="form-row-2" style="margin-top:10px">
                 <label class="field"><span>Buying Model</span><input type="text" name="buyingModel" value="CPM" /></label>
@@ -21011,7 +21011,7 @@ window.MEDIAPULSE_CONFIG = {
                     ${currencies.map(cur => `<option value="${esc(cur)}" ${activeCurrency === cur ? 'selected' : ''}>${esc(cur)}</option>`).join('')}
                   </select>
                 </label>
-                <label class="field"><span>Total Budget</span><input type="number" name="totalBudget" value="${initialBudget}" min="0" step="1000" /></label>
+                <label class="field"><span>Total Budget</span><input type="number" name="totalBudget" value="${initialBudget}" min="0" step="any" /></label>
               </div>
               <div class="form-row-3" style="margin-top:10px">
                 <label class="field"><span>Start Date</span><input type="date" name="startDate" value="${esc(existing?.startDate || todayISO())}" /></label>
