@@ -9312,6 +9312,7 @@ window.MEDIAPULSE_CONFIG = {
         endDate: camp.endDate || addDaysStr(todayISO(), 30),
         owner: camp.owner || curUser.name,
         status: camp.status || 'Planning',
+        skipAutoCompleteEndDate: camp.skipAutoCompleteEndDate || '',
         notes: camp.notes || '',
         updatedByName: curUser.name,
         createdAt: todayISO(),
@@ -9328,13 +9329,30 @@ window.MEDIAPULSE_CONFIG = {
       const idx = this.state.campaigns.findIndex(c => c.id === id && c.teamId === tid);
       if (idx === -1) return null;
       const curUser = this.getCurrentUser();
-      const prevStatus = this.state.campaigns[idx].status || 'Active';
-      this.state.campaigns[idx] = {
-        ...this.state.campaigns[idx],
+      const prevRecord = this.state.campaigns[idx];
+      const prevStatus = prevRecord.status || 'Active';
+      const nextRecord = {
+        ...prevRecord,
         ...patch,
         updatedByName: curUser.name,
         updatedAt: new Date().toISOString()
       };
+      const effEnd = patch.endDate || this.getCampaignFlightSpan(id).endDate || prevRecord.endDate || '';
+      const today = todayISO();
+      if (patch.status !== undefined) {
+        if (patch.status === 'Completed' || patch.status === 'Archived') {
+          nextRecord.skipAutoCompleteEndDate = '';
+        } else if (prevStatus === 'Completed' || (effEnd && today > effEnd)) {
+          nextRecord.skipAutoCompleteEndDate = effEnd || 'LOCKED';
+        }
+      }
+      if (patch.endDate !== undefined
+        && nextRecord.skipAutoCompleteEndDate
+        && nextRecord.skipAutoCompleteEndDate !== 'LOCKED'
+        && patch.endDate > nextRecord.skipAutoCompleteEndDate) {
+        nextRecord.skipAutoCompleteEndDate = '';
+      }
+      this.state.campaigns[idx] = nextRecord;
       if ((patch.startDate !== undefined || patch.endDate !== undefined)
         && patch.status !== 'On Hold' && patch.status !== 'Archived') {
         const autoSt = this.computeAutoCampaignStatus(this.state.campaigns[idx]);
@@ -9397,7 +9415,9 @@ window.MEDIAPULSE_CONFIG = {
       const startDate = span.startDate || camp.startDate || '';
       const endDate = span.endDate || camp.endDate || '';
       const today = todayISO();
-      if (endDate && today > endDate) return 'Completed';
+      const skipVal = String(camp?.skipAutoCompleteEndDate || '').trim();
+      const skipAutoComplete = Boolean(skipVal) && (skipVal === 'LOCKED' || !endDate || endDate <= skipVal);
+      if (endDate && today > endDate && !skipAutoComplete) return 'Completed';
       if (startDate && today >= startDate && ['Planning', 'Partially Confirmed', 'Confirmed'].includes(curStatus)) {
         return 'Active';
       }
@@ -9460,6 +9480,9 @@ window.MEDIAPULSE_CONFIG = {
       if (sumBudget > 0 && camp.totalBudget === 0) camp.totalBudget = sumBudget;
       if (minStart) camp.startDate = minStart;
       if (maxEnd) camp.endDate = maxEnd;
+      if (maxEnd && camp.skipAutoCompleteEndDate && camp.skipAutoCompleteEndDate !== 'LOCKED' && maxEnd > camp.skipAutoCompleteEndDate) {
+        camp.skipAutoCompleteEndDate = '';
+      }
       const autoSt = this.computeAutoCampaignStatus(camp);
       if (autoSt !== (camp.status || 'Planning')) {
         camp.status = autoSt;
@@ -11038,6 +11061,7 @@ window.MEDIAPULSE_CONFIG = {
         msNumber: r.ms_number, planVersion: r.plan_version, market: r.market, currency: r.currency,
         totalBudget: Number(r.total_budget) || 0, startDate: r.start_date, endDate: r.end_date,
         owner: r.owner, status: r.status || 'Active', notes: r.notes, revisions: r.revisions || [],
+        skipAutoCompleteEndDate: r.skip_auto_complete_end_date || '',
         updatedByName: r.updated_by_name || '', createdAt: r.created_at, updatedAt: r.updated_at
       };
     }
@@ -11049,6 +11073,7 @@ window.MEDIAPULSE_CONFIG = {
         currency: c.currency || 'HKD', total_budget: Number(c.totalBudget) || 0,
         start_date: c.startDate || '', end_date: c.endDate || '', owner: c.owner || '',
         status: c.status || 'Active',
+        skip_auto_complete_end_date: c.skipAutoCompleteEndDate || '',
         notes: c.notes || '', revisions: c.revisions || [],
         updated_by: this.session?.user?.id || null, updated_by_name: c.updatedByName || '',
         updated_at: new Date().toISOString()
