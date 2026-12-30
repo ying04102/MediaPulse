@@ -6439,6 +6439,22 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   flex-direction: column;
   gap: 10px;
 }
+.imp-client-match-note {
+  font-size: 11px;
+  color: #059669;
+  margin-top: 3px;
+  line-height: 1.3;
+}
+.imp-use-raw-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: #4F46E5;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
 
 @media (max-width: 900px) {
   .lp-nav-links { display: none; }
@@ -8593,7 +8609,8 @@ window.MEDIAPULSE_CONFIG = {
       const raw = key ? profiles[key] : null;
       return {
         color: raw && typeof raw.color === 'string' ? raw.color : '',
-        logoUrl: raw && typeof raw.logoUrl === 'string' ? raw.logoUrl : ''
+        logoUrl: raw && typeof raw.logoUrl === 'string' ? raw.logoUrl : '',
+        aliases: Array.isArray(raw?.aliases) ? raw.aliases.slice() : []
       };
     }
 
@@ -8633,9 +8650,29 @@ window.MEDIAPULSE_CONFIG = {
 
       if (ws) {
         const nextProfiles = { ...(ws.clientProfiles || {}) };
+        const aliasSeen = new Set();
+        const mergedAliases = [];
+        const pushAlias = (val) => {
+          const clean = String(val || '').trim();
+          const lower = clean.toLowerCase();
+          if (!clean || lower === newKey || aliasSeen.has(lower)) return;
+          if (lower === 'client' || lower === 'media client' || lower === 'unassigned client') return;
+          aliasSeen.add(lower);
+          mergedAliases.push(clean);
+        };
+        if (Array.isArray(nextProfiles[oldKey]?.aliases)) nextProfiles[oldKey].aliases.forEach(pushAlias);
+        if (Array.isArray(nextProfiles[newKey]?.aliases)) nextProfiles[newKey].aliases.forEach(pushAlias);
+        if (oldKey && oldKey !== newKey) pushAlias(oldClean);
+        const cappedAliases = mergedAliases.slice(0, 25);
+
         if (oldKey && oldKey !== newKey) delete nextProfiles[oldKey];
-        if (!hasCampaignsForNew || cleanColor || cleanLogoUrl) {
-          nextProfiles[newKey] = { name: newClean, color: cleanColor, logoUrl: cleanLogoUrl };
+        if (!hasCampaignsForNew || cleanColor || cleanLogoUrl || cappedAliases.length > 0) {
+          nextProfiles[newKey] = {
+            name: newClean,
+            color: cleanColor,
+            logoUrl: cleanLogoUrl,
+            aliases: cappedAliases
+          };
         } else {
           delete nextProfiles[newKey];
         }
@@ -8648,6 +8685,212 @@ window.MEDIAPULSE_CONFIG = {
       }
 
       return { oldName: oldClean, newName: newClean, updatedCount: updatedRecords.length };
+    }
+
+    recordClientAlias(canonicalClientName, rawAlias) {
+      const canonClean = String(canonicalClientName || '').trim();
+      const aliasClean = String(rawAlias || '').trim();
+      if (!canonClean || !aliasClean) return false;
+      const canonKey = canonClean.toLowerCase();
+      const aliasKey = aliasClean.toLowerCase();
+      if (canonKey === aliasKey) return false;
+      if (aliasKey === 'client' || aliasKey === 'media client' || aliasKey === 'unassigned client') return false;
+
+      const ws = this.getActiveWorkspace();
+      if (!ws) return false;
+      const nextProfiles = { ...(ws.clientProfiles || {}) };
+      const existing = nextProfiles[canonKey] && typeof nextProfiles[canonKey] === 'object' ? nextProfiles[canonKey] : {};
+      const currentAliases = Array.isArray(existing.aliases) ? existing.aliases.slice() : [];
+      if (currentAliases.some(a => String(a || '').trim().toLowerCase() === aliasKey)) return false;
+
+      currentAliases.push(aliasClean);
+      nextProfiles[canonKey] = {
+        name: existing.name || canonClean,
+        color: typeof existing.color === 'string' ? existing.color : '',
+        logoUrl: typeof existing.logoUrl === 'string' ? existing.logoUrl : '',
+        aliases: currentAliases.slice(0, 25)
+      };
+      ws.clientProfiles = nextProfiles;
+      this.save({ type: 'workspace_update', workspace: ws });
+      return true;
+    }
+
+    resolveExistingClientName(rawClientName, hints = {}) {
+      const rawClean = String(rawClientName || '').trim();
+      if (!rawClean) return { matched: false, client: rawClean, matchedFrom: rawClean, reason: '' };
+
+      const norm = (s) => String(s || '')
+        .toLowerCase()
+        .replace(/[^a-z0-9\u4e00-\u9fff]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const SUFFIX_PHRASES = [
+        'hong kong', 'greater china',
+        'limited', 'ltd', 'inc', 'incorporated', 'corp', 'corporation',
+        'co', 'company', 'international', 'intl', 'worldwide', 'global',
+        'holdings', 'holding', 'group', 'enterprises', 'enterprise',
+        'development', 'dev', 'hk', 'asia', 'apac', 'china',
+        'macau', 'taiwan', 'singapore', 'sg', 'pte', 'llc', 'llp',
+        'services', 'service', 'marketing', 'trading', 'distribution',
+        'industries', 'industry', 'management', 'mgmt', 'investment',
+        'investments', 'products', 'brands', 'brand', 'insurance',
+        'assurance', 'paper', 'foods', 'food', 'restaurants', 'restaurant',
+        'catering'
+      ];
+
+      const core = (s) => {
+        let str = norm(s);
+        if (!str) return '';
+        let changed = true;
+        while (changed && str.includes(' ')) {
+          changed = false;
+          for (const suf of SUFFIX_PHRASES) {
+            if (str.endsWith(' ' + suf)) {
+              const candidate = str.slice(0, -(suf.length + 1)).trim();
+              if (candidate) {
+                str = candidate;
+                changed = true;
+                break;
+              }
+            }
+          }
+        }
+        return str;
+      };
+
+      const acronym = (s) => {
+        const stop = new Set(['the', 'of', 'and', 'for']);
+        const tokens = norm(s).split(' ').filter(t => t && !stop.has(t));
+        if (tokens.length < 2) return '';
+        return tokens.map(t => t[0]).join('');
+      };
+
+      const containsPhrase = (haystack, needle) => {
+        if (!haystack || !needle) return false;
+        return (' ' + haystack + ' ').includes(' ' + needle + ' ');
+      };
+
+      const allClients = this.getAllClients ? this.getAllClients() : [];
+      const brandToClients = new Map();
+      const candidates = [];
+
+      allClients.forEach(cl => {
+        const name = String(cl.name || '').trim();
+        const lower = name.toLowerCase();
+        if (!name || lower === 'unassigned client' || lower === 'media client') return;
+        const prof = this.getClientProfile(name);
+        const aliases = Array.isArray(prof.aliases) ? prof.aliases : [];
+        const brands = Array.from(new Set(
+          (cl.campaigns || [])
+            .map(c => norm(c.brand))
+            .filter(b => b && b.length >= 3)
+        ));
+        brands.forEach(b => {
+          if (!brandToClients.has(b)) brandToClients.set(b, new Set());
+          brandToClients.get(b).add(name);
+        });
+        candidates.push({
+          name,
+          lower,
+          normName: norm(name),
+          coreName: core(name),
+          aliases: aliases.map(a => ({
+            raw: String(a || '').trim(),
+            lower: String(a || '').trim().toLowerCase(),
+            norm: norm(a),
+            core: core(a)
+          })).filter(a => a.raw),
+          brands
+        });
+      });
+
+      // Sort longest coreName first so more specific clients win ties
+      candidates.sort((a, b) => (b.coreName.length - a.coreName.length) || (b.name.length - a.name.length));
+
+      const rawLower = rawClean.toLowerCase();
+      const rawNorm = norm(rawClean);
+      const rawCore = core(rawClean);
+      const rawAcro = acronym(rawClean);
+
+      const ret = (cand, reason) => ({ matched: true, client: cand.name, matchedFrom: rawClean, reason });
+
+      // Tier 1: Exact name or saved alias (case-insensitive)
+      for (const cand of candidates) {
+        if (cand.lower === rawLower) return ret(cand, 'exact');
+        if (cand.aliases.some(a => a.lower === rawLower)) return ret(cand, 'alias');
+      }
+
+      // Tier 2: Normalized punctuation-insensitive exact match
+      if (rawNorm) {
+        for (const cand of candidates) {
+          if (cand.normName === rawNorm) return ret(cand, 'normalized');
+          if (cand.aliases.some(a => a.norm === rawNorm)) return ret(cand, 'alias');
+        }
+      }
+
+      // Tier 3: Corporate-suffix-stripped core exact match
+      if (rawCore) {
+        for (const cand of candidates) {
+          if (cand.coreName && cand.coreName === rawCore) return ret(cand, 'core');
+          if (cand.aliases.some(a => a.core && a.core === rawCore)) return ret(cand, 'alias-core');
+        }
+      }
+
+      // Tier 4: Whole-word containment / prefix match
+      for (const cand of candidates) {
+        if (cand.coreName && cand.coreName.length >= 3) {
+          if (containsPhrase(rawNorm, cand.coreName) || containsPhrase(rawCore, cand.coreName)) {
+            return ret(cand, 'contains');
+          }
+        }
+        if (rawCore && rawCore.length >= 3 && cand.coreName && containsPhrase(cand.coreName, rawCore)) {
+          return ret(cand, 'contained');
+        }
+      }
+
+      // Tier 5: Acronym match (e.g. "The Hong Kong Jockey Club" -> "hkjc")
+      if (rawAcro && rawAcro.length >= 3) {
+        for (const cand of candidates) {
+          if (cand.normName === rawAcro || cand.coreName === rawAcro) {
+            return ret(cand, 'acronym');
+          }
+        }
+      }
+
+      // Tier 6: Brand/Product & Campaign Name hint fallback
+      const hintBrandNorm = norm(hints?.brand);
+      const hintCampNorm = norm(hints?.campaignName);
+      if (hintBrandNorm || hintCampNorm) {
+        for (const cand of candidates) {
+          if (cand.coreName && cand.coreName.length >= 3) {
+            if ((hintBrandNorm && containsPhrase(hintBrandNorm, cand.coreName))
+              || (hintCampNorm && containsPhrase(hintCampNorm, cand.coreName))) {
+              return ret(cand, 'hint-client');
+            }
+          }
+        }
+        if (hintBrandNorm && hintBrandNorm.length >= 3) {
+          const owners = brandToClients.get(hintBrandNorm);
+          if (owners && owners.size === 1) {
+            const ownerName = Array.from(owners)[0];
+            return { matched: true, client: ownerName, matchedFrom: rawClean, reason: 'hint-brand' };
+          }
+          // Check if hintBrandNorm contains a unique brand belonging to exactly 1 client
+          const matchingOwners = new Set();
+          brandToClients.forEach((ownerSet, brandKey) => {
+            if (brandKey.length >= 3 && containsPhrase(hintBrandNorm, brandKey)) {
+              ownerSet.forEach(o => matchingOwners.add(o));
+            }
+          });
+          if (matchingOwners.size === 1) {
+            const ownerName = Array.from(matchingOwners)[0];
+            return { matched: true, client: ownerName, matchedFrom: rawClean, reason: 'hint-brand' };
+          }
+        }
+      }
+
+      return { matched: false, client: rawClean, matchedFrom: rawClean, reason: '' };
     }
 
     getAllClients() {
@@ -19283,6 +19526,8 @@ window.MEDIAPULSE_CONFIG = {
       destCampaignId: app.state.activeCampaignId !== 'ALL' ? app.state.activeCampaignId : (campaigns[0]?.id || ''),
       newCampaignName: '',
       newClient: '',
+      rawDetectedClient: '',
+      matchedClientInfo: null,
       newBrand: '',
       newMsNo: '',
       newPlanVersion: '',
@@ -19463,7 +19708,20 @@ window.MEDIAPULSE_CONFIG = {
                     <div class="form-row-3" style="margin-top:10px">
                       <label class="field">
                         <span>Client Name</span>
-                        <input type="text" id="imp-client" value="${esc(opts.newClient)}" placeholder="e.g. Forton Enterprises Ltd." />
+                        <input type="text" id="imp-client" list="imp-existing-clients" value="${esc(opts.newClient)}" placeholder="e.g. Tai Hing" />
+                        <datalist id="imp-existing-clients">
+                          ${(store.getAllClients ? store.getAllClients() : [])
+                            .map(cl => String(cl.name || '').trim())
+                            .filter(Boolean)
+                            .sort((a, b) => a.localeCompare(b))
+                            .map(name => `<option value="${esc(name)}"></option>`)
+                            .join('')}
+                        </datalist>
+                        ${(opts.matchedClientInfo && opts.newClient.trim().toLowerCase() === opts.matchedClientInfo.to.toLowerCase()) ? `
+                          <div class="imp-client-match-note">
+                            Grouped from "${esc(opts.matchedClientInfo.from)}" · <button type="button" class="imp-use-raw-btn" id="imp-use-raw-client">Use original</button>
+                          </div>
+                        ` : ''}
                       </label>
                       <label class="field">
                         <span>Campaign Name</span>
@@ -19804,6 +20062,14 @@ window.MEDIAPULSE_CONFIG = {
           });
         });
         root.querySelector('#imp-client')?.addEventListener('input', (e) => { opts.newClient = e.target.value; });
+        root.querySelector('#imp-use-raw-client')?.addEventListener('click', (e) => {
+          e.preventDefault();
+          if (opts.matchedClientInfo) {
+            opts.newClient = opts.matchedClientInfo.from;
+            opts.matchedClientInfo = null;
+            render();
+          }
+        });
         root.querySelector('#imp-camp-name')?.addEventListener('input', (e) => { opts.newCampaignName = e.target.value; });
         root.querySelector('#imp-brand')?.addEventListener('input', (e) => { opts.newBrand = e.target.value; });
         root.querySelector('#imp-msno')?.addEventListener('input', (e) => {
@@ -19863,8 +20129,15 @@ window.MEDIAPULSE_CONFIG = {
           let targetCampId = opts.destCampaignId;
           if (opts.destMode === 'new' || !targetCampId) {
             const sumClient = extracted.reduce((s, p) => s + (Number(p.clientCost ?? p.budget) || 0), 0);
+            const finalClient = opts.newClient.trim() || 'Client';
+            if (opts.rawDetectedClient
+              && opts.rawDetectedClient.trim().toLowerCase() !== finalClient.toLowerCase()
+              && store.recordClientAlias
+              && (store.getAllClients ? store.getAllClients() : []).some(cl => String(cl.name || '').trim().toLowerCase() === finalClient.toLowerCase())) {
+              store.recordClientAlias(finalClient, opts.rawDetectedClient);
+            }
             const c = store.addCampaign({
-              client: opts.newClient.trim() || 'Client',
+              client: finalClient,
               name: opts.newCampaignName.trim() || parsedWorkbook.fileName.replace(/\.[^.]+$/, ''),
               brand: opts.newBrand.trim(),
               msNumber: opts.newMsNo.trim(),
@@ -19918,7 +20191,15 @@ window.MEDIAPULSE_CONFIG = {
         };
         opts.newCampaignName = fallbackMeta('detectedCampaignName') || file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ');
         opts.newBrand = fallbackMeta('detectedProduct') || '';
-        opts.newClient = fallbackMeta('detectedClient') || opts.newBrand || 'Media Client';
+        const rawClient = fallbackMeta('detectedClient') || opts.newBrand || 'Media Client';
+        const clientMatch = store.resolveExistingClientName
+          ? store.resolveExistingClientName(rawClient, { brand: opts.newBrand, campaignName: opts.newCampaignName })
+          : { matched: false, client: rawClient, reason: '' };
+        opts.rawDetectedClient = rawClient;
+        opts.newClient = clientMatch.matched ? clientMatch.client : rawClient;
+        opts.matchedClientInfo = (clientMatch.matched && clientMatch.client.toLowerCase() !== rawClient.trim().toLowerCase())
+          ? { from: rawClient, to: clientMatch.client, reason: clientMatch.reason }
+          : null;
         opts.newMsNo = fallbackMeta('detectedMsNo') || '';
         opts.newPlanVersion = fallbackMeta('detectedPlanVersion') || '';
         opts.newCurrency = analysis.detectedCurrency || 'USD';
