@@ -7005,16 +7005,18 @@ window.MEDIAPULSE_CONFIG = {
   const STORAGE_KEY = 'mediapulse_workspace_v1';
 
   const CAMPAIGN_STATUSES = [
-    { id: 'Planning',  label: 'Planning',  color: '#64748B', bg: '#F1F5F9', border: '#CBD5E1' },
-    { id: 'Approved',  label: 'Approved',  color: '#2563EB', bg: '#DBEAFE', border: '#93C5FD' },
-    { id: 'Active',    label: 'Active',    color: '#059669', bg: '#D1FAE5', border: '#6EE7B7' },
-    { id: 'On Hold',   label: 'On Hold',   color: '#D97706', bg: '#FEF3C7', border: '#FCD34D' },
-    { id: 'Completed', label: 'Completed', color: '#0F766E', bg: '#CCFBF1', border: '#5EEAD4' },
-    { id: 'Archived',  label: 'Archived',  color: '#94A3B8', bg: '#F8FAFC', border: '#E2E8F0' }
+    { id: 'Planning',            label: 'Planning',            color: '#64748B', bg: '#F1F5F9', border: '#CBD5E1' },
+    { id: 'Partially Confirmed', label: 'Partially Confirmed', color: '#0284C7', bg: '#E0F2FE', border: '#7DD3FC' },
+    { id: 'Confirmed',           label: 'Confirmed',           color: '#2563EB', bg: '#DBEAFE', border: '#93C5FD' },
+    { id: 'Active',              label: 'Active',              color: '#059669', bg: '#D1FAE5', border: '#6EE7B7' },
+    { id: 'On Hold',             label: 'On Hold',             color: '#D97706', bg: '#FEF3C7', border: '#FCD34D' },
+    { id: 'Completed',           label: 'Completed',           color: '#0F766E', bg: '#CCFBF1', border: '#5EEAD4' },
+    { id: 'Archived',            label: 'Archived',            color: '#94A3B8', bg: '#F8FAFC', border: '#E2E8F0' }
   ];
 
   function getCampaignStatusMeta(id) {
-    return CAMPAIGN_STATUSES.find(s => s.id === id) || CAMPAIGN_STATUSES[2];
+    const norm = id === 'Approved' ? 'Confirmed' : id;
+    return CAMPAIGN_STATUSES.find(s => s.id === norm) || CAMPAIGN_STATUSES[0];
   }
 
   const PLACEMENT_STATUSES = [
@@ -8342,7 +8344,9 @@ window.MEDIAPULSE_CONFIG = {
         activeUserId,
         activeWorkspaceId,
         activeTeamId,
-        campaigns: Array.isArray(cloudState.campaigns) ? cloudState.campaigns : [],
+        campaigns: Array.isArray(cloudState.campaigns)
+          ? cloudState.campaigns.map(c => (c && c.status === 'Approved') ? { ...c, status: 'Confirmed' } : c)
+          : [],
         placements: Array.isArray(cloudState.placements) ? cloudState.placements : [],
         tasks: Array.isArray(cloudState.tasks) ? cloudState.tasks : [],
         userSnoozes: (cloudState.userSnoozes && typeof cloudState.userSnoozes === 'object') ? cloudState.userSnoozes : {},
@@ -9384,7 +9388,8 @@ window.MEDIAPULSE_CONFIG = {
     }
 
     computeAutoCampaignStatus(camp) {
-      const curStatus = camp?.status || 'Planning';
+      const rawStatus = camp?.status || 'Planning';
+      const curStatus = rawStatus === 'Approved' ? 'Confirmed' : rawStatus;
       if (curStatus === 'On Hold' || curStatus === 'Archived' || curStatus === 'Completed') {
         return curStatus;
       }
@@ -9393,8 +9398,19 @@ window.MEDIAPULSE_CONFIG = {
       const endDate = span.endDate || camp.endDate || '';
       const today = todayISO();
       if (endDate && today > endDate) return 'Completed';
-      if (startDate && today >= startDate && (curStatus === 'Planning' || curStatus === 'Approved')) {
+      if (startDate && today >= startDate && ['Planning', 'Partially Confirmed', 'Confirmed'].includes(curStatus)) {
         return 'Active';
+      }
+      if (['Planning', 'Partially Confirmed', 'Confirmed'].includes(curStatus)) {
+        const pls = this.getPlacements(camp.id);
+        if (pls.length > 0) {
+          const CONFIRMED_PL_STATUSES = new Set(['Confirmed', 'IO Signed', 'Materials Sent', 'Trafficked', 'Launched', 'Completed']);
+          const confirmedCount = pls.filter(p => CONFIRMED_PL_STATUSES.has(p.status)).length;
+          const otherCount = pls.length - confirmedCount;
+          if (confirmedCount > 0 && otherCount > 0) return 'Partially Confirmed';
+          if (confirmedCount === pls.length) return 'Confirmed';
+          if (confirmedCount === 0 && curStatus === 'Partially Confirmed') return 'Planning';
+        }
       }
       return curStatus;
     }
@@ -9617,7 +9633,7 @@ window.MEDIAPULSE_CONFIG = {
         this.logActivity('flight_rescheduled', 'placement', id, `Rescheduled "${updated.publisher} — ${updated.placementName}" to ${updated.startDate} – ${updated.endDate}`);
       }
       this.save({ type: 'placement_upsert', record: updated });
-      if (prev.startDate !== updated.startDate || prev.endDate !== updated.endDate || patch.flights) {
+      if (prev.startDate !== updated.startDate || prev.endDate !== updated.endDate || patch.flights || (patch.status && patch.status !== prev.status)) {
         this.recalcCampaignMeta(updated.campaignId);
       }
       return updated;
@@ -9633,7 +9649,8 @@ window.MEDIAPULSE_CONFIG = {
       if (unique.length === 1) pl.status = unique[0];
       else if (unique.includes('Launched')) pl.status = 'Launched';
       pl.updatedAt = new Date().toISOString();
-      this.save();
+      this.save({ type: 'placement_upsert', record: pl });
+      if (pl.campaignId) this.recalcCampaignMeta(pl.campaignId);
       return pl;
     }
 
@@ -9654,6 +9671,8 @@ window.MEDIAPULSE_CONFIG = {
         this.logActivity('bulk_status', 'placement', '', `Bulk updated ${updatedRecs.length} placement${updatedRecs.length === 1 ? '' : 's'} to ${valid}`);
       }
       this.save({ type: 'placements_bulk_upsert', records: updatedRecs });
+      const affectedCampIds = new Set(updatedRecs.map(p => p.campaignId).filter(Boolean));
+      affectedCampIds.forEach(cid => this.recalcCampaignMeta(cid));
     }
 
     updatePlacementCutoffsBulk(ids, cutoffPatch) {
@@ -15283,7 +15302,7 @@ window.MEDIAPULSE_CONFIG = {
   <script>
 /**
  * MediaPulse — Campaigns Portfolio & Status Manager View
- * Dedicated tab to search campaigns, track lifecycle statuses (Planning / Approved / Active / On Hold / Completed / Archived),
+ * Dedicated tab to search campaigns, track lifecycle statuses (Planning / Partially Confirmed / Confirmed / Active / On Hold / Completed / Archived),
  * inspect live placement progress, and update statuses in 1 click.
  */
 (function (global) {
@@ -15501,17 +15520,18 @@ window.MEDIAPULSE_CONFIG = {
     ];
 
     // Status counts across team
+    const normCampStatus = (st) => (st === 'Approved' ? 'Confirmed' : (st || 'Active'));
     const statusCounts = { ALL: allCampaigns.length };
     CAMPAIGN_STATUSES.forEach(s => { statusCounts[s.id] = 0; });
     allCampaigns.forEach(c => {
-      const st = c.status || 'Active';
+      const st = normCampStatus(c.status);
       statusCounts[st] = (statusCounts[st] || 0) + 1;
     });
 
     const q = (opts.search || '').trim().toLowerCase();
     const activeColKeys = Object.keys(opts.colFilters).filter(k => Array.isArray(opts.colFilters[k]));
     const filtered = allCampaigns.filter(c => {
-      const st = c.status || 'Active';
+      const st = normCampStatus(c.status);
       if (opts.status !== 'ALL' && st !== opts.status) return false;
       if (opts.client !== 'ALL' && (c.client || 'Unassigned Client').trim().toLowerCase() !== String(opts.client).trim().toLowerCase()) return false;
       if (q) {
@@ -15624,7 +15644,7 @@ window.MEDIAPULSE_CONFIG = {
     };
 
     const renderCampaignRow = (c, isChild) => {
-      const st = getCampaignStatusMeta(c.status || 'Active');
+      const st = getCampaignStatusMeta(normCampStatus(c.status));
       const s = getCampStats(c);
       const cur = c.currency || 'HKD';
       const isArchived = (c.status || 'Active') === 'Archived';
@@ -15656,7 +15676,7 @@ window.MEDIAPULSE_CONFIG = {
           </td>
           <td>
             <select class="status-select-pill" data-camp-status-sel="${esc(c.id)}" style="color:${st.color};background:${st.bg};border-color:${st.border}">
-              ${CAMPAIGN_STATUSES.map(opt => `<option value="${esc(opt.id)}" ${(c.status || 'Active') === opt.id ? 'selected' : ''}>${esc(opt.label)}</option>`).join('')}
+              ${CAMPAIGN_STATUSES.map(opt => `<option value="${esc(opt.id)}" ${normCampStatus(c.status) === opt.id ? 'selected' : ''}>${esc(opt.label)}</option>`).join('')}
             </select>
           </td>
           ${isFlowchartView && miniTl ? `
