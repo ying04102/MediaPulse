@@ -5775,6 +5775,57 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
   height: 22px;
 }
 
+/* Freeze pane: pin Client / Campaign and Campaign Status columns */
+#campaigns-data-table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#campaigns-data-table th,
+#campaigns-data-table td {
+  box-sizing: border-box;
+}
+#campaigns-data-table th:nth-child(1),
+#campaigns-data-table td:nth-child(1),
+#campaigns-data-table tbody tr.camp-client-child-row td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 8;
+  min-width: 260px;
+}
+#campaigns-data-table th:nth-child(2),
+#campaigns-data-table td:nth-child(2) {
+  position: sticky;
+  left: var(--camp-col1-w, 290px);
+  z-index: 8;
+  min-width: 155px;
+  border-right: 1px solid #E2E8F0;
+  box-shadow: 4px 0 10px -4px rgba(15, 23, 42, 0.10);
+}
+#campaigns-data-table thead th:nth-child(1),
+#campaigns-data-table thead th:nth-child(2) {
+  z-index: 16;
+  background: #F8FAFC;
+}
+#campaigns-data-table tbody tr td:nth-child(1),
+#campaigns-data-table tbody tr td:nth-child(2) {
+  background: #FFFFFF;
+}
+#campaigns-data-table tbody tr:hover td:nth-child(1),
+#campaigns-data-table tbody tr:hover td:nth-child(2) {
+  background: #F8FAFC;
+}
+#campaigns-data-table tbody tr.camp-client-group-row td:nth-child(1),
+#campaigns-data-table tbody tr.camp-client-group-row td:nth-child(2) {
+  background: #F6F8FC;
+}
+#campaigns-data-table tbody tr.camp-client-group-row:hover td:nth-child(1),
+#campaigns-data-table tbody tr.camp-client-group-row:hover td:nth-child(2) {
+  background: #EEF2F9;
+}
+#campaigns-data-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
 /* =========================================================================
    IMPORT PREVIEW — GRAND TOTAL RECONCILIATION SELF-CHECK BANNER
    ========================================================================= */
@@ -6559,7 +6610,7 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
    * Attach smooth drag-to-resize column handles to any standard HTML data table.
    * Persists custom widths in localStorage under `storageKey`. Double-click resets.
    */
-  function attachTableColumnResize(tableEl, storageKey) {
+  function attachTableColumnResize(tableEl, storageKey, onResize) {
     if (!tableEl) return;
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_e) { saved = {}; }
@@ -6574,7 +6625,9 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
       if (th.classList.contains('no-resize') || idx === ths.length - 1) return;
       if (th.querySelector('.col-resize-handle')) return;
 
-      th.style.position = 'relative';
+      if (global.getComputedStyle(th).position !== 'sticky') {
+        th.style.position = 'relative';
+      }
       const handle = document.createElement('span');
       handle.className = 'col-resize-handle';
       handle.title = 'Drag to resize column (double-click to reset)';
@@ -6587,6 +6640,7 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
         th.style.minWidth = '';
         delete saved[colKey];
         try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_e) {}
+        if (typeof onResize === 'function') onResize();
       });
 
       handle.addEventListener('mousedown', (e) => {
@@ -6602,6 +6656,7 @@ body.fc-bar-dragging, body.fc-bar-dragging * {
           th.style.width = nextW + 'px';
           th.style.minWidth = nextW + 'px';
           saved[colKey] = nextW;
+          if (typeof onResize === 'function') onResize();
         };
         const onUp = () => {
           handle.classList.remove('is-resizing');
@@ -16159,11 +16214,28 @@ window.MEDIAPULSE_CONFIG = {
       });
     });
 
+    const campTableEl = container.querySelector('#campaigns-data-table');
+    const syncFrozenCols = () => {
+      if (!campTableEl) return;
+      const col1Th = campTableEl.querySelector('thead th:nth-child(1)');
+      if (!col1Th) return;
+      const w = Math.round(col1Th.getBoundingClientRect().width);
+      if (w > 0) campTableEl.style.setProperty('--camp-col1-w', `${w}px`);
+    };
     if (global.MediaIcons) {
       global.MediaIcons.attachTableColumnResize(
-        container.querySelector('#campaigns-data-table'),
-        isFlowchartView ? 'mp_colw_campaigns_fc' : 'mp_colw_campaigns'
+        campTableEl,
+        isFlowchartView ? 'mp_colw_campaigns_fc' : 'mp_colw_campaigns',
+        syncFrozenCols
       );
+    }
+    syncFrozenCols();
+    if (campTableEl && typeof ResizeObserver !== 'undefined') {
+      const col1Th = campTableEl.querySelector('thead th:nth-child(1)');
+      if (col1Th) {
+        const ro = new ResizeObserver(syncFrozenCols);
+        ro.observe(col1Th);
+      }
     }
   }
 
