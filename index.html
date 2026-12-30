@@ -8297,6 +8297,7 @@ window.MEDIAPULSE_CONFIG = {
       this.listeners = [];
       this.cloudAdapter = null;
       this.state = this.load();
+      this.syncCampaignAutoStatuses({ silentNotify: true });
     }
 
     setCloudAdapter(adapter) {
@@ -8347,6 +8348,7 @@ window.MEDIAPULSE_CONFIG = {
         userSnoozes: (cloudState.userSnoozes && typeof cloudState.userSnoozes === 'object') ? cloudState.userSnoozes : {},
         activityLogs: Array.isArray(cloudState.activityLogs) ? cloudState.activityLogs : []
       };
+      this.syncCampaignAutoStatuses({ silentNotify: true });
       this.notify();
     }
 
@@ -9329,7 +9331,14 @@ window.MEDIAPULSE_CONFIG = {
         updatedByName: curUser.name,
         updatedAt: new Date().toISOString()
       };
-      const nextStatus = this.state.campaigns[idx].status || 'Active';
+      if ((patch.startDate !== undefined || patch.endDate !== undefined)
+        && patch.status !== 'On Hold' && patch.status !== 'Archived') {
+        const autoSt = this.computeAutoCampaignStatus(this.state.campaigns[idx]);
+        if (autoSt !== (this.state.campaigns[idx].status || 'Planning')) {
+          this.state.campaigns[idx].status = autoSt;
+        }
+      }
+      const nextStatus = this.state.campaigns[idx].status || 'Planning';
       const summary = patch.status && patch.status !== prevStatus
         ? `Changed campaign "${this.state.campaigns[idx].name}" status to ${nextStatus}`
         : `Updated campaign "${this.state.campaigns[idx].name}"`;
@@ -9374,6 +9383,57 @@ window.MEDIAPULSE_CONFIG = {
       };
     }
 
+    computeAutoCampaignStatus(camp) {
+      const curStatus = camp?.status || 'Planning';
+      if (curStatus === 'On Hold' || curStatus === 'Archived' || curStatus === 'Completed') {
+        return curStatus;
+      }
+      const span = this.getCampaignFlightSpan(camp.id);
+      const startDate = span.startDate || camp.startDate || '';
+      const endDate = span.endDate || camp.endDate || '';
+      const today = todayISO();
+      if (endDate && today > endDate) return 'Completed';
+      if (startDate && today >= startDate && (curStatus === 'Planning' || curStatus === 'Approved')) {
+        return 'Active';
+      }
+      return curStatus;
+    }
+
+    syncCampaignAutoStatuses({ silentNotify = false } = {}) {
+      const teamCamps = this.getCampaigns();
+      if (!teamCamps.length) return [];
+      const curUser = this.getCurrentUser();
+      const nowIso = new Date().toISOString();
+      const changedRecords = [];
+      teamCamps.forEach(c => {
+        const prevStatus = c.status || 'Planning';
+        const nextStatus = this.computeAutoCampaignStatus(c);
+        if (nextStatus !== prevStatus) {
+          const span = this.getCampaignFlightSpan(c.id);
+          c.status = nextStatus;
+          c.updatedByName = curUser.name;
+          c.updatedAt = nowIso;
+          changedRecords.push(c);
+          this.logActivity(
+            'campaign_updated',
+            'campaign',
+            c.id,
+            `Auto-updated campaign "${c.name}" status from ${prevStatus} to ${nextStatus} (flight: ${span.startDate || '?'} – ${span.endDate || '?'})`
+          );
+        }
+      });
+      if (changedRecords.length > 0) {
+        this.saveData(this.state);
+        if (this.cloudAdapter && this.cloudAdapter.isCloudActive()) {
+          this.cloudAdapter
+            .pushMutation({ type: 'campaigns_bulk_upsert', records: changedRecords })
+            .catch(err => console.warn('Cloud sync error (auto-status):', err));
+        }
+        if (!silentNotify) this.notify();
+      }
+      return changedRecords;
+    }
+
     recalcCampaignMeta(campaignId) {
       const camp = this.getCampaign(campaignId);
       if (!camp) return;
@@ -9384,6 +9444,10 @@ window.MEDIAPULSE_CONFIG = {
       if (sumBudget > 0 && camp.totalBudget === 0) camp.totalBudget = sumBudget;
       if (minStart) camp.startDate = minStart;
       if (maxEnd) camp.endDate = maxEnd;
+      const autoSt = this.computeAutoCampaignStatus(camp);
+      if (autoSt !== (camp.status || 'Planning')) {
+        camp.status = autoSt;
+      }
       this.save({ type: 'campaign_upsert', record: camp });
     }
 
@@ -21797,6 +21861,12 @@ window.MEDIAPULSE_CONFIG = {
         this.state.selectedPlacementIds.clear();
         this.state.openMenu = null;
         this.render();
+      });
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && global.MediaStore?.store?.syncCampaignAutoStatuses) {
+          global.MediaStore.store.syncCampaignAutoStatuses();
+        }
       });
 
       const sbEl = document.getElementById('sidebar');
