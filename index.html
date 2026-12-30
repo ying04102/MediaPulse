@@ -9100,20 +9100,36 @@ window.MEDIAPULSE_CONFIG = {
       this.save({ type: 'campaign_delete', id });
     }
 
+    getCampaignFlightSpan(campaignId) {
+      const camp = this.getCampaign(campaignId);
+      if (!camp) return { startDate: '', endDate: '' };
+      const pls = this.getPlacements(campaignId);
+      let minStart = '';
+      let maxEnd = '';
+      pls.forEach(p => {
+        const flights = (Array.isArray(p.flights) && p.flights.length)
+          ? p.flights
+          : [{ startDate: p.startDate, endDate: p.endDate }];
+        flights.forEach(f => {
+          if (f.startDate && (!minStart || f.startDate < minStart)) minStart = f.startDate;
+          if (f.endDate && (!maxEnd || f.endDate > maxEnd)) maxEnd = f.endDate;
+        });
+        if (p.startDate && (!minStart || p.startDate < minStart)) minStart = p.startDate;
+        if (p.endDate && (!maxEnd || p.endDate > maxEnd)) maxEnd = p.endDate;
+      });
+      return {
+        startDate: minStart || camp.startDate || '',
+        endDate: maxEnd || camp.endDate || ''
+      };
+    }
+
     recalcCampaignMeta(campaignId) {
       const camp = this.getCampaign(campaignId);
       if (!camp) return;
       const pls = this.getPlacements(campaignId);
       if (!pls.length) return;
       const sumBudget = pls.reduce((a, p) => a + (Number(p.budget) || 0), 0);
-      let minStart = null, maxEnd = null;
-      pls.forEach(p => {
-        const flights = (p.flights && p.flights.length) ? p.flights : [{ startDate: p.startDate, endDate: p.endDate }];
-        flights.forEach(f => {
-          if (f.startDate && (!minStart || f.startDate < minStart)) minStart = f.startDate;
-          if (f.endDate && (!maxEnd || f.endDate > maxEnd)) maxEnd = f.endDate;
-        });
-      });
+      const { startDate: minStart, endDate: maxEnd } = this.getCampaignFlightSpan(campaignId);
       if (sumBudget > 0 && camp.totalBudget === 0) camp.totalBudget = sumBudget;
       if (minStart) camp.startDate = minStart;
       if (maxEnd) camp.endDate = maxEnd;
@@ -9192,6 +9208,7 @@ window.MEDIAPULSE_CONFIG = {
       this.state.placements.push(record);
       this.logActivity('placement_created', 'placement', record.id, `Added placement "${record.publisher} — ${record.placementName}"`);
       this.save({ type: 'placement_upsert', record });
+      this.recalcCampaignMeta(record.campaignId);
       return record;
     }
 
@@ -9284,10 +9301,10 @@ window.MEDIAPULSE_CONFIG = {
       } else if (prev.startDate !== updated.startDate || prev.endDate !== updated.endDate) {
         this.logActivity('flight_rescheduled', 'placement', id, `Rescheduled "${updated.publisher} — ${updated.placementName}" to ${updated.startDate} – ${updated.endDate}`);
       }
-      if (prev.startDate !== updated.startDate || prev.endDate !== updated.endDate) {
+      this.save({ type: 'placement_upsert', record: updated });
+      if (prev.startDate !== updated.startDate || prev.endDate !== updated.endDate || patch.flights) {
         this.recalcCampaignMeta(updated.campaignId);
       }
-      this.save({ type: 'placement_upsert', record: updated });
       return updated;
     }
 
@@ -9592,14 +9609,17 @@ window.MEDIAPULSE_CONFIG = {
       this.state.tasks = this.state.tasks.filter(t => t.placementId !== id);
       if (pl) this.logActivity('placement_deleted', 'placement', id, `Deleted placement "${pl.publisher} — ${pl.placementName}"`);
       this.save({ type: 'placement_delete', id });
+      if (pl && pl.campaignId) this.recalcCampaignMeta(pl.campaignId);
     }
 
     deletePlacementsBulk(ids) {
       const idSet = new Set(ids);
+      const affectedCampIds = new Set(this.state.placements.filter(p => idSet.has(p.id)).map(p => p.campaignId).filter(Boolean));
       this.state.placements = this.state.placements.filter(p => !idSet.has(p.id));
       this.state.tasks = this.state.tasks.filter(t => !t.placementId || !idSet.has(t.placementId));
       if (ids.length) this.logActivity('bulk_delete', 'placement', '', `Deleted ${ids.length} placement${ids.length === 1 ? '' : 's'}`);
       this.save({ type: 'placements_bulk_delete', ids });
+      affectedCampIds.forEach(cid => this.recalcCampaignMeta(cid));
     }
 
     /**
@@ -14385,6 +14405,7 @@ window.MEDIAPULSE_CONFIG = {
     const activeClientName = store.getClientFromScope(activeCampId);
     const campaigns = (isClientScope || isMultiScope) ? store.getCampaignsForScope(activeCampId) : store.getCampaigns();
     const activeCamp = (!isClientScope && !isMultiScope && activeCampId !== 'ALL') ? store.getCampaign(activeCampId) : null;
+    const activeCampSpan = activeCamp ? (store.getCampaignFlightSpan ? store.getCampaignFlightSpan(activeCamp.id) : activeCamp) : null;
     const placements = store.getPlacements(activeCampId);
     const tasks = store.getTasks(activeCampId);
     const currency = store.getScopeCurrency(activeCampId);
@@ -14446,7 +14467,7 @@ window.MEDIAPULSE_CONFIG = {
           <h1 class="view-title">${activeCamp ? esc(activeCamp.client + ' — ' + activeCamp.name) : (isClientScope ? esc(activeClientName) + ' — Client Portfolio' : (isMultiScope ? esc(store.getScopeDisplayLabel(activeCampId)) : 'Agency Portfolio Overview'))}</h1>
           <p class="view-subtitle">
             ${activeCamp
-              ? `${activeCamp.msNumber ? esc(activeCamp.msNumber) + (activeCamp.planVersion ? ' (' + esc(activeCamp.planVersion) + ') · ' : ' · ') : ''}${activeCamp.brand ? esc(activeCamp.brand) + ' · ' : ''}${formatShortDate(activeCamp.startDate)} – ${formatShortDate(activeCamp.endDate)} · Lead: ${esc(activeCamp.owner)}`
+              ? `${activeCamp.msNumber ? esc(activeCamp.msNumber) + (activeCamp.planVersion ? ' (' + esc(activeCamp.planVersion) + ') · ' : ' · ') : ''}${activeCamp.brand ? esc(activeCamp.brand) + ' · ' : ''}${formatShortDate(activeCampSpan.startDate)} – ${formatShortDate(activeCampSpan.endDate)} · Lead: ${esc(activeCamp.owner)}`
               : `Monitoring ${campaigns.length} active campaign${campaigns.length === 1 ? '' : 's'} · ${placements.length} items · ${openTasks.length} open tasks`}
           </p>
         </div>
@@ -14879,12 +14900,15 @@ window.MEDIAPULSE_CONFIG = {
                 </div>
 
                 <div class="client-card-camps">
-                  ${previewCamps.length ? previewCamps.map(c => `
+                  ${previewCamps.length ? previewCamps.map(c => {
+                    const sp = store.getCampaignFlightSpan ? store.getCampaignFlightSpan(c.id) : c;
+                    return `
                     <button type="button" class="client-card-camp-pill" data-client-open-fc="${esc(c.id)}" title="Open Flowchart for ${esc(c.name)}">
                       <span class="client-card-camp-name">${esc(c.name)}</span>
-                      ${c.startDate && c.endDate ? `<span class="client-card-camp-dates">${esc(formatShortDate(c.startDate))} – ${esc(formatShortDate(c.endDate))}</span>` : ''}
+                      ${sp.startDate && sp.endDate ? `<span class="client-card-camp-dates">${esc(formatShortDate(sp.startDate))} – ${esc(formatShortDate(sp.endDate))}</span>` : ''}
                     </button>
-                  `).join('') + (extraCount > 0 ? `<div class="tiny-muted" style="padding:2px 2px 0">+${extraCount} more campaign${extraCount === 1 ? '' : 's'}</div>` : '')
+                  `;
+                  }).join('') + (extraCount > 0 ? `<div class="tiny-muted" style="padding:2px 2px 0">+${extraCount} more campaign${extraCount === 1 ? '' : 's'}</div>` : '')
                   : `<div class="tiny-muted" style="font-style:italic">No campaigns assigned yet</div>`}
                 </div>
 
@@ -15123,13 +15147,18 @@ window.MEDIAPULSE_CONFIG = {
       return { pls, liveCount, pct, totalCtc, totalNett, openTasks };
     };
 
+    const getCampDates = (c) => store.getCampaignFlightSpan
+      ? store.getCampaignFlightSpan(c.id)
+      : { startDate: c.startDate || '', endDate: c.endDate || '' };
+
     const getCampColVal = (c, key) => {
       switch (key) {
         case 'client': return (c.client || 'Unassigned Client').trim();
         case 'status': return c.status || 'Active';
         case 'flight': {
-          if (!c.startDate) return '(No Date)';
-          const d = global.MediaStore.parseISODate(c.startDate);
+          const { startDate: s } = getCampDates(c);
+          if (!s) return '(No Date)';
+          const d = global.MediaStore.parseISODate(s);
           return d ? d.toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '(No Date)';
         }
         case 'progress': {
@@ -15186,7 +15215,7 @@ window.MEDIAPULSE_CONFIG = {
         switch (opts.sortBy) {
           case 'client': return `${c.client || ''} ${c.name || ''}`.toLowerCase();
           case 'status': return (c.status || 'Active').toLowerCase();
-          case 'flight': return c.startDate || '9999-99-99';
+          case 'flight': return getCampDates(c).startDate || '9999-99-99';
           case 'progress': return getCampStats(c).pct;
           case 'cost': return getCampStats(c).totalCtc;
           case 'tasks': return getCampStats(c).openTasks;
@@ -15230,8 +15259,9 @@ window.MEDIAPULSE_CONFIG = {
         openTasks += s.openTasks;
         const stId = c.status || 'Active';
         stMap[stId] = (stMap[stId] || 0) + 1;
-        if (c.startDate && (!minStart || c.startDate < minStart)) minStart = c.startDate;
-        if (c.endDate && (!maxEnd || c.endDate > maxEnd)) maxEnd = c.endDate;
+        const { startDate: effStart, endDate: effEnd } = getCampDates(c);
+        if (effStart && (!minStart || effStart < minStart)) minStart = effStart;
+        if (effEnd && (!maxEnd || effEnd > maxEnd)) maxEnd = effEnd;
       });
       const pct = totalPls ? Math.round((liveCount / totalPls) * 100) : 0;
       return {
@@ -15252,7 +15282,7 @@ window.MEDIAPULSE_CONFIG = {
     const allClientsCollapsed = clientGroups.length > 0 && clientGroups.every(g => opts.collapsedClients.has(g.client));
 
     const miniTl = (isFlowchartView && filtered.length > 0)
-      ? buildCampaignMiniTimeline(filtered, opts.miniFcZoom, parseISODate, todayISO, formatShortDate)
+      ? buildCampaignMiniTimeline(filtered.map(c => ({ ...c, ...getCampDates(c) })), opts.miniFcZoom, parseISODate, todayISO, formatShortDate)
       : null;
 
     const renderMiniTrackGrid = () => {
@@ -15289,10 +15319,11 @@ window.MEDIAPULSE_CONFIG = {
       if (!isChild) metaParts.push(`<strong>${esc(clName)}</strong>`);
       if (c.brand) metaParts.push(esc(c.brand));
       if (c.msNumber) metaParts.push(esc(c.msNumber));
-      const span = (isFlowchartView && miniTl) ? getSpanPct(c.startDate, c.endDate) : null;
+      const { startDate: effStart, endDate: effEnd } = getCampDates(c);
+      const span = (isFlowchartView && miniTl) ? getSpanPct(effStart, effEnd) : null;
       const isMutedBar = st.id === 'Archived' || st.id === 'Completed';
-      const dateText = (c.startDate && c.endDate)
-        ? `${formatShortDate(c.startDate)} – ${formatShortDate(c.endDate)}`
+      const dateText = (effStart && effEnd)
+        ? `${formatShortDate(effStart)} – ${formatShortDate(effEnd)}`
         : 'No dates set';
       const barTip = span
         ? `${clName} — ${c.name}\nStatus: ${st.label}\nPeriod: ${dateText} (${span.durDays}d)\nClick to open full Media Flowchart`
@@ -15329,7 +15360,7 @@ window.MEDIAPULSE_CONFIG = {
             </td>
           ` : `
             <td class="tabular" style="white-space:nowrap">
-              ${formatShortDate(c.startDate)} – ${formatShortDate(c.endDate)}
+              ${esc(dateText)}
             </td>
             <td>
               <div style="display:flex;align-items:center;gap:8px;min-width:120px">
@@ -20961,6 +20992,7 @@ window.MEDIAPULSE_CONFIG = {
     const activeCurrency = existing?.currency || 'HKD';
     const initialBudget = existing ? (Number(existing.totalBudget) || 0) : 100000;
     const defaultOwner = existing?.owner || store.getCurrentUser()?.name || 'Clare Wong';
+    const existingSpan = existing && store.getCampaignFlightSpan ? store.getCampaignFlightSpan(existing.id) : existing;
 
     root.innerHTML = `
       <div class="modal-backdrop" id="camp-modal-backdrop">
@@ -21014,8 +21046,8 @@ window.MEDIAPULSE_CONFIG = {
                 <label class="field"><span>Total Budget</span><input type="number" name="totalBudget" value="${initialBudget}" min="0" step="any" /></label>
               </div>
               <div class="form-row-3" style="margin-top:10px">
-                <label class="field"><span>Start Date</span><input type="date" name="startDate" value="${esc(existing?.startDate || todayISO())}" /></label>
-                <label class="field"><span>End Date</span><input type="date" name="endDate" value="${esc(existing?.endDate || addDaysStr(todayISO(), 60))}" /></label>
+                <label class="field"><span>Start Date</span><input type="date" name="startDate" value="${esc(existingSpan?.startDate || existing?.startDate || todayISO())}" /></label>
+                <label class="field"><span>End Date</span><input type="date" name="endDate" value="${esc(existingSpan?.endDate || existing?.endDate || addDaysStr(todayISO(), 60))}" /></label>
                 <label class="field">
                   <span>Lead Planner</span>
                   <input type="text" name="owner" list="camp-owners-list" value="${esc(defaultOwner)}" />
