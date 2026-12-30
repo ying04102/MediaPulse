@@ -8844,6 +8844,9 @@ window.MEDIAPULSE_CONFIG = {
             return ret(cand, 'contains');
           }
         }
+        if (cand.aliases.some(a => a.core && a.core.length >= 3 && (containsPhrase(rawNorm, a.core) || containsPhrase(rawCore, a.core)))) {
+          return ret(cand, 'alias-contains');
+        }
         if (rawCore && rawCore.length >= 3 && cand.coreName && containsPhrase(cand.coreName, rawCore)) {
           return ret(cand, 'contained');
         }
@@ -8888,6 +8891,11 @@ window.MEDIAPULSE_CONFIG = {
             return { matched: true, client: ownerName, matchedFrom: rawClean, reason: 'hint-brand' };
           }
         }
+      }
+
+      if (rawCore === 'forton' || containsPhrase(rawNorm, 'forton')) {
+        const vindaCand = candidates.find(c => c.lower === 'vinda' || c.coreName === 'vinda');
+        return { matched: true, client: vindaCand ? vindaCand.name : 'Vinda', matchedFrom: rawClean, reason: 'default-alias' };
       }
 
       return { matched: false, client: rawClean, matchedFrom: rawClean, reason: '' };
@@ -9297,7 +9305,7 @@ window.MEDIAPULSE_CONFIG = {
         startDate: camp.startDate || todayISO(),
         endDate: camp.endDate || addDaysStr(todayISO(), 30),
         owner: camp.owner || curUser.name,
-        status: camp.status || 'Active',
+        status: camp.status || 'Planning',
         notes: camp.notes || '',
         updatedByName: curUser.name,
         createdAt: todayISO(),
@@ -21302,7 +21310,7 @@ window.MEDIAPULSE_CONFIG = {
                 <label class="field">
                   <span>Campaign Status</span>
                   <select name="status">
-                    ${(global.MediaStore.CAMPAIGN_STATUSES || []).map(s => `<option value="${esc(s.id)}" ${(existing?.status || 'Active') === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
+                    ${(global.MediaStore.CAMPAIGN_STATUSES || []).map(s => `<option value="${esc(s.id)}" ${(existing?.status || 'Planning') === s.id ? 'selected' : ''}>${esc(s.label)}</option>`).join('')}
                   </select>
                 </label>
               </div>
@@ -21376,7 +21384,7 @@ window.MEDIAPULSE_CONFIG = {
         client: (fd.get('client') || '').trim(),
         brand: (fd.get('brand') || '').trim(),
         name: (fd.get('name') || '').trim(),
-        status: fd.get('status') || 'Active',
+        status: fd.get('status') || 'Planning',
         msNumber: (fd.get('msNumber') || '').trim(),
         planVersion: (fd.get('planVersion') || '').trim(),
         market: (fd.get('market') || '').trim(),
